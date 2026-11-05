@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Procedural Jellyfish by Jacky Pan: a Houdini study in organic modeling, surface attachment, and Vellum motion.">
+  <title>Procedural Jellyfish | Jacky Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/paige.css">
+  <link rel="stylesheet" href="./css/i18n.css">
+  <link rel="stylesheet" href="./css/project-cover.css?v=6">
+  <link rel="stylesheet" href="./css/topbar.css?v=8">
+  <link rel="stylesheet" href="./css/jellyfish.css?v=2">
+  <script src="./js/i18n.js"></script>
+  <script src="./js/project-cover.js?v=5" defer></script>
+  <script src="./js/jellyfish.js?v=3" defer></script>
+</head>
+<body class="paige-page jellyfish-page">
+  <a class="paige-skip" href="#main">Skip to content</a>
+  <header class="paige-header media-topbar">
+    <div class="container paige-header-inner">
+      <a class="paige-brand" href="./index.html"><img src="./assets/muyan-studio-logo-white.png" alt="Muyan Studio" width="534" height="267"></a>
+      <nav aria-label="On this page">
+        <a href="#motion"><span class="project-nav-number">01</span> Motion</a>
+        <a href="#process"><span class="project-nav-number">02</span> Process</a>
+        <a href="#anatomy"><span class="project-nav-number">03</span> Anatomy</a>
+        <a href="#network"><span class="project-nav-number">04</span> Network</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-cover project-cover--houdini" aria-labelledby="project-title">
+      <div class="project-cover__media" aria-hidden="true">
+        <video muted loop playsinline preload="none" poster="./assets/jellyfish/video/jellyfish_hero.jpg">
+          <source src="./assets/jellyfish/video/jellyfish_hero.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="project-cover__content"><h1 id="project-title">Procedural <span>Jellyfish</span></h1></div>
+    </section>
+
+    <div class="container paige-breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html#portfolio">← Back to Portfolio</a><span aria-hidden="true">/</span><span>Procedural Jellyfish</span>
+    </div>
+    <section class="container paige-intro" aria-label="Project introduction">
+      <div class="paige-intro-copy">
+        <p class="paige-lead">A jellyfish built from a deforming bell, branching veins, ruffled arms, and trailing strands. Procedural geometry defines its form; surface attachment and Vellum bring the parts into motion.</p>
+        <p class="paige-author">A procedural modeling and animation study by Jacky Pan.</p>
+        <div class="paige-tags" aria-label="Project categories"><span>Houdini</span><span>VEX</span><span>Vellum</span><span>Procedural Modeling</span></div>
+      </div>
+    </section>
+
+    <section class="container paige-section" id="motion" aria-labelledby="motion-title">
+      <div class="paige-section-heading">
+        <span>01 / MOTION STUDY</span>
+        <h2 id="motion-title">A pulse, then a drift.</h2>
+        <p>The bell provides the primary deformation. Attached veins move with its surface, while cloth and hair constraints give the hanging forms their softer secondary motion.</p>
+      </div>
+      <figure class="paige-wide-media jellyfish-motion">
+        <video controls autoplay muted loop playsinline preload="none" poster="./assets/jellyfish/overview/poster.jpg" width="1280" height="720" aria-label="Procedural jellyfish animation in the Houdini viewport" aria-describedby="motion-caption">
+          <source src="./assets/jellyfish/video/jellyfish.mp4" type="video/mp4">
+          <a href="./assets/jellyfish/video/jellyfish.mp4">Open the animation video</a>
+        </video>
+        <figcaption id="motion-caption"><span>Final animation · Houdini viewport</span><span>Bell deformation and simulated secondary motion</span></figcaption>
+      </figure>
+      <dl class="jellyfish-facts">
+        <div><dt>Form</dt><dd>Profiles, curves &amp; surface detail</dd></div>
+        <div><dt>Attachment</dt><dd>Surface coordinates &amp; Point Deform</dd></div>
+        <div><dt>Motion</dt><dd>Vellum cloth &amp; hair constraints</dd></div>
+      </dl>
+    </section>
+
+    <section class="container paige-section" id="process" aria-labelledby="process-title">
+      <div class="paige-section-heading">
+        <span>02 / NODE-OUTPUT BREAKDOWN</span>
+        <h2 id="process-title">From nodes to a jellyfish.</h2>
+        <p>A sequence of selected captures from actual Houdini node outputs follows the construction of each component, then brings the parts together through cumulative assembly.</p>
+      </div>
+      <figure class="paige-wide-media jellyfish-motion">
+        <video controls autoplay muted loop playsinline preload="none" poster="./assets/jellyfish/video/jellyfish_process_poster.jpg" width="1920" height="1080" aria-label="Procedural jellyfish node-output breakdown and cumulative assembly" aria-describedby="process-caption">
+          <source src="./assets/jellyfish/video/jellyfish_process_demo.mp4" type="video/mp4">
+          <track kind="chapters" src="./assets/jellyfish/video/jellyfish_process_chapters.vtt" srclang="en" label="Chapters" default>
+          <a href="./assets/jellyfish/video/jellyfish_process_demo.mp4">Open the process video</a>
+        </video>
+        <figcaption id="process-caption"><span>Selected node outputs · Houdini viewport captures</span><span>Individual components → Cumulative assembly</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="container paige-section" id="anatomy" aria-labelledby="anatomy-title">
+      <div class="paige-section-heading">
+        <span>03 / PROCEDURAL ANATOMY</span>
+        <h2 id="anatomy-title">One creature.<br>Five systems.</h2>
+        <p>Each component has its own construction and motion logic. The breakdown pairs the geometry with its actual Houdini network; select an image to inspect it at full size.</p>
+      </div>
+      <p class="paige-author" id="structure-description">An exploded view of the tilted jellyfish: its components separate along the model’s local Y axis, then return to their assembled positions.</p>
+      <figure class="paige-wide-media jellyfish-motion">
+        <video controls autoplay muted loop playsinline preload="none" poster="./assets/jellyfish/video/jellyfish_structure_poster.jpg" width="1920" height="1080" aria-label="Exploded structure animation of the jellyfish separating and recombining along its local Y axis" aria-describedby="structure-description structure-caption">
+          <source src="./assets/jellyfish/video/jellyfish_structure_demo.mp4" type="video/mp4">
+          <a href="./assets/jellyfish/video/jellyfish_structure_demo.mp4">Open the structure animation</a>
+        </video>
+        <figcaption id="structure-caption"><span>Exploded view · Local Y axis</span><span>Separate → Recombine</span></figcaption>
+      </figure>
+      <nav class="jellyfish-anatomy-nav" aria-label="Jellyfish components">
+        <a href="#bell">01 / Bell</a><a href="#veins">02 / Veins</a><a href="#arms">03 / Ruffled arms</a><a href="#organ">04 / Organs</a><a href="#hair">05 / Rim tentacles</a>
+      </nav>
+
+      <article class="jellyfish-system" id="bell" aria-labelledby="bell-title">
+        <div class="jellyfish-system-copy">
+          <div><p class="paige-eyebrow">01 / SHAPE &amp; DEFORMATION</p><h3 id="bell-title">The bell</h3><p class="jellyfish-system-deck">A revolved profile with a scalloped edge.</p></div>
+          <div class="jellyfish-logic"><p>A line defines the side profile. Two Bend operations shape and animate it before Revolve creates the bell. Surface variation and shell thickness complete the form.</p><p>At the rim, an angular sine wave with noise pushes the surface inward and outward. A height-based weight fades this displacement toward the cap, concentrating the scallops and puckering along the lower edge.</p></div>
+        </div>
+        <div class="jellyfish-media-pair">
+          <figure class="jellyfish-figure"><a href="./assets/jellyfish/modules/bell.png" data-lightbox><img src="./assets/jellyfish/modules/bell.webp" alt="Bell geometry showing the scalloped lower edge and surface topology" width="943" height="616" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Bell geometry · Scalloped rim</figcaption></figure>
+          <figure class="jellyfish-figure jellyfish-node"><a href="./assets/jellyfish/nodes/bell.png" data-lightbox><img src="./assets/jellyfish/nodes/bell.png" alt="Houdini bell network: profile, bends, revolve, and rim deformation" width="2000" height="2354" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Bell</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="jellyfish-system" id="veins" aria-labelledby="veins-title">
+        <div class="jellyfish-system-copy">
+          <div><p class="paige-eyebrow">02 / SURFACE ATTACHMENT</p><h3 id="veins-title">Veins that follow</h3><p class="jellyfish-system-deck">Branch on a rest surface. Follow the animated one.</p></div>
+          <div class="jellyfish-logic"><p>The bell is frozen in its rest pose, then remeshed. Shortest paths across that surface create the branching vein curves.</p><p>Point Deform did not follow the changing bends closely enough. Ray instead records each curve point’s primitive and surface coordinates as <code>hitprim</code> and <code>hitprimuv</code>. Attribute Interpolate uses those locations on the animated bell, keeping the veins attached as it bends. Sweep gives the curves width.</p></div>
+        </div>
+        <div class="jellyfish-media-pair">
+          <figure class="jellyfish-figure"><a href="./assets/jellyfish/modules/veins.png" data-lightbox><img src="./assets/jellyfish/modules/veins.webp" alt="Branching vein curves distributed over the bell surface" width="1036" height="697" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Vein geometry · Surface-following branches</figcaption></figure>
+          <figure class="jellyfish-figure jellyfish-node"><a href="./assets/jellyfish/nodes/veins.png" data-lightbox><img src="./assets/jellyfish/nodes/veins.png" alt="Houdini vein network with shortest paths, Ray, and Attribute Interpolate" width="2300" height="2300" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Veins</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="jellyfish-system" id="arms" aria-labelledby="arms-title">
+        <div class="jellyfish-system-copy">
+          <div><p class="paige-eyebrow">03 / CLOTH &amp; RUFFLES</p><h3 id="arms-title">Ruffled arms</h3><p class="jellyfish-system-deck">A flat grid becomes a soft, folded form.</p></div>
+          <div class="jellyfish-logic"><p>Sine waves and noise displace a grid into ruffles. Twisting, remeshing, and copying it around the center build the hanging arms.</p><p>Point Deform transfers the bell’s motion to the arms. Vellum cloth and pin constraints add secondary motion, and the simulated surfaces are given thickness afterward.</p></div>
+        </div>
+        <div class="jellyfish-media-pair">
+          <figure class="jellyfish-figure"><a href="./assets/jellyfish/modules/arms.png" data-lightbox><img src="./assets/jellyfish/modules/arms.webp" alt="Ruffled arm surfaces arranged around the jellyfish center" width="891" height="790" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Arm geometry · Folded cloth surfaces</figcaption></figure>
+          <figure class="jellyfish-figure jellyfish-node"><a href="./assets/jellyfish/nodes/arms.png" data-lightbox><img src="./assets/jellyfish/nodes/arms.png" alt="Houdini ruffled arm network, labelled Tentacles in the source scene" width="2300" height="2354" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Ruffled arms <span>Scene label: Tentacles</span></figcaption></figure>
+        </div>
+      </article>
+
+      <article class="jellyfish-system" id="organ" aria-labelledby="organ-title">
+        <div class="jellyfish-system-copy">
+          <div><p class="paige-eyebrow">04 / CURVES &amp; CHARACTER</p><h3 id="organ-title">Bouncy organs</h3><p class="jellyfish-system-deck">Small loops add a playful internal rhythm.</p></div>
+          <div class="jellyfish-logic"><p>A resampled line bends into a U-shaped curve. Vellum hair and pin constraints animate it, and PolyWire turns the curve into a tube.</p><p>Tapered ends and small waves shape the tube. Four copies sit beneath the bell, with Point Deform keeping the organs connected to its motion.</p></div>
+        </div>
+        <div class="jellyfish-media-pair">
+          <figure class="jellyfish-figure"><a href="./assets/jellyfish/modules/organ.png" data-lightbox><img src="./assets/jellyfish/modules/organ.webp" alt="Four tapered U-shaped organs beneath the bell" width="625" height="301" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Organ geometry · Four U-shaped loops</figcaption></figure>
+          <figure class="jellyfish-figure jellyfish-node"><a href="./assets/jellyfish/nodes/organ.png" data-lightbox><img src="./assets/jellyfish/nodes/organ.png" alt="Houdini organ network with curve shaping, hair constraints, and Point Deform" width="2300" height="3600" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Organs</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="jellyfish-system" id="hair" aria-labelledby="hair-title">
+        <div class="jellyfish-system-copy">
+          <div><p class="paige-eyebrow">05 / PINNED ROOTS, FREE MOTION</p><h3 id="hair-title">Rim tentacles</h3><p class="jellyfish-system-deck">Fine strands trail from the moving edge.</p></div>
+          <div class="jellyfish-logic"><p>Points sampled along the bell’s lower rim become roots for copied lines. Pin constraints anchor those roots to the bell while Vellum hair lets the strands sway.</p><p>PolyWire adds visible thickness after simulation, preserving the delicate silhouette of the trailing curves.</p></div>
+        </div>
+        <div class="jellyfish-media-pair">
+          <figure class="jellyfish-figure"><a href="./assets/jellyfish/modules/hair.png" data-lightbox><img src="./assets/jellyfish/modules/hair.webp" alt="Fine tentacles hanging from sampled points around the bell rim" width="864" height="797" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Tentacle geometry · Hair simulation</figcaption></figure>
+          <figure class="jellyfish-figure jellyfish-node"><a href="./assets/jellyfish/nodes/hair.png" data-lightbox><img src="./assets/jellyfish/nodes/hair.png" alt="Houdini rim tentacle network, labelled Arms in the source scene" width="2300" height="2200" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Rim tentacles <span>Scene label: Arms</span></figcaption></figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="container paige-section" id="network" aria-labelledby="network-title">
+      <div class="paige-section-heading">
+        <span>04 / THE CONNECTED SYSTEM</span>
+        <h2 id="network-title">Bringing it together.</h2>
+        <p>The bell acts as the shared source of shape and motion. Separate branches construct and animate the other components before merging into the complete jellyfish.</p>
+      </div>
+      <figure class="jellyfish-figure jellyfish-network-overview"><a href="./assets/jellyfish/nodes/network.png" data-lightbox><img src="./assets/jellyfish/nodes/network.png" alt="Complete Houdini jellyfish node graph showing the five component branches and their final merge" width="748" height="614" loading="lazy" decoding="async"><span class="jellyfish-zoom" aria-hidden="true">↗</span></a><figcaption>Original project network · Bell, veins, organs, arms, and rim tentacles</figcaption></figure>
+      <div class="jellyfish-source-note"><p>Geometry and animation shown here are from this project’s Houdini scene. The component views show the modeling process; the motion study is a viewport capture.</p><a class="jellyfish-text-link" href="https://github.com/muyansang233-design/hw03-jellyfish" target="_blank" rel="noopener noreferrer">View project repository <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <div class="container paige-outro"><p>From a simple profile to a connected, moving creature.</p><a href="./index.html#portfolio">Back to Portfolio</a></div>
+  </main>
+
+  <footer class="paige-footer"><div class="container"><span>© <span id="current-year">2026</span> Jacky</span><a href="./index.html#portfolio">Portfolio</a></div></footer>
+
+  <dialog class="jellyfish-lightbox" aria-labelledby="lightbox-title">
+    <div class="jellyfish-lightbox-header"><h2 id="lightbox-title"></h2><button type="button" class="jellyfish-lightbox-close" aria-label="Close image viewer" autofocus>×</button></div>
+    <div class="jellyfish-lightbox-stage" tabindex="0" role="region" aria-label="Image detail"><img alt=""></div>
+    <div class="jellyfish-lightbox-footer"><span>Scroll to inspect</span><button type="button" class="jellyfish-lightbox-size" aria-pressed="false">Actual size</button><a target="_blank" rel="noopener noreferrer">Open original image ↗</a></div>
+  </dialog>
+</body>
+</html>

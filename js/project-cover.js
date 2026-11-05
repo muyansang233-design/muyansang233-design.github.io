@@ -83,7 +83,8 @@
     toggle.className = 'project-cover__toggle';
     const update = () => {
       toggle.textContent = video.paused ? '▶' : 'Ⅱ';
-      toggle.setAttribute('aria-label', video.paused ? 'Play cover video' : 'Pause cover video');
+      const label = video.paused ? 'Play cover video' : 'Pause cover video';
+      toggle.setAttribute('aria-label', window.siteI18n?.t(label) || label);
     };
     const sync = () => {
       if (userPaused || !visible || document.hidden) video.pause();

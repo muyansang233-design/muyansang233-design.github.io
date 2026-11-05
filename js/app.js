@@ -73,6 +73,34 @@ const fallbackData = {
       media: { kind: "image", src: "./water-ball/assets/cover.png" },
     },
     {
+      name: "Procedural Jellyfish",
+      type: "Procedural Modeling / Animation",
+      summary:
+        "A Houdini jellyfish built from a pulsing bell, surface-bound veins, ruffled cloth arms, and Vellum-driven strands and organs.",
+      role: "Procedural modeling, VEX deformation, and Vellum simulation.",
+      technicalFeatures: ["Procedural Anatomy", "Surface Attachment", "Vellum Simulation"],
+      tools: ["Houdini", "VEX", "Vellum"],
+      details: "./jellyfish.html",
+      modulePage: "./jellyfish.html",
+      modulePath: "./jellyfish.html",
+      isStandaloneModule: true,
+      media: { kind: "image", src: "./assets/jellyfish/overview/poster.jpg", alt: "Procedural Jellyfish animated Houdini model" },
+    },
+    {
+      name: "Chinese Dreamcore",
+      type: "Procedural Architecture / Houdini",
+      summary:
+        "A procedural residential building inspired by Chinese architecture from the 1980s through the early 2000s, with adaptable facades, exposed utilities, and projecting signs.",
+      role: "Procedural building system, facade components, and asset placement.",
+      technicalFeatures: ["Facade Systems", "Weighted Placement", "Procedural Utilities"],
+      tools: ["Houdini", "VEX", "HDA"],
+      details: "./millenium.html",
+      modulePage: "./millenium.html",
+      modulePath: "./millenium.html",
+      isStandaloneModule: true,
+      media: { kind: "image", src: "./assets/millenium/overview/current_building.webp", alt: "Chinese Dreamcore procedural residential building" },
+    },
+    {
       name: "The PAIGE",
       type: "Rendering / Graphics Study",
       summary:
@@ -864,7 +892,7 @@ init();
       cards.forEach((card) => {
         const title = card.querySelector('.project-card__title, .project-title, h2, h3, h4')?.textContent || '';
         const links = [...card.querySelectorAll('a[href]')].map((link) => link.getAttribute('href')).join(' ');
-        if (!/\bpaige\b|\baquarium\b|\btree\b|\bwater[\s-]*ball\b/i.test(`${title} ${links}`)) card.remove();
+        if (!/\bpaige\b|\baquarium\b|\btree\b|\bwater[\s-]*ball\b|\bjellyfish\b|\bmillenium\b/i.test(`${title} ${links}`)) card.remove();
       });
     };
 

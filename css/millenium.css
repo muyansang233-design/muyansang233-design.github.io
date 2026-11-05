@@ -1,0 +1,78 @@
+.millenium-page { --building-line: #28343c; }
+.building-text-link { display: inline-flex; align-items: center; gap: 20px; padding: 8px 0; font-size: 13px; font-weight: 600; }
+.millenium-page .paige-intro-copy { max-width: 1040px; padding-bottom: 0; }
+.millenium-page .paige-lead { max-width: 1000px; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.8; }
+.millenium-page .paige-section-heading p { margin: 0; }
+.millenium-page .media-topbar:not(#header) nav > a { font-size: 15px; }
+.building-video video { display: block; width: 100%; height: auto; background: #202326; }
+.building-controls-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-top: 50px; }
+.building-controls-heading h3 { color: #edf4f8; font: 600 24px/1.35 "Raleway", sans-serif; }
+.building-controls-heading p { max-width: 540px; color: #a6b8c2; font-size: 13px; }
+.building-section-copy { max-width: 900px; margin-bottom: 28px; }
+.building-variation-grid, .building-reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.building-views-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.building-floor-breakdown { margin-top: 18px; }
+.building-technical-media { display: grid; min-width: 0; gap: 12px; }
+.building-system { padding-top: 54px; scroll-margin-top: 134px; }
+.building-system + .building-system { margin-top: 58px; border-top: 1px solid var(--building-line); }
+.building-system-copy { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 28px 64px; margin-bottom: 28px; }
+.building-system h3 { margin: 0 0 12px; color: #f4f6f8; font: 600 clamp(26px, 3.2vw, 39px)/1.15 "Raleway", sans-serif; letter-spacing: -.03em; }
+.building-system-deck { max-width: 34ch; color: #a6bac6; font-size: 14px; }
+.building-logic { color: #bbc5cb; font-size: 14px; line-height: 1.85; }
+.building-logic p + p { margin-top: 14px; }
+.building-media-pair { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.building-results { min-width: 0; }
+.building-comparison { display: grid; gap: 10px; margin-top: 12px; }
+.building-comparison--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.building-comparison--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.building-figure { display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--building-line); background: #11171b; }
+.building-figure > a { position: relative; display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; background: #202326; cursor: zoom-in; }
+.building-figure img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+.building-figure figcaption { padding: 12px 16px; color: #afbdc5; font-size: 11px; }
+.building-comparison figcaption { padding: 9px; }
+.building-node > a { background: #222; }
+.building-node img { aspect-ratio: 26 / 17; object-fit: contain; }
+.building-zoom { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #8fa2ad80; background: #0a111de6; color: #e8f6ff; font-size: 20px; transition: background .2s; }
+.building-figure a:hover .building-zoom { background: #14506b; }
+.building-comparison .building-zoom { right: 5px; top: 5px; width: 24px; height: 24px; font-size: 16px; }
+.building-reference img { height: 380px; object-fit: contain; }
+.building-reference-grid article > p { margin-top: 14px; color: #a6b8c2; font-size: 12px; line-height: 1.8; }
+.building-source-note { display: flex; justify-content: space-between; align-items: start; gap: 28px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--building-line); }
+.building-source-note p { max-width: 850px; color: #a6b8c2; font-size: 13px; }
+.building-source-note a { flex: none; padding-top: 0; }
+.showcase-lightbox { position: fixed; inset: 0; width: min(1500px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 1px solid #40525e; background: #10161b; color: #edf4f8; box-shadow: 0 20px 80px #000a; }
+.showcase-lightbox::backdrop { background: #03080deb; backdrop-filter: blur(8px); }
+.showcase-lightbox[open] { display: flex; flex-direction: column; }
+.showcase-lightbox-header, .showcase-lightbox-footer { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 22px; }
+.showcase-lightbox-header h2 { font: 600 15px/1.5 "Raleway", sans-serif; }
+.showcase-lightbox-close { flex: none; width: 42px; height: 42px; padding: 0; border: 1px solid #687d8a; background: #15222c; color: #fff; font-size: 28px; cursor: pointer; }
+.showcase-lightbox-close:focus-visible, .showcase-lightbox-size:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; }
+.showcase-lightbox-stage { min-height: 0; overflow: auto; background: #202326; }
+.showcase-lightbox-stage:focus-visible { outline: 2px solid var(--highlight); outline-offset: -2px; }
+.showcase-lightbox-stage img { display: block; width: 100%; height: auto; margin-inline: auto; }
+.showcase-lightbox-stage.is-native img { width: auto; max-width: none; }
+.showcase-lightbox-footer { color: #acbec9; font-size: 12px; }
+.showcase-lightbox-size { margin-left: auto; padding: 7px 12px; border: 1px solid #687d8a; background: #15222c; color: #d6edf7; font: inherit; cursor: pointer; }
+html:has(.showcase-lightbox[open]) { overflow: hidden; }
+@media (max-width: 1199px) {
+  .millenium-page .media-topbar:not(#header) nav > a { padding-inline: 5px; font-size: 14px; }
+}
+@media (max-width: 991px) {
+  .building-system-copy { gap: 28px; }
+  .millenium-page .media-topbar:not(#header) nav > a { padding: 10px 22px 10px 15px; font-size: 17px; }
+}
+@media (max-width: 767px) {
+  .building-system { padding-top: 36px; scroll-margin-top: 106px; }
+  .building-system + .building-system { margin-top: 42px; }
+  .building-system-copy, .building-media-pair, .building-variation-grid, .building-views-grid, .building-reference-grid { grid-template-columns: 1fr; }
+  .building-system-deck { max-width: none; }
+  .building-media-pair { gap: 14px; }
+  .building-controls-heading, .building-source-note { flex-direction: column; gap: 12px; }
+  .building-figure figcaption { padding: 10px 12px; }
+  .building-comparison figcaption { padding: 8px; font-size: 10px; }
+  .showcase-lightbox { width: calc(100vw - 16px); max-height: calc(100dvh - 24px); }
+  .showcase-lightbox-header, .showcase-lightbox-footer { padding: 12px; gap: 12px; }
+  .showcase-lightbox-footer { align-items: start; flex-direction: column; gap: 4px; }
+  .showcase-lightbox-size { margin-left: 0; }
+}
+@media (max-width: 420px) { .building-comparison--3 { grid-template-columns: 1fr; } }
