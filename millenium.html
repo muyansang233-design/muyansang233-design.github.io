@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chinese Dreamcore by Jacky Pan: a Houdini procedural building study inspired by Chinese residential architecture from the 1980s through the early 2000s.">
+  <meta name="description" content="Chinese Dreamcore by Jacky Pan. A Houdini study of tiled apartment blocks, shop signs and skybridges suspended in clouds.">
   <title>Chinese Dreamcore | Jacky Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,235 +14,378 @@
   <link rel="stylesheet" href="./css/project-cover.css?v=6">
   <link rel="stylesheet" href="./css/topbar.css?v=8">
   <link rel="stylesheet" href="./css/millenium.css?v=2">
+  <link rel="stylesheet" href="./css/dreamcore.css?v=5">
   <script src="./js/i18n.js"></script>
   <script src="./js/project-cover.js?v=5" defer></script>
   <script src="./js/project-showcase.js?v=2" defer></script>
+  <script src="./js/millenium.js?v=5" defer></script>
 </head>
 <body class="paige-page millenium-page">
   <a class="paige-skip" href="#main">Skip to content</a>
-  <header class="paige-header media-topbar"><div class="container paige-header-inner"><a class="paige-brand" href="./index.html"><img src="./assets/muyan-studio-logo-white.png" alt="Muyan Studio" width="534" height="267"></a><nav aria-label="On this page"><a href="#demo"><span class="project-nav-number">01</span> Demo</a><a href="#variations"><span class="project-nav-number">02</span> Variations</a><a href="#facade"><span class="project-nav-number">03</span> Facade</a><a href="#structure"><span class="project-nav-number">04</span> Structure</a><a href="#details"><span class="project-nav-number">05</span> Details</a><a href="#credits"><span class="project-nav-number">06</span> Sources</a></nav></div></header>
+  <header class="paige-header media-topbar"><div class="container paige-header-inner"><a class="paige-brand" href="./index.html"><img src="./assets/muyan-studio-logo-white.png" alt="Muyan Studio" width="534" height="267"></a>
+      <nav aria-label="On this page">
+        <a href="#final"><span class="project-nav-number">01</span> Render</a>
+        <a href="#wfc"><span class="project-nav-number">02</span> WFC</a>
+        <a href="#building"><span class="project-nav-number">03</span> Building</a>
+        <a href="#billboards"><span class="project-nav-number">04</span> Signs</a>
+        <a href="#clouds"><span class="project-nav-number">05</span> Clouds</a>
+      </nav>
+    </div>
+  </header>
   <main id="main">
-    <section class="project-cover project-cover--houdini" aria-labelledby="project-title">
-      <div class="project-cover__media" aria-hidden="true">
-        <video muted loop playsinline preload="none" poster="./assets/millenium/video/millenium_hero.jpg">
-          <source src="./assets/millenium/video/millenium_hero.mp4" type="video/mp4">
-        </video>
+    <section id="final" class="project-cover project-cover--houdini pass-comparison" aria-labelledby="project-title">
+      <div class="pass-view project-cover__media">
+        <img src="./assets/millenium/passes/01_clay.webp" width="1920" height="1080" alt="">
+        <img src="./assets/millenium/passes/02_materials.webp" width="1920" height="1080" alt="">
+        <img src="./assets/millenium/passes/03_lighting.webp" width="1920" height="1080" alt="">
+        <img src="./assets/millenium/passes/04_clouds.webp" width="1920" height="1080" alt="A cat crosses the roof of a skybridge above the clouds between tiled apartment buildings." fetchpriority="high">
+        <span class="pass-divider" aria-hidden="true"><span></span></span>
       </div>
-      <div class="project-cover__content"><h1 id="project-title">Chinese <span>Dreamcore</span></h1></div>
+      <div class="project-cover__content">
+        <p class="artist-credit">Technical art by Jacky Pan</p>
+        <h1 id="project-title">Chinese <span>Dreamcore</span></h1>
+      </div>
+      <div class="pass-controls">
+        <div class="pass-heading">
+          <h2>One view, four passes.</h2>
+          <button class="frame-toggle" type="button" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            <span>Full frame</span><span>Back to cover</span>
+          </button>
+        </div>
+        <input type="range" min="0" max="300" value="300" aria-label="Compare render passes">
+        <div class="pass-stops">
+          <button type="button"><span>01</span> Clay</button>
+          <button type="button"><span>02</span> Materials</button>
+          <button type="button"><span>03</span> Lighting</button>
+          <button type="button"><span>04</span> Clouds</button>
+        </div>
+      </div>
     </section>
-    <div class="container paige-breadcrumb" aria-label="Breadcrumb"><a href="./index.html#portfolio">← Back to Portfolio</a><span aria-hidden="true">/</span><span>Chinese Dreamcore</span></div>
-    <section class="container paige-intro" aria-label="Project introduction"><div class="paige-intro-copy"><p class="paige-lead">For this project, I wanted to recreate the architectural styles seen in China from the 1980s through the early 2000s. The design is inspired by Chinese dreamcore, an aesthetic used in games and visual art. It evokes the uncanny atmosphere of the Backrooms while drawing on nostalgic environments that many young people in China remember from childhood.</p><p class="paige-author">A procedural building study by Jacky Pan.</p><div class="paige-tags" aria-label="Project categories"><span>Houdini</span><span>VEX</span><span>Procedural Modeling</span><span>Environment Art</span></div></div></section>
-    <section class="container paige-section" id="demo">
-      <div class="paige-section-heading"><span>01 / THE PROCEDURAL SYSTEM</span><h2>A building, from its rules.</h2><p>Watch the building take shape, then see its controls in use in a Houdini screen recording. Each component below has its own short process clip. Orange highlights mark selected points, edges, or faces.</p></div>
-      <figure class="paige-wide-media building-video"><video controls autoplay muted loop playsinline preload="none" poster="./assets/millenium/video/millenium_process_poster.jpg" width="1920" height="1080" aria-label="Procedural building node-output breakdown"><source src="./assets/millenium/video/millenium_process_demo.mp4" type="video/mp4"><a href="./assets/millenium/video/millenium_process_demo.mp4">Open video</a></video><figcaption>Selected node outputs · Houdini viewport captures</figcaption></figure>
-      <div class="building-controls-heading"><h3>Change the parameters.</h3><p>A real Houdini controls recording, presented at three times the original speed.</p></div>
-      <figure class="paige-wide-media building-video"><video controls autoplay muted loop playsinline preload="none" poster="./assets/millenium/video/building_controls_demo_poster.jpg" width="1280" height="804" aria-label="Actual Houdini procedural building controls demonstration"><source src="./assets/millenium/video/building_controls_demo.mp4" type="video/mp4"><a href="./assets/millenium/video/building_controls_demo.mp4">Open video</a></video><figcaption>Tool controls · Recorded in Houdini · 3× playback</figcaption></figure>
+    <div class="container project-scope">
+      <p>I built a Houdini generator for apartment blocks and a solver to connect them. The white tiles and faded signs come from Chinese neighborhoods of the 1980s through the early 2000s.</p>
+      <span>Houdini · VEX · Karma</span>
+    </div>
+    <section class="container paige-section" id="wfc">
+      <div class="paige-section-heading">
+        <span>02 / 3D WAVE FUNCTION COLLAPSE</span>
+        <h2>Nine towers, three bridges.</h2>
+        <p>I require a building at each end of every bridge. My 3D WFC solver fills the most constrained cell first and backtracks when no tile fits. Seed 74 produced the final layout.</p>
+      </div>
+      <div class="study-gallery">
+        <div class="study-choices" role="group" aria-label="Layout studies" hidden>
+          <button type="button" aria-controls="layout">Blockout to buildings</button>
+          <button type="button" aria-controls="seeds">Seed comparison</button>
+          <button type="button" aria-controls="bridge">Skybridge</button>
+        </div>
+        <div id="layout" class="study-panel">
+          <figure class="building-figure">
+            <a href="./assets/millenium/wfc/grid.webp" data-lightbox>
+              <img src="./assets/millenium/wfc/grid.webp" alt="Simple tower blocks and proposed bridges around a connected area of green cells." width="1035" height="812" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>Layout test · Connected ground in green</figcaption>
+          </figure>
+          <figure class="building-figure">
+            <a href="./assets/millenium/wfc/buildings.webp" data-lightbox>
+              <img src="./assets/millenium/wfc/buildings.webp" alt="Detailed apartment facades replace the blocks on the same grid." width="1035" height="812" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>Same layout · Generated buildings</figcaption>
+          </figure>
+        </div>
+        <div id="seeds" class="study-panel">
+          <figure class="building-figure">
+            <a href="./assets/millenium/wfc/seed-17.webp" data-lightbox>
+              <img src="./assets/millenium/wfc/seed-17.webp" alt="A dense layout test with orange and teal connections." width="1035" height="812" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>Test seed 17 · 9 towers, 15 bridges</figcaption>
+          </figure>
+          <figure class="building-figure">
+            <a href="./assets/millenium/wfc/seed-18.webp" data-lightbox>
+              <img src="./assets/millenium/wfc/seed-18.webp" alt="A more open layout generated by changing the random seed." width="1035" height="812" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>Test seed 18 · 6 towers, 8 bridges</figcaption>
+          </figure>
+        </div>
+        <div id="bridge" class="study-panel">
+          <figure class="building-figure">
+            <a href="./assets/millenium/wfc/bridge.webp" data-lightbox>
+              <img src="./assets/millenium/wfc/bridge.webp" alt="Blue windows along an enclosed passage between two tiled buildings." width="1035" height="812" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>Enclosed bridge · A passage between towers</figcaption>
+          </figure>
+          <figure class="building-figure cover-study">
+            <a href="./assets/millenium/overview/millenium_hero.jpg" data-lightbox>
+              <img src="./assets/millenium/overview/dreamcore.webp" alt="A close view of the cat on the bridge between the apartment blocks." width="1200" height="782" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>Scene render · The bridge above the street</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
-    <section class="container paige-section" id="variations">
-      <div class="paige-section-heading"><span>02 / BUILDING VARIATIONS</span><h2>Different silhouettes. Shared rules.</h2><p>Floor count and per-floor dimensions control the overall silhouette. Changes in footprint create setbacks and overhangs while retaining the same placement logic.</p></div>
-      <div class="building-logic building-section-copy"><p>Each floor has its own width, height, and depth. Its elevation follows the accumulated height of the floors below. These project variations show how the same system handles different arrangements.</p></div>
-      <div class="building-variation-grid"><figure class="building-figure "><a href="./assets/millenium/overview/building.png" data-lightbox><img src="./assets/millenium/overview/building.webp" alt="Original procedural building arrangement" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Original arrangement · Project variation</figcaption></figure><figure class="building-figure "><a href="./assets/millenium/overview/current_building.png" data-lightbox><img src="./assets/millenium/variants/building_variant_02.webp" alt="Current procedural building arrangement" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Current arrangement · Project variation</figcaption></figure></div>
-      <div class="building-views-grid"><figure class="building-figure "><a href="./assets/millenium/variants/building_variant_02_back.png" data-lightbox><img src="./assets/millenium/variants/building_variant_02_back.webp" alt="Rear view of the current building" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Current arrangement · Rear view</figcaption></figure><figure class="building-figure "><a href="./assets/millenium/variants/building_variant_02_side.png" data-lightbox><img src="./assets/millenium/variants/building_variant_02_side.webp" alt="Side view of the current building" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Current arrangement · Side view</figcaption></figure><figure class="building-figure "><a href="./assets/millenium/variants/building_variant_02_high.png" data-lightbox><img src="./assets/millenium/variants/building_variant_02_high.webp" alt="Opposite horizontal view of the current building" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Current arrangement · Opposite view</figcaption></figure></div>
-      <div class="building-media-pair building-floor-breakdown">
-        <figure class="building-figure building-video">
-          <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                 data-poster="./assets/millenium/video/components/floor_stack.jpg" aria-labelledby="floor_stack-process-caption">
-            <source src="./assets/millenium/video/components/floor_stack.mp4" type="video/mp4">
-            <a href="./assets/millenium/video/components/floor_stack.mp4">Open video</a>
-          </video>
-          <figcaption id="floor_stack-process-caption">Stacking the floors</figcaption>
+    <section class="container paige-section" id="building">
+      <div class="tower-study">
+        <div class="paige-section-heading">
+          <span>03 / PROCEDURAL BUILDINGS</span>
+          <h2>One generator, many facades.</h2>
+          <p>I set each floor’s footprint and height. The generator fits windows, balconies and utility lines to the new perimeter as I edit it.</p>
+        </div>
+        <figure class="building-figure tower-render">
+          <a href="./assets/millenium/overview/textured-building.webp" data-lightbox>
+            <img src="./assets/millenium/overview/textured-building.webp" alt="A five-storey building with tiled walls, rounded stair landings, ivy and projecting shop signs." width="1536" height="1220" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption>Textured building · Isolated Karma render</figcaption>
         </figure>
-        <figure class="building-figure building-node"><a href="./assets/millenium/nodes/floor_stack.png" data-lightbox><img src="./assets/millenium/nodes/floor_stack.png" alt="Actual Houdini node network for floor stacking" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Floor stacking</figcaption></figure>
+        <figure class="building-figure building-video"><video controls muted loop playsinline preload="none" data-poster="./assets/millenium/video/building_controls_demo_poster.jpg" width="1280" height="804" aria-label="Actual Houdini procedural building controls demonstration"><source src="./assets/millenium/video/building_controls_demo.mp4" type="video/mp4"><a href="./assets/millenium/video/building_controls_demo.mp4">Open video</a></video><figcaption>Editing the generator in Houdini · 3× speed</figcaption></figure>
       </div>
-    </section>
-    <section class="container paige-section" id="facade">
-      <div class="paige-section-heading"><span>03 / FACADE COMPONENTS</span><h2>The pieces of a lived-in facade.</h2><p>Windows, cages, doors, and balconies adapt to their surrounding dimensions. Compare the parameters beside the geometry and inspect the actual node networks.</p></div>
-      <article class="building-system" id="windows" aria-labelledby="windows-title"><div class="building-system-copy"><div><h3 id="windows-title">Windows</h3><p class="building-system-deck">Width follows the window count.</p></div><div class="building-logic"><p>Window groups are generated within a minimum and maximum count range. Each group carries its actual width into the layout process, so increasing the number of windows also increases the space it occupies along the facade.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/windows.png" data-lightbox><img src="./assets/millenium/modules/windows.webp" alt="Procedural building windows geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Windows · Component study</figcaption></figure><div class="building-comparison building-comparison--3" aria-label="Windows comparison"><figure class="building-figure "><a href="./assets/millenium/modules/windows_1.png" data-lightbox><img src="./assets/millenium/modules/windows_1.webp" alt="Windows: narrow window group" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Narrow window group</figcaption></figure><figure class="building-figure "><a href="./assets/millenium/modules/windows_2.png" data-lightbox><img src="./assets/millenium/modules/windows_2.webp" alt="Windows: medium window group" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Medium window group</figcaption></figure><figure class="building-figure "><a href="./assets/millenium/modules/windows_4.png" data-lightbox><img src="./assets/millenium/modules/windows_4.webp" alt="Windows: wide window group" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Wide window group</figcaption></figure></div></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/windows.png" data-lightbox><img src="./assets/millenium/nodes/windows.png" alt="Actual Houdini node network for windows" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Windows</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/windows.jpg" aria-labelledby="windows-process-caption">
-                <source src="./assets/millenium/video/components/windows.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/windows.mp4">Open video</a>
-              </video>
-              <figcaption id="windows-process-caption">Building a window group</figcaption>
-            </figure>
-          </div>
+      <div class="module-browser" id="structure">
+        <div class="module-navigation" hidden>
+          <h3 id="study-title">Component breakdown</h3>
+          <div id="study" class="study-choices module-tabs" role="tablist" aria-labelledby="study-title"></div>
         </div>
-      </article>
-      <article class="building-system" id="window_cap" aria-labelledby="window_cap-title"><div class="building-system-copy"><div><h3 id="window_cap-title">Window cages</h3><p class="building-system-deck">Protection fitted to each window group.</p></div><div class="building-logic"><p>The protective cage adapts to the window group’s dimensions. A probability parameter determines whether a cage is included, with a floor-based random seed making the choice repeatable across that floor.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/window_cap.png" data-lightbox><img src="./assets/millenium/modules/window_cap.webp" alt="Procedural building window cages geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Window cages · Component study</figcaption></figure></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/window_cap.png" data-lightbox><img src="./assets/millenium/nodes/window_cap.png" alt="Actual Houdini node network for window cages" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Window cages</figcaption></figure>
+        <article id="electrical_wires">
+          <h3>Wires</h3>
+          <p>I keep the anchors fixed and vary the sag between them. A seed makes the wire pattern repeatable.</p>
+          <div class="component-media">
+            <figure class="building-figure component-model"><a href="./assets/millenium/modules/electrical_wires.png" data-lightbox><img src="./assets/millenium/modules/electrical_wires.webp" alt="Procedural building electrical wires geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Electrical wires · Component study</figcaption></figure>
             <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/window_cap.jpg" aria-labelledby="window_cap-process-caption">
-                <source src="./assets/millenium/video/components/window_cap.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/window_cap.mp4">Open video</a>
-              </video>
-              <figcaption id="window_cap-process-caption">Fitting the window cage</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="building-system" id="sliding_doors" aria-labelledby="sliding_doors-title"><div class="building-system-copy"><div><h3 id="sliding_doors-title">Sliding doors</h3><p class="building-system-deck">One opening, different degrees of enclosure.</p></div><div class="building-logic"><p>Door panels fit the balcony’s opening, and their positions along the track depend on the enclosure parameter. Each balcony instance receives a randomized enclosure value, creating different opening amounts across the facade.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/sliding_doors.png" data-lightbox><img src="./assets/millenium/modules/sliding_doors.webp" alt="Procedural building sliding doors geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Sliding doors · Component study</figcaption></figure><div class="building-comparison building-comparison--3" aria-label="Sliding doors comparison"><figure class="building-figure "><a href="./assets/millenium/modules/doors_000.png" data-lightbox><img src="./assets/millenium/modules/doors_000.webp" alt="Sliding doors: closed" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Closed</figcaption></figure><figure class="building-figure "><a href="./assets/millenium/modules/doors_050.png" data-lightbox><img src="./assets/millenium/modules/doors_050.webp" alt="Sliding doors: partially open" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Partially open</figcaption></figure><figure class="building-figure "><a href="./assets/millenium/modules/doors_100.png" data-lightbox><img src="./assets/millenium/modules/doors_100.webp" alt="Sliding doors: open" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Open</figcaption></figure></div></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/sliding_doors.png" data-lightbox><img src="./assets/millenium/nodes/sliding_doors.png" alt="Actual Houdini node network for sliding doors" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Sliding doors</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/sliding_doors.jpg" aria-labelledby="sliding_doors-process-caption">
-                <source src="./assets/millenium/video/components/sliding_doors.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/sliding_doors.mp4">Open video</a>
-              </video>
-              <figcaption id="sliding_doors-process-caption">Assembling the sliding doors</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="building-system" id="balcony_1" aria-labelledby="balcony_1-title"><div class="building-system-copy"><div><h3 id="balcony_1-title">Covered balconies</h3><p class="building-system-deck">Dense railings beneath a corrugated cover.</p></div><div class="building-logic"><p>Covered balconies adapt to the floor height while reserving clearance above. Their opening bounds define both the door’s fitted size and the corresponding cutout in the building wall. The dense railings and corrugated cover distinguish this balcony style.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/balcony_1.png" data-lightbox><img src="./assets/millenium/modules/balcony_1.webp" alt="Procedural building covered balconies geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Covered balconies · Component study</figcaption></figure></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/balcony_1.png" data-lightbox><img src="./assets/millenium/nodes/balcony_1.png" alt="Actual Houdini node network for covered balconies" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Covered balconies</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/balcony_1.jpg" aria-labelledby="balcony_1-process-caption">
-                <source src="./assets/millenium/video/components/balcony_1.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/balcony_1.mp4">Open video</a>
-              </video>
-              <figcaption id="balcony_1-process-caption">Building the covered balcony</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="building-system" id="balcony_2" aria-labelledby="balcony_2-title"><div class="building-system-copy"><div><h3 id="balcony_2-title">Open balconies</h3><p class="building-system-deck">A lighter frame with aligned openings.</p></div><div class="building-logic"><p>Open balconies use a lighter railing arrangement. The balcony and its opening remain aligned as dimensions change, keeping the fitted doors and wall cutout consistent with the visible asset.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/balcony_2.png" data-lightbox><img src="./assets/millenium/modules/balcony_2.webp" alt="Procedural building open balconies geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Open balconies · Component study</figcaption></figure></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/balcony_2.png" data-lightbox><img src="./assets/millenium/nodes/balcony_2.png" alt="Actual Houdini node network for open balconies" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Open balconies</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/balcony_2.jpg" aria-labelledby="balcony_2-process-caption">
-                <source src="./assets/millenium/video/components/balcony_2.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/balcony_2.mp4">Open video</a>
-              </video>
-              <figcaption id="balcony_2-process-caption">Building the open balcony</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="building-system" id="air_conditioner" aria-labelledby="air_conditioner-title"><div class="building-system-copy"><div><h3 id="air_conditioner-title">Air-conditioner integration</h3><p class="building-system-deck">An imported asset, attached to the balcony.</p></div><div class="building-logic"><p>An imported air-conditioner model is positioned relative to each balcony, so it follows the balcony’s placement as part of the assembled asset.</p><p>The work here is the model’s adaptation and placement within the procedural system.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/air_conditioner.png" data-lightbox><img src="./assets/millenium/modules/air_conditioner.webp" alt="Procedural building air-conditioner integration geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Air-conditioner integration · Component study</figcaption></figure></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/air_conditioner.png" data-lightbox><img src="./assets/millenium/nodes/air_conditioner.png" alt="Actual Houdini node network for air-conditioner integration" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Air-conditioner integration</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/air_conditioner.jpg" aria-labelledby="air_conditioner-process-caption">
-                <source src="./assets/millenium/video/components/air_conditioner.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/air_conditioner.mp4">Open video</a>
-              </video>
-              <figcaption id="air_conditioner-process-caption">Fitting the imported air conditioner</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-    </section>
-    <section class="container paige-section" id="structure">
-      <div class="paige-section-heading"><span>04 / PLACEMENT &amp; STRUCTURE</span><h2>Fit the facade to the building.</h2><p>Placement carries the asset’s dimensions and opening bounds together. Structural elements then respond to each floor’s footprint and the space beneath it.</p></div>
-      <article class="building-system" id="layout_boolean" aria-labelledby="layout_boolean-title"><div class="building-system-copy"><div><h3 id="layout_boolean-title">Weighted layout &amp; openings</h3><p class="building-system-deck">Place the asset and its cutout together.</p></div><div class="building-logic"><p>The layout chooses between balcony styles and window groups using adjustable selection weights. It uses each asset’s bounding width and the available wall length to arrange the selected pieces, with spacing and corner checks constraining placement. Window count variants share the overall window weight.</p><p>The visible asset and its opening bounds travel together through placement. The bounds then define the wall cutout, keeping the opening aligned with the chosen asset.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/layout_boolean.png" data-lightbox><img src="./assets/millenium/modules/layout_boolean.webp" alt="Procedural building weighted layout &amp; openings geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Weighted layout &amp; openings · Component study</figcaption></figure></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/layout_boolean.png" data-lightbox><img src="./assets/millenium/nodes/layout_boolean.png" alt="Actual Houdini node network for weighted layout &amp; openings" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Weighted layout &amp; openings</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/layout_boolean.jpg" aria-labelledby="layout_boolean-process-caption">
-                <source src="./assets/millenium/video/components/layout_boolean.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/layout_boolean.mp4">Open video</a>
-              </video>
-              <figcaption id="layout_boolean-process-caption">Placing facade modules and cutting openings</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="building-system" id="overhang_supports" aria-labelledby="overhang_supports-title"><div class="building-system-copy"><div><h3 id="overhang_supports-title">Overhang supports</h3><p class="building-system-deck">Project down, then size the support.</p></div><div class="building-logic"><p>Candidate positions beneath each floor are projected downward toward the lower floors or ground. The distance to the hit determines the support length, and segments below a minimum length are discarded. The support-width parameter controls both thickness and the inset beneath the floor.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/overhang_supports.png" data-lightbox><img src="./assets/millenium/modules/overhang_supports.webp" alt="Procedural building overhang supports geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Overhang supports · Component study</figcaption></figure></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/overhang_supports.png" data-lightbox><img src="./assets/millenium/nodes/overhang_supports.png" alt="Actual Houdini node network for overhang supports" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Overhang supports</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/overhang_supports.jpg" aria-labelledby="overhang_supports-process-caption">
-                <source src="./assets/millenium/video/components/overhang_supports.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/overhang_supports.mp4">Open video</a>
-              </video>
-              <figcaption id="overhang_supports-process-caption">Building supports beneath overhangs</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="building-system" id="roof_railings" aria-labelledby="roof_railings-title"><div class="building-system-copy"><div><h3 id="roof_railings-title">Borders, roof &amp; railings</h3><p class="building-system-deck">Follow the footprint. Finish at the roof.</p></div><div class="building-logic"><p>Floor borders follow each floor’s footprint. Repeated posts and connecting rails form the rooftop perimeter; a final-floor condition enables this additional assembly only at the top.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/roof_railings.png" data-lightbox><img src="./assets/millenium/modules/roof_railings.webp" alt="Procedural building borders, roof &amp; railings geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Borders, roof &amp; railings · Component study</figcaption></figure></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/roof_railings.png" data-lightbox><img src="./assets/millenium/nodes/roof_railings.png" alt="Actual Houdini node network for borders, roof &amp; railings" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Borders, roof &amp; railings</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/roof_railings.jpg" aria-labelledby="roof_railings-process-caption">
-                <source src="./assets/millenium/video/components/roof_railings.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/roof_railings.mp4">Open video</a>
-              </video>
-              <figcaption id="roof_railings-process-caption">Building the floor borders and roof railings</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-    </section>
-    <section class="container paige-section" id="details">
-      <div class="paige-section-heading"><span>05 / PROCEDURAL DETAILS</span><h2>Pipes, wires, and signs.</h2><p>Utilities and signage follow the building’s edges, attachment points, and outward directions. Their placement makes the silhouette feel dense and inhabited.</p></div>
-      <article class="building-system" id="water_pipes" aria-labelledby="water_pipes-title"><div class="building-system-copy"><div><h3 id="water_pipes-title">Water pipes &amp; collars</h3><p class="building-system-deck">Find routes through connected floor boundaries.</p></div><div class="building-logic"><p>The assembled floor boundaries provide a connected routing network. A shortest-path search connects selected upper and lower positions, while branches follow floor edges and outlet extensions turn away from the building. Overlapping paths are consolidated before becoming pipes.</p><p>Connection collars follow the local path direction. Pipe thickness and collar spacing control their appearance.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/water_pipes.png" data-lightbox><img src="./assets/millenium/modules/water_pipes.webp" alt="Procedural building water pipes &amp; collars geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Water pipes &amp; collars · Component study</figcaption></figure></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/water_pipes.png" data-lightbox><img src="./assets/millenium/nodes/water_pipes.png" alt="Actual Houdini node network for water pipes &amp; collars" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Water pipes &amp; collars</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
-                     data-poster="./assets/millenium/video/components/water_pipes.jpg" aria-labelledby="water_pipes-process-caption">
-                <source src="./assets/millenium/video/components/water_pipes.mp4" type="video/mp4">
-                <a href="./assets/millenium/video/components/water_pipes.mp4">Open video</a>
-              </video>
-              <figcaption id="water_pipes-process-caption">Routing the water pipes</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="building-system" id="electrical_wires" aria-labelledby="electrical_wires-title"><div class="building-system-copy"><div><h3 id="electrical_wires-title">Electrical wires</h3><p class="building-system-deck">Let spans sag while anchors stay fixed.</p></div><div class="building-logic"><p>Attachment positions follow the floor perimeter. Corresponding points in a shared cross-section pattern connect into continuous wires, preserving their order around the building. Selected spans curve downward while their attachment points and corner sections remain fixed.</p><p>Wire thickness, count range, sagging percentage, sag depth, and variation control the result. A random seed changes the arrangement while keeping it reproducible.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/electrical_wires.png" data-lightbox><img src="./assets/millenium/modules/electrical_wires.webp" alt="Procedural building electrical wires geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Electrical wires · Component study</figcaption></figure><div class="building-comparison building-comparison--2" aria-label="Electrical wires comparison"><figure class="building-figure "><a href="./assets/millenium/modules/wires_000.png" data-lightbox><img src="./assets/millenium/modules/wires_000.webp" alt="Electrical wires: straight wires" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Straight wires</figcaption></figure><figure class="building-figure "><a href="./assets/millenium/modules/wires_100.png" data-lightbox><img src="./assets/millenium/modules/wires_100.webp" alt="Electrical wires: sagging wires" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Sagging wires</figcaption></figure></div></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/electrical_wires.png" data-lightbox><img src="./assets/millenium/nodes/electrical_wires.png" alt="Actual Houdini node network for electrical wires" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Electrical wires</figcaption></figure>
-            <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
+              <video controls muted loop playsinline preload="none" width="1920" height="1080"
                      data-poster="./assets/millenium/video/components/electrical_wires.jpg" aria-labelledby="electrical_wires-process-caption">
                 <source src="./assets/millenium/video/components/electrical_wires.mp4" type="video/mp4">
                 <a href="./assets/millenium/video/components/electrical_wires.mp4">Open video</a>
               </video>
               <figcaption id="electrical_wires-process-caption">Routing and sagging the electrical wires</figcaption>
             </figure>
+            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/electrical_wires.png" data-lightbox><img src="./assets/millenium/nodes/electrical_wires.png" alt="Actual Houdini node network for electrical wires" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Electrical wires</figcaption></figure>
+          </div>
+          <div class="building-comparison building-comparison--2" aria-label="Electrical wires comparison"><figure class="building-figure"><a href="./assets/millenium/modules/wires_000.png" data-lightbox><img src="./assets/millenium/modules/wires_000.webp" alt="Electrical wires: straight wires" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Straight wires</figcaption></figure><figure class="building-figure"><a href="./assets/millenium/modules/wires_100.png" data-lightbox><img src="./assets/millenium/modules/wires_100.webp" alt="Electrical wires: sagging wires" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Sagging wires</figcaption></figure></div>
+        </article>
+        <article id="water_pipes">
+          <h3>Pipes</h3>
+          <p>I route pipes along the shortest path on connected floor edges, merging shared segments before adding collars.</p>
+          <div class="component-media">
+            <figure class="building-figure component-model"><a href="./assets/millenium/modules/water_pipes.png" data-lightbox><img src="./assets/millenium/modules/water_pipes.webp" alt="Procedural building water pipes &amp; collars geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Water pipes &amp; collars · Component study</figcaption></figure>
+            <figure class="building-figure building-video">
+              <video controls muted loop playsinline preload="none" width="1920" height="1080"
+                     data-poster="./assets/millenium/video/components/water_pipes.jpg" aria-labelledby="water_pipes-process-caption">
+                <source src="./assets/millenium/video/components/water_pipes.mp4" type="video/mp4">
+                <a href="./assets/millenium/video/components/water_pipes.mp4">Open video</a>
+              </video>
+              <figcaption id="water_pipes-process-caption">Routing the water pipes</figcaption>
+            </figure>
+            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/water_pipes.png" data-lightbox><img src="./assets/millenium/nodes/water_pipes.png" alt="Actual Houdini node network for water pipes &amp; collars" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Water pipes &amp; collars</figcaption></figure>
+          </div>
+        </article>
+        <article id="layout_boolean">
+          <h3>Openings</h3>
+          <p>I pick facade modules by weight and fit them to the remaining wall length. Each carries a Boolean cutter, so swapping a balcony also updates the opening behind it.</p>
+          <div class="component-media">
+            <figure class="building-figure component-model"><a href="./assets/millenium/modules/layout_boolean.png" data-lightbox><img src="./assets/millenium/modules/layout_boolean.webp" alt="Procedural building weighted layout &amp; openings geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Weighted layout &amp; openings · Component study</figcaption></figure>
+            <figure class="building-figure building-video">
+              <video controls muted loop playsinline preload="none" width="1920" height="1080"
+                     data-poster="./assets/millenium/video/components/layout_boolean.jpg" aria-labelledby="layout_boolean-process-caption">
+                <source src="./assets/millenium/video/components/layout_boolean.mp4" type="video/mp4">
+                <a href="./assets/millenium/video/components/layout_boolean.mp4">Open video</a>
+              </video>
+              <figcaption id="layout_boolean-process-caption">Placing facade modules and cutting openings</figcaption>
+            </figure>
+            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/layout_boolean.png" data-lightbox><img src="./assets/millenium/nodes/layout_boolean.png" alt="Actual Houdini node network for weighted layout &amp; openings" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Weighted layout &amp; openings</figcaption></figure>
+          </div>
+        </article>
+        <article id="stairs">
+          <h3>Stairs</h3>
+          <p>The stair tool outputs both the staircase and the cutters for walls and slabs. Changing the floor height moves the landings and their openings together.</p>
+          <div class="process-steps">
+            <figure class="building-figure">
+              <a href="./assets/millenium/stairs/treads.webp" data-lightbox>
+                <img src="./assets/millenium/stairs/treads.webp" alt="Seven steps rising in a straight run." width="1200" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <figcaption><strong><span>01</span> Treads</strong> Seven steps span half a storey.</figcaption>
+            </figure>
+            <figure class="building-figure">
+              <a href="./assets/millenium/stairs/flights.webp" data-lightbox>
+                <img src="./assets/millenium/stairs/flights.webp" alt="Parallel stair flights rising in opposite directions with low side walls." width="1200" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <figcaption><strong><span>02</span> Return flight</strong> I reverse the second flight and add side walls.</figcaption>
+            </figure>
+            <figure class="building-figure">
+              <a href="./assets/millenium/stairs/landing.webp" data-lightbox>
+                <img src="./assets/millenium/stairs/landing.webp" alt="A half-round landing with a curved parapet in teal." width="1200" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <figcaption><strong><span>03</span> Landing</strong> I cut a cylinder in half for the landing.</figcaption>
+            </figure>
+            <figure class="building-figure">
+              <a href="./assets/millenium/stairs/railing.webp" data-lightbox>
+                <img src="./assets/millenium/stairs/railing.webp" alt="An orange handrail tracing the walls around the staircase." width="1200" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <figcaption><strong><span>04</span> Handrail</strong> I sweep a rail along the wall tops.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="container paige-section" id="billboards">
+      <div class="paige-section-heading">
+        <span>04 / TEXTURE-DRIVEN BILLBOARDS</span>
+        <h2>One preset, three formats.</h2>
+        <p>A preset width and a mounting line set the minimum size. Swapping the texture rebuilds the panel and frame to match the image ratio, keeping the lettering intact.</p>
+      </div>
+      <div class="study-gallery">
+        <div class="study-choices" role="group" aria-label="Billboard studies" hidden>
+          <button type="button" aria-controls="sign-render">Mounted signs</button>
+          <button type="button" aria-controls="textures">12 textures</button>
+          <button type="button" aria-controls="vertical-signs">Placement</button>
+        </div>
+        <div id="sign-render" class="study-panel">
+          <figure class="building-figure sign-render">
+            <a href="./assets/millenium/billboards/signs.webp" data-lightbox>
+              <img src="./assets/millenium/billboards/signs.webp" alt="Three mounted signs for herbal medicine, dentures and TV recycling, shown at the same scale." width="1640" height="600" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>One size preset · 3:1, 2:1 and 1:3 textures</figcaption>
+          </figure>
+        </div>
+        <div id="textures" class="study-panel">
+          <div class="sign-art">
+            <div>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/herbs.webp" data-lightbox><img src="./assets/millenium/billboards/textures/herbs.webp" alt="Herbal Decoction Service" width="1200" height="400" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Herbal Decoction Service</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/chess.webp" data-lightbox><img src="./assets/millenium/billboards/textures/chess.webp" alt="Games and Foot Baths" width="1200" height="400" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Games and Foot Baths</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/clinic.webp" data-lightbox><img src="./assets/millenium/billboards/textures/clinic.webp" alt="Chinese Medicine Clinic" width="1200" height="400" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Chinese Medicine Clinic</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/dazhong.webp" data-lightbox><img src="./assets/millenium/billboards/textures/dazhong.webp" alt="Dazhong Baths" width="1200" height="400" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Dazhong Baths</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/sunshine.webp" data-lightbox><img src="./assets/millenium/billboards/textures/sunshine.webp" alt="Sunshine Lunch Club" width="1200" height="400" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Sunshine Lunch Club</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/heritage.webp" data-lightbox><img src="./assets/millenium/billboards/textures/heritage.webp" alt="Traditional Family Medicine" width="1200" height="400" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Traditional Family Medicine</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/fairy-pool.webp" data-lightbox><img src="./assets/millenium/billboards/textures/fairy-pool.webp" alt="Fairy Pool Baths" width="1200" height="600" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Fairy Pool Baths</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/dental.webp" data-lightbox><img src="./assets/millenium/billboards/textures/dental.webp" alt="Dentures" width="1200" height="600" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Dentures</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/water-curtain.webp" data-lightbox><img src="./assets/millenium/billboards/textures/water-curtain.webp" alt="Water Curtain Cave Bathhouse" width="1200" height="600" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Water Curtain Cave Bathhouse</figcaption>
+              </figure>
+            </div>
+            <div>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/haircut.webp" data-lightbox><img src="./assets/millenium/billboards/textures/haircut.webp" alt="Barber" width="400" height="1200" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Barber</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/liwan.webp" data-lightbox><img src="./assets/millenium/billboards/textures/liwan.webp" alt="Liwan Hotel" width="400" height="1200" loading="lazy" decoding="async"></a>
+                <figcaption hidden>Liwan Hotel</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/millenium/billboards/textures/tv-recycling.webp" data-lightbox><img src="./assets/millenium/billboards/textures/tv-recycling.webp" alt="TV Recycling" width="400" height="1200" loading="lazy" decoding="async"></a>
+                <figcaption hidden>TV Recycling</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
-      </article>
-      <article class="building-system" id="billboards" aria-labelledby="billboards-title"><div class="building-system-copy"><div><h3 id="billboards-title">Vertical billboards</h3><p class="building-system-deck">Choose an axis, then turn outward.</p></div><div class="building-logic"><p>Vertical facade edges provide candidate locations and determine the billboard height. Orientation comes from the horizontal vector between the floor center and the placement position: an axis is selected, and its sign determines which way the billboard extends. The panel’s facing direction is adjusted consistently with that outward direction.</p></div></div><div class="building-media-pair"><div class="building-results"><figure class="building-figure "><a href="./assets/millenium/modules/billboards.png" data-lightbox><img src="./assets/millenium/modules/billboards.webp" alt="Procedural building vertical billboards geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Vertical billboards · Component study</figcaption></figure></div>
-          <div class="building-technical-media">
-            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/billboards.png" data-lightbox><img src="./assets/millenium/nodes/billboards.png" alt="Actual Houdini node network for vertical billboards" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Vertical billboards</figcaption></figure>
+        <div id="vertical-signs" class="study-panel">
+          <p>I place brackets on vertical facade edges. The vector from the floor center to each mounting point determines which way the sign projects.</p>
+          <div class="component-media">
+            <figure class="building-figure component-model"><a href="./assets/millenium/modules/billboards.png" data-lightbox><img src="./assets/millenium/modules/billboards.webp" alt="Procedural building vertical billboards geometry" width="960" height="720" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Vertical billboards · Component study</figcaption></figure>
             <figure class="building-figure building-video">
-              <video controls autoplay muted loop playsinline preload="none" width="1920" height="1080"
+              <video controls muted loop playsinline preload="none" width="1920" height="1080"
                      data-poster="./assets/millenium/video/components/billboards.jpg" aria-labelledby="billboards-process-caption">
                 <source src="./assets/millenium/video/components/billboards.mp4" type="video/mp4">
                 <a href="./assets/millenium/video/components/billboards.mp4">Open video</a>
               </video>
               <figcaption id="billboards-process-caption">Placing the vertical signs</figcaption>
             </figure>
+            <figure class="building-figure building-node"><a href="./assets/millenium/nodes/billboards.png" data-lightbox><img src="./assets/millenium/nodes/billboards.png" alt="Actual Houdini node network for vertical billboards" width="2600" height="1700" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Houdini nodes · Vertical billboards</figcaption></figure>
           </div>
         </div>
-      </article>
-    </section>
-    <section class="container paige-section" id="credits">
-      <div class="paige-section-heading"><span>06 / REFERENCES &amp; CREDITS</span><h2>A memory of the city.</h2><p>Dense residential facades, enclosed balconies, metal railings, and exterior equipment inform the project’s architectural vocabulary. These are external reference images.</p></div>
-      <div class="building-reference-grid">
-        <article><figure class="building-figure building-reference"><a href="./assets/millenium/references/dense_facade_reference.jpeg" data-lightbox><img src="./assets/millenium/references/dense_facade_reference.jpeg" alt="External reference image of a dense facade with projecting signs" width="480" height="640" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Reference · Dense facades and projecting signs</figcaption></figure><p>Visible watermark: Xiaohongshu ID shanzhongtian. The original post, photographer, and location have not been verified.</p></article>
-        <article><figure class="building-figure building-reference"><a href="./assets/millenium/references/caged_balconies_reference.webp" data-lightbox><img src="./assets/millenium/references/caged_balconies_reference.webp" alt="External reference image of enclosed balconies, metal railings, and air conditioners" width="250" height="320" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Reference · Caged balconies and exterior equipment</figcaption></figure><p>Source: <a href="https://aesthetics.fandom.com/wiki/File:CDream-1.png" target="_blank" rel="noopener noreferrer">Aesthetics Wiki — CDream-1.png</a>. The source page does not identify the original photographer or location.</p></article>
       </div>
-      <div class="building-source-note"><p>The hero render, process video, and current-arrangement views show the current building. The original arrangement and component studies document earlier configurations of the same system. The air-conditioner model is imported; its adaptation and procedural placement are part of this project.</p><a class="building-text-link" href="https://github.com/muyansang233-design/hw04-buildings" target="_blank" rel="noopener noreferrer">View project repository <span aria-hidden="true">↗</span></a></div>
+      <p class="workflow-credit"><strong>AI-assisted workflow</strong> AI generated the 12 textures. I built the sizing, UV and mounting tools in Houdini.</p>
     </section>
-    <div class="container paige-outro"><p>A familiar architectural language, assembled through procedural rules.</p><a href="./index.html#portfolio">Back to Portfolio</a></div>
+    <section class="container paige-section" id="clouds">
+      <div class="paige-section-heading">
+        <span>05 / VOLUMETRIC CLOUDS</span>
+        <h2>Clouds at window height.</h2>
+        <p>I used a low layer of VDB fog to hide the street while keeping the cat and skybridge in view. Smaller clusters break up the gaps between towers.</p>
+      </div>
+      <div class="process-steps">
+        <figure class="building-figure">
+          <a href="./assets/millenium/clouds/grid.webp" data-lightbox>
+            <img src="./assets/millenium/clouds/grid.webp" alt="Three hundred sample points scattered over a square grid." width="960" height="540" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><strong><span>01</span> Point grid</strong> Three samples per cell on a 10 × 10 grid.</figcaption>
+        </figure>
+        <figure class="building-figure">
+          <a href="./assets/millenium/clouds/sphere.webp" data-lightbox>
+            <img src="./assets/millenium/clouds/sphere.webp" alt="Smooth spheres of varying sizes copied to the sample points." width="960" height="540" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><strong><span>02</span> Copy to Points</strong> Vary the radius with pscale. Noise is off here.</figcaption>
+        </figure>
+        <figure class="building-figure">
+          <a href="./assets/millenium/clouds/noise.webp" data-lightbox>
+            <img src="./assets/millenium/clouds/noise.webp" alt="The same cluster with uneven, billowing sphere surfaces." width="960" height="540" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><strong><span>03</span> Perlin noise</strong> Four octaves deform the sphere before copying.</figcaption>
+        </figure>
+        <figure class="building-figure">
+          <a href="./assets/millenium/clouds/volume.webp" data-lightbox>
+            <img src="./assets/millenium/clouds/volume.webp" alt="A low bank of softly lit volumetric clouds rendered in isolation." width="960" height="540" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><strong><span>04</span> Volume render</strong> Smooth the VDB and vary fog density with Worley noise.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="container credits-strip" id="credits" aria-labelledby="credits-title">
+      <div>
+        <h2 id="credits-title">References and credits</h2>
+        <p>I adapted an imported air conditioner model for the building generator.</p>
+        <a class="building-text-link" href="https://github.com/muyansang233-design/hw04-buildings" target="_blank" rel="noopener noreferrer">Original building study <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="reference-pair">
+        <div>
+          <figure class="building-figure building-reference"><a href="./assets/millenium/references/dense_facade_reference.jpeg" data-lightbox><img src="./assets/millenium/references/dense_facade_reference.jpeg" alt="External reference image of a dense facade with projecting signs" width="480" height="640" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Reference · Dense facades and projecting signs</figcaption></figure>
+          <p>Xiaohongshu watermark · shanzhongtian</p>
+        </div>
+        <div>
+          <figure class="building-figure building-reference"><a href="./assets/millenium/references/caged_balconies_reference.webp" data-lightbox><img src="./assets/millenium/references/caged_balconies_reference.webp" alt="External reference image of enclosed balconies, metal railings, and air conditioners" width="250" height="320" loading="lazy" decoding="async"><span class="building-zoom" aria-hidden="true">↗</span></a><figcaption>Reference · Caged balconies and exterior equipment</figcaption></figure>
+          <p><a href="https://aesthetics.fandom.com/wiki/File:CDream-1.png" target="_blank" rel="noopener noreferrer">Aesthetics Wiki — CDream-1.png</a></p>
+        </div>
+        <p>Reference photos · Original photographers unverified.</p>
+      </div>
+    </section>
   </main>
-  <footer class="paige-footer"><div class="container"><span>© <span id="current-year">2026</span> Jacky</span><a href="./index.html#portfolio">Portfolio</a></div></footer>
+  <footer class="paige-footer"><div class="container"><span>© <span id="current-year">2026</span> Jacky</span><a href="./index.html#portfolio">Back to Portfolio</a></div></footer>
   <dialog class="showcase-lightbox" aria-labelledby="lightbox-title"><div class="showcase-lightbox-header"><h2 id="lightbox-title"></h2><button type="button" class="showcase-lightbox-close" aria-label="Close image viewer" autofocus>×</button></div><div class="showcase-lightbox-stage" tabindex="0" role="region" aria-label="Image preview"><img alt=""></div><div class="showcase-lightbox-footer"><span>Scroll to inspect</span><button type="button" class="showcase-lightbox-size" aria-pressed="false">Actual size</button><a target="_blank" rel="noopener noreferrer">Open original image ↗</a></div></dialog>
 </body>
 </html>

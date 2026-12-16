@@ -59,6 +59,19 @@ const fallbackData = {
   ],
   tech: [
     {
+      name: "Ruin Reclamation",
+      type: "Procedural Vegetation / Houdini",
+      summary: "English ivy follows cracks in a crumbling wall and spreads over fallen stone.",
+      role: "Vegetation HDA, vine pathfinding, leaf geometry, and Vellum guides.",
+      technicalFeatures: ["Vine Pathfinding", "L-System Leaves", "Vellum Guides"],
+      tools: ["Houdini", "Vellum", "Karma"],
+      details: "./ruin-reclamation.html",
+      modulePage: "./ruin-reclamation.html",
+      modulePath: "./ruin-reclamation.html",
+      isStandaloneModule: true,
+      media: { kind: "image", fit: "contain", src: "./assets/ruin-reclamation/cover.webp", alt: "English ivy covering a ruined stone wall and rubble" },
+    },
+    {
       name: "Water Ball",
       type: "Material / Shader Breakdown",
       summary:
@@ -88,17 +101,17 @@ const fallbackData = {
     },
     {
       name: "Chinese Dreamcore",
-      type: "Procedural Architecture / Houdini",
+      type: "Procedural Environment / Houdini",
       summary:
-        "A procedural residential building inspired by Chinese architecture from the 1980s through the early 2000s, with adaptable facades, exposed utilities, and projecting signs.",
-      role: "Procedural building system, facade components, and asset placement.",
-      technicalFeatures: ["Facade Systems", "Weighted Placement", "Procedural Utilities"],
-      tools: ["Houdini", "VEX", "HDA"],
+        "A cat crosses a skybridge above the clouds.",
+      role: "Building generator, shop signs, WFC layout and volumetric clouds.",
+      technicalFeatures: ["Procedural Buildings", "3D WFC", "VDB Clouds"],
+      tools: ["Houdini", "VEX", "Karma"],
       details: "./millenium.html",
       modulePage: "./millenium.html",
       modulePath: "./millenium.html",
       isStandaloneModule: true,
-      media: { kind: "image", src: "./assets/millenium/overview/current_building.webp", alt: "Chinese Dreamcore procedural residential building" },
+      media: { kind: "image", fit: "cover", src: "./assets/millenium/overview/dreamcore.webp", alt: "Chinese Dreamcore skybridge above the clouds" },
     },
     {
       name: "The PAIGE",
@@ -345,6 +358,7 @@ function renderPortfolio(items) {
     const wrap = document.createElement("article");
     wrap.className = item.classes.join(" ");
     wrap.classList.add("grid-item");
+    if (["contain", "cover"].includes(item.media?.fit)) wrap.classList.add(`portfolio-item--${item.media.fit}`);
     wrap.dataset.idx = `${i}`;
 
     const link = document.createElement("a");
@@ -443,7 +457,7 @@ function createPortfolioMedia(project, index) {
   const image = document.createElement("img");
   image.src = project.media.src;
   image.className = "portfolio-thumb";
-  image.alt = `${project.name} preview`;
+  image.alt = project.media.alt || `${project.name} preview`;
   image.loading = "lazy";
   image.onerror = () => {
     image.replaceWith(fallback);
@@ -892,7 +906,7 @@ init();
       cards.forEach((card) => {
         const title = card.querySelector('.project-card__title, .project-title, h2, h3, h4')?.textContent || '';
         const links = [...card.querySelectorAll('a[href]')].map((link) => link.getAttribute('href')).join(' ');
-        if (!/\bpaige\b|\baquarium\b|\btree\b|\bwater[\s-]*ball\b|\bjellyfish\b|\bmillenium\b/i.test(`${title} ${links}`)) card.remove();
+        if (!/\bpaige\b|\baquarium\b|\btree\b|\bwater[\s-]*ball\b|\bjellyfish\b|\bmillenium\b|\bruin-reclamation\b/i.test(`${title} ${links}`)) card.remove();
       });
     };
 

@@ -1,0 +1,39 @@
+---
+config:
+  theme: base
+  fontFamily: 'Arial, sans-serif'
+  themeCSS: '.edgeLabel rect { opacity: 1 !important; } .edgeLabel text { fill: #b6ccd7 !important; } .node rect { rx: 4px; }'
+  themeVariables:
+    fontSize: 17px
+    primaryColor: '#15232d'
+    primaryTextColor: '#ebf4fa'
+    primaryBorderColor: '#48616f'
+    lineColor: '#819eaf'
+    edgeLabelBackground: '#0d151a'
+    tertiaryColor: '#0d151a'
+    textColor: '#cfdee8'
+  flowchart:
+    htmlLabels: false
+    curve: basis
+    padding: 7
+    nodeSpacing: 20
+    rankSpacing: 32
+    diagramPadding: 6
+---
+flowchart LR
+  graphIn["构建寻路图"] --> roots["根点入队"]
+  roots --> mode{"仅沿<br/>地面？"}
+  mode -->|否| wall["广度优先搜索<br/>先趋光再向上"]
+  mode -->|是| ground["沿布面<br/>寻找砖缝"]
+  wall --> fork["保存路径<br/>新芽入队"]
+  ground --> fork
+  fork --> more{"还有<br/>新芽？"}
+  more -->|是| mode
+  more -->|否| ivy["沿曲线<br/>生成茎叶"]
+
+  classDef terminal fill:#10303d,stroke:#3cd3ff,color:#bcefff
+  classDef test fill:#18272e,stroke:#6d98a9,color:#e6f7ff
+  classDef path fill:#102c28,stroke:#549784,color:#afe9d4
+  class graphIn,ivy terminal
+  class mode,more test
+  class ground,wall path

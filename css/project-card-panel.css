@@ -29,6 +29,17 @@
   background-image: linear-gradient(90deg, rgba(5, 10, 18, .14), rgba(5, 10, 18, .32));
 }
 
+.portfolio-item--contain .portfolio-thumb {
+  object-fit: contain;
+  background: #000;
+}
+
+.portfolio-item--contain.project-card-morph::before {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #000;
+}
+
 .portfolio-cover-video {
   pointer-events: none;
 }
@@ -245,6 +256,12 @@
 
   .project-card-morph::before {
     opacity: 1;
+  }
+
+  .project-card-morph:is(.portfolio-item--contain, .portfolio-item--cover)::before,
+  .project-card-morph:is(.portfolio-item--contain, .portfolio-item--cover) .portfolio-element {
+    position: absolute;
+    inset: 0 0 60%;
   }
 
   .project-card-morph__panel,

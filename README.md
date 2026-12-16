@@ -39,13 +39,27 @@ python3 -m http.server 8080
 
 ## 项目封面
 
-Water Ball、Procedural Jellyfish、Chinese Dreamcore、The PAIGE、Aquarium Zen、Gnome More Shrooms、Toymare 的详情页均以 `.project-cover` section 展示标题和背景媒体。共用 `css/project-cover.css` 与 `js/project-cover.js`。
+Ruin Reclamation、Water Ball、Procedural Jellyfish、Chinese Dreamcore、The PAIGE、Aquarium Zen、Gnome More Shrooms、Toymare 的详情页均以 `.project-cover` section 展示标题和背景媒体。共用 `css/project-cover.css` 与 `js/project-cover.js`。
 
 更换封面时，编辑对应 HTML 中 `.project-cover__media` 内的 `img src`，或 `video` 的 `poster` 与 `source src`。视频使用静音循环，提供暂停按钮，滚出视口时暂停，并尊重系统的减少动态效果设置。标题保留在 `.project-cover__content` 内。
 
 Aquarium 的封面视频来自 `assets/aquarium/c1-demo-reel.mp4` 的 23–31 秒，裁去录屏界面，导出为 `cover.mp4`；`cover.jpg` 是该片段首帧。
 
-Procedural Jellyfish 与 Chinese Dreamcore 使用全宽视频封面。两页的循环短片及对应海报分别位于 `assets/jellyfish/video/jellyfish_hero.*` 与 `assets/millenium/video/millenium_hero.*`。
+Procedural Jellyfish 的视频封面和海报位于 `assets/jellyfish/video/jellyfish_hero.*`。Chinese Dreamcore 使用四张同机位渲染图，在封面拖动即可对比。
+
+## Ruin Reclamation / 废墟新生
+
+本地预览地址为 `http://localhost:8080/ruin-reclamation.html`。首页卡片和详情页译文位于 `data/site-content.json`。卡片的 `media.fit` 设为 `contain`，以便竖屏展示完整的石墙。详情页沿用 Chinese Dreamcore 的图文布局和图片放大功能。
+
+页面根据 [Ruin Reclamation 仓库](https://github.com/5660-finalproj/ruin-reclamation) 的 README 和 CIS 5660 期末演示稿编写。Jacky Pan 负责植被 HDA，Anna Dai 负责结构 HDA。渲染和过程截图取自仓库的 `media/` 目录，存放在 `assets/ruin-reclamation/`。
+
+[藤蔓寻路](http://localhost:8080/ruin-reclamation.html#pathfinding) 用 Mermaid 流程图展示建图、选路和分枝入队。下方可展开查看最终场景 `vein_ruin_demo.hipnc` 中三个 VEX 节点的代码片段。中英文图源为 `assets/ruin-reclamation/growth-en.mmd` 和 `growth-zh.mmd`。使用 Mermaid 11.12.2 将图源导出为同名 SVG，再把方向从 `flowchart LR` 换成 `flowchart TB`，导出为 `*-vertical.svg` 供窄屏使用。页面直接加载本地 SVG。
+
+[环境数据缓存](http://localhost:8080/ruin-reclamation.html#environment-cache) 使用 `vein_ruin_demo.hipnc` 第 120 帧（墙体 age 为 0.5）的 `PathConstructor/score_node_environment` 输出。四张 `nodes-*.webp` 采用同一视角，仅展示砖石上的寻路图，排除布面节点。`nodes.json` 的每行依次为 Houdini 点号、图中 x 和 y 像素坐标（1600 × 960）、`moisture`、`crevice`、`sunlight` 和 `score_environment`。页面读取 Houdini 算好的值并显示三位小数。本场景的权重分别为 0.94、0.913 和 2.268，前三张图的色标范围为 0–1，环境分为 0–4.121。更新相机或几何时需同步导出四张图及坐标数据。
+
+[落地碎砖上的生长](http://localhost:8080/ruin-reclamation.html#off-wall) 对应演示稿第 11 页。五张过程图依次展示坍塌后的砖堆、Vellum 布料贴合、连接布面与砖边、选择生长路径，以及沿曲线生成茎叶。只有分配到地面的根点沿布面生长，最后两张图还包含爬墙藤。
+
+`video/final.mp4` 是 15 秒成片，`video/collapse.mp4` 展示常春藤长成后的坍塌实验。`video/vine.mp4` 截取自 `m1_vegetation.mov` 中的 Houdini 视口。生长进度滑杆同步定位 `mesh.mp4` 和 `sprites.mp4` 的预渲染画面，两个版本均用 10 秒展示常春藤从 age 0 长到 1 的过程。
 
 ## Procedural Jellyfish
 
@@ -61,10 +75,19 @@ Process 区域使用 `assets/jellyfish/video/jellyfish_process_demo.mp4`：33.6 
 
 Anatomy 区域另有 `jellyfish_structure_demo.mp4` 结构动画：12 秒、1080p / 24 fps，将倾斜水母的五个部件沿局部 Y 轴拆开并重新合拢。原工程备份、独立可编辑 HIP 和 288 张 Houdini 连续帧位于 `/Users/muyan/Documents/Codex/2026-11-04/jellyfish_structure/`；网站仅使用最终视频与海报。
 
-## Chinese Dreamcore / Procedural Building
+## Chinese Dreamcore / 中式梦核
 
-建筑作品页为 `millenium.html`，本地预览地址为 `http://localhost:8080/millenium.html`。页面沿用现有项目页的导航、字体、深色配色与图片放大交互；首页中英文作品卡片通过 `data/site-content.json` 接入，`js/app.js` 保留备用入口。
+本地预览 [项目页](http://localhost:8080/millenium.html) 和 [最终渲染对比](http://localhost:8080/millenium.html#final)。中英文文案和首页卡片位于 `data/site-content.json`，`js/app.js` 保留英文备用入口。
 
-素材位于 `assets/millenium/`：当前场景主视图与简洁节点输出视频展示 `millenium.hipnc` 的结果；`hw04-buildings/media/` 提供项目变体、部件研究、参数对比、实际节点截图与带来源说明的参考照片。原始 PNG 保留用于放大，效果图缩略图使用 WebP。空调明确标注为导入模型，贡献为适配与程序化集成。
+`assets/millenium/passes/` 对应工程输出 `breakdown_1080p_v001` 中的四张 1920 × 1080 图。替换时请保持白模、材质、灯光、体积云的顺序和同一机位。四阶段对比集中在封面，默认显示成片。点「完整画面」可切换到无遮挡的 16∶9 画面，拖动滑杆、点选阶段或直接拖动画面都可对比。交互和布局分别位于 `js/millenium.js` 和 `css/dreamcore.css`。
 
-`video/millenium_process_demo.mp4` 为 32 秒、1920×1080、30 fps 的节点输出截图剪辑：筛选 40 个有可见变化的步骤，每张停留 0.8 秒，仅叠加右上简短操作说明与左下节点名，先展示各部件，再合成完整建筑。原始截图与工程备份位于 `/Users/muyan/Documents/Codex/2026-11-04/millenium_presentation/`；`video/building_controls_demo.mp4` 为已三倍速的真实工具操作录屏，保留现有速度，不二次加速。楼层堆叠和 12 个立面、结构及细节部件各有一段制作过程视频，位于 `video/components/`，与对应节点图一起展示。正文的 15 段视频默认静音自动循环，可同时播放，也可单独暂停或拖动进度条。工程、依赖和生成脚本不进入公开资源目录。
+其余图片也在 `assets/millenium/` 下。
+
+- `overview/textured-building.webp` 是单独取景、布光的单楼 Karma 渲染。首页卡片使用原有封面渲染图的 WebP 版本 `overview/dreamcore.webp`。
+- `stairs/` 展示踏步、折返梯段、平台和扶手，采用演示配色。`billboards/` 包含三种尺寸的独立渲染和 12 张 AI 生成的原比例店招贴图。
+- `wfc/` 展示布局测试、楼栋替换与连桥。种子 17 和 18 来自早期测试，最终场景的种子为 74。
+- `clouds/` 展示点阵、平滑球体、噪声和体积渲染。平滑球体图为关闭噪声的对照，制作时先对源球体施加噪声再复制。
+
+成片之后先展示 WFC 的布局过程，切换选项可比较种子和查看连桥。建筑章节将参数操作录屏和带材质的单楼渲染并排展示。[部件拆解](http://localhost:8080/millenium.html#structure) 默认显示电线，可点击标签或使用键盘方向键切换电线、水管、立面开洞和[楼梯](http://localhost:8080/millenium.html#stairs)。招牌章节可切换成品、12 张贴图与安装方式。
+
+页面共展示 5 段视频和 4 张节点图。视频进入视口时静音循环，离开后自动暂停。开启减少动态效果后，可手动播放。Houdini 工程和渲染缓存均保留在公开资源目录之外。

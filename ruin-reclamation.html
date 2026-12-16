@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ruin Reclamation by Jacky Pan and Anna Dai. A Houdini tool for aging stone walls and growing English ivy across the rubble.">
+  <title>Ruin Reclamation | Jacky Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/paige.css">
+  <link rel="stylesheet" href="./css/i18n.css">
+  <link rel="stylesheet" href="./css/project-cover.css?v=6">
+  <link rel="stylesheet" href="./css/topbar.css?v=8">
+  <link rel="stylesheet" href="./css/millenium.css?v=2">
+  <link rel="stylesheet" href="./css/ruin-reclamation.css?v=5">
+  <script src="./js/i18n.js"></script>
+  <script src="./js/project-cover.js?v=5" defer></script>
+  <script src="./js/project-showcase.js?v=2" defer></script>
+  <script src="./js/ruin-reclamation.js?v=4" defer></script>
+</head>
+<body class="paige-page millenium-page ruin-page">
+  <a class="paige-skip" href="#main">Skip to content</a>
+  <header class="paige-header media-topbar">
+    <div class="container paige-header-inner">
+      <a class="paige-brand" href="./index.html"><img src="./assets/muyan-studio-logo-white.png" alt="Muyan Studio" width="534" height="267"></a>
+      <nav aria-label="On this page">
+        <a href="#demo"><span class="project-nav-number">01</span> Demo</a>
+        <a href="#pathfinding"><span class="project-nav-number">02</span> Pathfinding</a>
+        <a href="#leaves"><span class="project-nav-number">03</span> Leaves</a>
+        <a href="#dynamics"><span class="project-nav-number">04</span> Dynamics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-cover project-cover--houdini" aria-labelledby="project-title">
+      <div class="project-cover__media" aria-hidden="true">
+        <img src="./assets/ruin-reclamation/hero.webp" alt="" width="2048" height="1152" fetchpriority="high">
+      </div>
+      <div class="project-cover__content"><h1 id="project-title">Ruin <span>Reclamation</span></h1></div>
+    </section>
+
+    <div class="container paige-breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html#portfolio">← Back to Portfolio</a><span aria-hidden="true">/</span><span>Ruin Reclamation</span>
+    </div>
+    <section class="container paige-intro" aria-label="Project introduction">
+      <div class="paige-intro-copy">
+        <p class="paige-lead">At Ta Prohm in Angkor, tree roots trace the joints between stones. Inspired by those roots, I built a Houdini tool that lets English ivy find its own way across fallen bricks and up the cracks in a wall.</p>
+        <p class="paige-author">CIS 5660 final project · Jacky Pan / Vegetation HDA · Anna Dai / Structure HDA</p>
+        <div class="paige-tags" aria-label="Project categories"><span>Houdini</span><span>Vellum</span><span>Karma</span><span>Procedural Vegetation</span></div>
+      </div>
+    </section>
+
+    <section class="container paige-section" id="demo" aria-labelledby="demo-title">
+      <div class="paige-section-heading">
+        <span>01 / FINAL RENDER</span>
+        <h2 id="demo-title">The wall falls. Ivy climbs.</h2>
+        <p>Our two Houdini Digital Assets can share one age control. For this shot, we animated them separately. The wall falls in the first five seconds. Ivy spreads over the ruins in the next ten.</p>
+      </div>
+      <figure class="paige-wide-media building-video">
+        <video controls muted loop playsinline preload="none" poster="./assets/ruin-reclamation/video/final.jpg"
+               width="2048" height="1152" aria-label="Stone blocks tumble to the ground before ivy spreads across the ruined wall and rubble">
+          <source src="./assets/ruin-reclamation/video/final.mp4" type="video/mp4">
+          <a href="./assets/ruin-reclamation/video/final.mp4">Open video</a>
+        </video>
+        <figcaption><span>Karma render · 15 seconds</span><span>Wall age 0 → 0.5 · Ivy age 0 → 1</span></figcaption>
+      </figure>
+      <article class="building-system">
+        <div class="building-system-copy">
+          <h3>Where the ivy takes root</h3>
+          <div class="building-logic">
+            <p>Anna’s tool uses height and support to decide when each block falls. Bullet simulates how the stones land. My ivy reads the resulting growth field, which maps moisture, crevices and shade across the ruin.</p>
+          </div>
+        </div>
+        <div class="building-variation-grid">
+          <figure class="building-figure">
+            <a href="./assets/ruin-reclamation/fall-age.webp" data-lightbox>
+              <img src="./assets/ruin-reclamation/fall-age.webp" alt="Red and yellow blocks along the top of the wall above a mostly green base" width="1357" height="866" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>Fall age · Red blocks fall first</figcaption>
+          </figure>
+          <figure class="building-figure">
+            <a href="./assets/ruin-reclamation/moisture.webp" data-lightbox>
+              <img src="./assets/ruin-reclamation/moisture.webp" alt="Green areas mark damp stone near the base of the wall and in the rubble" width="1102" height="770" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>Moisture · Green marks the wettest stone</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="container paige-section" id="pathfinding" aria-labelledby="pathfinding-title">
+      <div class="paige-section-heading">
+        <span>02 / VINE PATHFINDING</span>
+        <h2 id="pathfinding-title">Build the walk graph.</h2>
+        <p>I turn walkable curves into a graph and sample the surface once per node. Every shoot reuses the stored Houdini attributes as it searches for a path.</p>
+      </div>
+      <dl class="walk-graph-data">
+        <div>
+          <dt>Vertex → Node</dt>
+          <dd>Vertices that share a Houdini point map to one node. It stores its neighbors, moisture, proximity to crevices and local sunlight.</dd>
+        </div>
+        <div>
+          <dt>Line segment → Edge</dt>
+          <dd>Each line segment connects two nodes. I store its direction and support, then precompute a turn score for every pair of incoming and outgoing edges.</dd>
+        </div>
+        <div>
+          <dt>Pathfinding</dt>
+          <dd>Climbing shoots favor progress toward the sun, then height. To break ties, I add the first step’s support and turn scores to the next node’s environment score.</dd>
+        </div>
+      </dl>
+      <figure id="path-search" class="vine-flow">
+        <picture>
+          <source media="(max-width: 959px)" srcset="./assets/ruin-reclamation/growth-en-vertical.svg">
+          <img src="./assets/ruin-reclamation/growth-en.svg" alt="Build a walk graph and queue the roots. Ground shoots follow the cloth toward brick seams. Other shoots use breadth-first search to favor light, then height. Save each path and queue new branches. Grow stems and leaves once the queue is empty." loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <article id="environment-cache" class="building-system" aria-labelledby="cache-title">
+        <div class="building-system-copy">
+          <h3 id="cache-title">Cached environment data</h3>
+          <div class="building-logic">
+            <p>I sample moisture and crevice proximity from the nearest stone face. Pick a node and switch layers to compare its cached values.</p>
+          </div>
+        </div>
+        <div class="cache-viewer">
+          <figure>
+            <button type="button" class="cache-map" disabled aria-label="Pick a node on the wall. Press Enter to cycle through sample nodes." aria-describedby="cache-readout">
+              <img src="./assets/ruin-reclamation/nodes-moisture.webp" alt="Moisture increases toward the base of the wall and in sheltered corners" width="1600" height="960" loading="lazy" decoding="async">
+              <img src="./assets/ruin-reclamation/nodes-crevice.webp" alt="Crevice values peak along the ground and between stones" width="1600" height="960" loading="lazy" decoding="async" hidden>
+              <img src="./assets/ruin-reclamation/nodes-sunlight.webp" alt="Exposed ledges receive direct sunlight while vertical faces remain darker" width="1600" height="960" loading="lazy" decoding="async" hidden>
+              <img src="./assets/ruin-reclamation/nodes-score.webp" alt="Weighted environment scores for the same graph nodes on the wall and rubble" width="1600" height="960" loading="lazy" decoding="async" hidden>
+              <span class="cache-marker" aria-hidden="true"></span>
+            </button>
+            <figcaption>
+              <span><span>Node</span> <strong id="cache-node">#2002</strong></span>
+              <span class="cache-scale"><code>moisture</code> 0 <span aria-hidden="true"></span> <span class="cache-max">1</span></span>
+            </figcaption>
+          </figure>
+          <div class="cache-layers" role="group" aria-label="Environment layers">
+            <button type="button" data-field="moisture" aria-pressed="true">
+              <span class="cache-label">Moisture</span>
+              <span class="cache-number"><b>0.461</b> × 0.940</span>
+              <span class="cache-explanation">Low, sheltered faces hold more moisture. Upward-facing stone dries faster.</span>
+            </button>
+            <button type="button" data-field="crevice" aria-pressed="false">
+              <span class="cache-label">Crevice proximity</span>
+              <span class="cache-number"><b>0.320</b> × 0.913</span>
+              <span class="cache-explanation">This peaks at a joint or the ground and falls to zero over 0.08 units.</span>
+            </button>
+            <button type="button" data-field="sunlight" aria-pressed="false">
+              <span class="cache-label">Local sunlight</span>
+              <span class="cache-number"><b>0.270</b> × 2.268</span>
+              <span class="cache-explanation">I cast a ray toward the sun. If nothing blocks it, the surface angle sets the exposure.</span>
+            </button>
+            <button type="button" data-field="score_environment" data-max="4.121" aria-pressed="false">
+              <span class="cache-label">Environment score</span>
+              <span class="cache-number">≈ <b>1.339</b></span>
+              <span class="cache-explanation">Climbing shoots reuse this weighted sum to break ties between routes.</span>
+            </button>
+          </div>
+          <span id="cache-readout" aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </article>
+      <details class="vine-vex">
+        <summary>How the search works · VEX excerpts</summary>
+        <div>
+          <article>
+            <h4><code>build_node_graph</code></h4>
+            <p>Each node lists its neighbors. For ground shoots, I also cache the neighbors on the cloth and the distance to the nearest brick seam.</p>
+            <pre><code>int adjacent[] = neighbours(0, @ptnum);
+// …
+i[]@ground_neighbors = ground_neighbors;
+// …
+i[]@neighbors = adjacent;
+i[]@neighbor_edge_stable = edge_support;</code></pre>
+          </article>
+          <article>
+            <h4><code>score_next_candidates</code></h4>
+            <p>The dot product rewards straight growth. I precompute the combined score so each shoot can look it up by its incoming direction and candidate edge.</p>
+            <pre><code>float turn = turn_weight *
+    dot(directions[column], heading);
+append(scores, turn + hold_scores[column]
+    + float(point(0, "score_environment", next)));</code></pre>
+          </article>
+          <article>
+            <h4><code>choose_next_corner</code></h4>
+            <p>The wall search stops at the first depth that gets closer to the sun. I rank endpoints by distance gained, then height, and trace the winning path back to the tip.</p>
+            <pre><code>for (int p = best; p != tip; p = parents[p])
+    append(plan, p);
+plan = reverse(plan);</code></pre>
+          </article>
+        </div>
+      </details>
+
+      <article id="off-wall" class="building-system" aria-labelledby="off-wall-title">
+        <div class="building-system-copy">
+          <h3 id="off-wall-title">Growing over fallen bricks</h3>
+          <div class="building-logic">
+            <p>Fallen bricks land at different angles, leaving gaps between their edges. I use a simulated cloth to give the ivy a continuous surface that follows the uneven pile.</p>
+          </div>
+        </div>
+        <div class="building-views-grid vine-stages">
+          <figure class="building-figure">
+            <a href="./assets/ruin-reclamation/ruin.webp" data-lightbox>
+              <img src="./assets/ruin-reclamation/ruin.webp" alt="Houdini viewport of the broken wall and a pile of stones on the right" width="1332" height="925" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>
+              <strong><span>01</span> Settled rubble</strong>
+              <p>I start with the positions and rotations of the bricks after the collapse.</p>
+            </figcaption>
+          </figure>
+          <figure class="building-figure">
+            <a href="./assets/ruin-reclamation/cloth.webp" data-lightbox>
+              <img src="./assets/ruin-reclamation/cloth.webp" alt="A wireframe cloth draped over the fallen blocks" width="1328" height="922" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>
+              <strong><span>02</span> Drape the cloth</strong>
+              <p>I let Vellum cloth settle over the rubble, then trim it where it intersects the bricks.</p>
+            </figcaption>
+          </figure>
+          <figure class="building-figure">
+            <a href="./assets/ruin-reclamation/walk-graph.webp" data-lightbox>
+              <img src="./assets/ruin-reclamation/walk-graph.webp" alt="A connected network of possible routes across the wall and cloth" width="1323" height="917" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>
+              <strong><span>03</span> Connect the surfaces</strong>
+              <p>I join the cloth mesh to the brick edges at their contact points to build a connected walk graph.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="building-variation-grid vine-stages vine-output">
+          <figure class="building-figure">
+            <a href="./assets/ruin-reclamation/paths.webp" data-lightbox>
+              <img src="./assets/ruin-reclamation/paths.webp" alt="Selected vine paths around the openings and across the ground" width="1322" height="915" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>
+              <strong><span>04</span> Find routes through the rubble</strong>
+              <p>I assign 3 of the 11 roots to the ground. These shoots stay on the cloth, seek out brick seams and branch only along those seams.</p>
+            </figcaption>
+          </figure>
+          <figure class="building-figure">
+            <a href="./assets/ruin-reclamation/ivy.webp" data-lightbox>
+              <img src="./assets/ruin-reclamation/ivy.webp" alt="Ivy stems and leaves following the selected paths with the wall hidden" width="1305" height="915" loading="lazy" decoding="async">
+              <span class="building-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>
+              <strong><span>05</span> Grow ivy along the curves</strong>
+              <p>With the bricks hidden, the low vines trace the shape of the pile while the climbing vines follow the wall.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="container paige-section" id="leaves" aria-labelledby="leaves-title">
+      <div class="paige-section-heading">
+        <span>03 / ENGLISH IVY</span>
+        <h2 id="leaves-title">The veins shape the leaf.</h2>
+        <p>I grew the veins with an L-system and joined their tips to draw the lobes of the leaf. The same noise bends the blade and its veins together, with a stronger ripple near the edge.</p>
+      </div>
+      <div class="building-variation-grid leaf-study">
+        <figure class="building-figure">
+          <a href="./assets/ruin-reclamation/leaf.webp" data-lightbox>
+            <img src="./assets/ruin-reclamation/leaf.webp" alt="Wireframe of a single lobed ivy leaf with branching veins" width="884" height="873" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption>Leaf mesh · Six generations of veins</figcaption>
+        </figure>
+        <figure class="building-figure building-video">
+          <video controls muted loop playsinline preload="none" data-poster="./assets/ruin-reclamation/video/vine.jpg"
+                 width="1000" height="1000" aria-label="A vine extends along a curve as leaves unfold from base to tip">
+            <source src="./assets/ruin-reclamation/video/vine.mp4" type="video/mp4">
+            <a href="./assets/ruin-reclamation/video/vine.mp4">Open video</a>
+          </video>
+          <figcaption>Growth study · Houdini viewport</figcaption>
+        </figure>
+      </div>
+      <article class="building-system" aria-labelledby="compare-title">
+        <div class="building-system-copy">
+          <h3 id="compare-title">Mesh leaves and sprites</h3>
+          <div class="building-logic">
+            <p>Each leaf starts unfolding when the vine reaches it. Once it reaches full size, I swap in a shared mesh. The leaf keeps its orientation and continues to darken as it ages.</p>
+            <p>I also tried flat sprites to cut the polygon count. In this shot the sprites took longer to render. I kept the mesh leaves for their sculpted edges and raised veins.</p>
+          </div>
+        </div>
+        <div class="building-variation-grid" id="leaf-comparison">
+          <figure class="building-figure building-video">
+            <video controls muted playsinline preload="none" data-poster="./assets/ruin-reclamation/video/mesh.jpg"
+                   width="1024" height="576" aria-label="Procedural mesh leaves growing across a fixed ruin">
+              <source src="./assets/ruin-reclamation/video/mesh.mp4" type="video/mp4">
+              <a href="./assets/ruin-reclamation/video/mesh.mp4">Open video</a>
+            </video>
+            <figcaption>Procedural mesh · Jacky Pan</figcaption>
+          </figure>
+          <figure class="building-figure building-video">
+            <video controls muted playsinline preload="none" data-poster="./assets/ruin-reclamation/video/sprites.jpg"
+                   width="640" height="360" aria-label="Image-based leaves growing across the same ruin">
+              <source src="./assets/ruin-reclamation/video/sprites.mp4" type="video/mp4">
+              <a href="./assets/ruin-reclamation/video/sprites.mp4">Open video</a>
+            </video>
+            <figcaption>Sprites · Leaf artwork by ChatGPT</figcaption>
+          </figure>
+        </div>
+        <div class="ivy-controls" hidden>
+          <label for="ivy-age">Ivy age</label>
+          <input type="range" id="ivy-age" min="0" max="1" step="0.01" value="0.5" aria-controls="leaf-comparison">
+          <output for="ivy-age">0.50</output>
+        </div>
+      </article>
+    </section>
+
+    <section class="container paige-section" id="dynamics" aria-labelledby="dynamics-title">
+      <div class="paige-section-heading">
+        <span>04 / EXPERIMENTAL DYNAMICS</span>
+        <h2 id="dynamics-title">When the support gives way.</h2>
+        <p>What happens if the ivy is already there when the wall falls? I turned each vine path into a Vellum hair guide. Each point remembers which bricks support it. Once the last support falls, that point comes free and the vine sags under its own weight.</p>
+      </div>
+      <div class="building-variation-grid">
+        <figure class="building-figure">
+          <a href="./assets/ruin-reclamation/guides-001.webp" data-lightbox>
+            <img src="./assets/ruin-reclamation/guides-001.webp" alt="Green guide curves attached to the intact wall" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption>Frame 1 · Attached guides</figcaption>
+        </figure>
+        <figure class="building-figure">
+          <a href="./assets/ruin-reclamation/guides-120.webp" data-lightbox>
+            <img src="./assets/ruin-reclamation/guides-120.webp" alt="Released guide curves sagging between the remaining stones" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption>Frame 120 · Released guides</figcaption>
+        </figure>
+      </div>
+      <figure class="paige-wide-media building-video">
+        <video controls muted loop playsinline preload="none" data-poster="./assets/ruin-reclamation/video/collapse.jpg"
+               width="1024" height="576" aria-label="An ivy-covered wall crumbles and loose vines hang between the surviving blocks">
+          <source src="./assets/ruin-reclamation/video/collapse.mp4" type="video/mp4">
+          <a href="./assets/ruin-reclamation/video/collapse.mp4">Open video</a>
+        </video>
+        <figcaption><span>Established ivy · Wall collapse</span><span>Vellum hair guides · 10 seconds</span></figcaption>
+      </figure>
+      <div class="building-source-note">
+        <p>Separating the path search from leaf generation let me change how a vine climbs without rebuilding the plant. The next step is to let the roots push stones apart as they grow.</p>
+        <a class="building-text-link" href="https://github.com/5660-finalproj/ruin-reclamation" target="_blank" rel="noopener noreferrer">View project repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <div class="container paige-outro">
+      <p>Ruin Reclamation · Anna Dai and Jacky Pan · CIS 5660, Fall 2026</p>
+      <a href="./index.html#portfolio">Back to Portfolio</a>
+    </div>
+  </main>
+
+  <footer class="paige-footer"><div class="container"><span>© <span id="current-year">2026</span> Jacky</span><a href="./index.html#portfolio">Portfolio</a></div></footer>
+  <dialog class="showcase-lightbox" aria-labelledby="lightbox-title">
+    <div class="showcase-lightbox-header"><h2 id="lightbox-title"></h2><button type="button" class="showcase-lightbox-close" aria-label="Close image viewer" autofocus>×</button></div>
+    <div class="showcase-lightbox-stage" tabindex="0" role="region" aria-label="Image preview"><img alt=""></div>
+    <div class="showcase-lightbox-footer"><span>Scroll to inspect</span><button type="button" class="showcase-lightbox-size" aria-pressed="false">Actual size</button><a target="_blank" rel="noopener noreferrer">Open original image ↗</a></div>
+  </dialog>
+</body>
+</html>
