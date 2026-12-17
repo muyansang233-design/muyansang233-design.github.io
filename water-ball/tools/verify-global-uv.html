@@ -2,7 +2,7 @@
 <style>body{background:#111;color:#ddd;font:14px monospace;white-space:pre-wrap}canvas{width:320px;height:320px}</style>
 <pre id="result">Initializing…</pre><canvas id="preview" width="320" height="320"></canvas>
 <script type="module">
-import { WaterRenderer } from '../renderer.js?v=14';
+import { WaterRenderer } from '../renderer.js?v=21';
 const result=document.querySelector('#result');
 const lines=[];
 function report(line){lines.push(line);result.textContent=lines.join('\n');}
@@ -21,6 +21,15 @@ try {
   gl.bindVertexArray(r.vao);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.getVertexAttrib(0,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING));
   const count=gl.getBufferParameter(gl.ARRAY_BUFFER,gl.BUFFER_SIZE)/20;
+  if(gl.getBufferParameter(gl.ELEMENT_ARRAY_BUFFER,gl.BUFFER_SIZE)!==r.indexCount*4)throw Error('Sphere index buffer is not 32-bit');
+  const indices=new Uint32Array(r.indexCount);
+  gl.getBufferSubData(gl.ELEMENT_ARRAY_BUFFER,0,indices);
+  let maxIndex=0;
+  for(const index of indices){
+    if(index>=count)throw Error(`Sphere index ${index} exceeds vertex count ${count}`);
+    maxIndex=Math.max(maxIndex,index);
+  }
+  if(maxIndex!==count-1)throw Error('Sphere index buffer does not reach the final vertex');
   gl.bindVertexArray(null);
   const feedback=gl.createTransformFeedback(),buffer=gl.createBuffer();
   gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER,buffer);
@@ -46,7 +55,7 @@ try {
   }
   const delta=(a,b)=>a.reduce((max,value,i)=>Math.max(max,Math.abs(value-b[i])),0);
   const base=positions(6),partial=positions(6.5),full=positions(7),final=positions(8);
-  const stats={vertices:count,halfWarpDelta:delta(base,partial),fullWarpDelta:delta(base,full),finalStageDelta:delta(full,final)};
+  const stats={vertices:count,indices:r.indexCount,triangles:r.indexCount/3,indexBits:32,maxIndex,halfWarpDelta:delta(base,partial),fullWarpDelta:delta(base,full),finalStageDelta:delta(full,final)};
   if(stats.halfWarpDelta<=1e-6||stats.fullWarpDelta<=1e-6)throw Error('WPO did not respond to global UV distortion');
   if(stats.finalStageDelta>1e-6)throw Error('Stage 8 changed the shared WPO coordinates');
   for(let isolate=1;isolate<=6;isolate++)if(delta(base,positions(8,isolate))>1e-6)throw Error(`Early isolate ${isolate} enabled distortion`);

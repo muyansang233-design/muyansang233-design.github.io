@@ -1,10 +1,12 @@
-// Teaching order: these are material branches, not eight GPU render passes.
+import { vfxStages } from './vfx-stages.js?v=2';
+
+// Teaching order: eight material branches followed by three Niagara effects.
 // Original graph: source/M_Water.normalized.json and source/M_Water_Inst.normalized.json.
 // Web extension requested by the user: stage 7 shares UV distortion with WPO too.
 // Instance scalar overrides: source/instance-parameters.json.
 // The saved M_Water_325ec895cab4e2b8 HLSL confirms the core branch operations.
-// Its older WaterCurtain custom code differs from the current asset; that branch
-// is disabled by UseCurtainMask in M_Water_Inst and is excluded from this lesson.
+// WaterCurtain is disabled in M_Water_Inst and enabled separately by its child
+// M_WaterCurtain_Inst. The additional stages use their respective source assets.
 // Formula notation: sat(x) = clamp(x, 0, 1); texture powers are component-wise.
 // F = 0.04 + 0.96 * (1 - max(dot(N, V), 0))^5.
 
@@ -169,4 +171,5 @@ export const stages = [
     ],
     parameters: ["Opacity", "Absorption_opacity", "WaterFresnelAlpha_Power", "WaterAlpha_Power", "WaterAlpha_Scalar", "HemiSphereAlpha_Range", "Refraction"],
   },
+  ...vfxStages,
 ];

@@ -2,6 +2,7 @@
 // SkyAtmosphere light and scene color; it is not a recovered Unreal courtyard.
 uniform vec3 uCamera, uForward, uRight, uUp;
 uniform vec2 uResolution;
+uniform float uFloorY;
 const float TAN_HALF_FOV = 0.3249196962;
 vec3 rayDirection(vec2 pixel) {
   vec2 p = pixel / uResolution * 2.0 - 1.0;
@@ -17,7 +18,7 @@ vec3 studioEnvironment(vec3 d) {
 }
 vec3 sceneColor(vec3 origin, vec3 ray) {
   vec3 color = mix(vec3(0.024, 0.046, 0.059), vec3(0.055, 0.095, 0.109), clamp(0.5 + ray.y, 0.0, 1.0));
-  float floorT = (-1.22 - origin.y) / ray.y;
+  float floorT = (uFloorY - origin.y) / ray.y;
   if (ray.y < -0.0001 && floorT > 0.0) {
     vec3 hit = origin + ray * floorT;
     vec2 cell = hit.xz * 1.3;

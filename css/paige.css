@@ -227,9 +227,148 @@ html {
   font-size: 12px;
 }
 
-.paige-final-render {
-  border-color: #385554;
+#scene.pass-comparison {
+  container-type: inline-size;
+  --inner-stops: 4;
 }
+
+#scene .pass-caption { text-wrap: pretty; }
+
+/* Align the six ticks with the slider thumb's travel, including its radius. */
+#scene .pass-stops {
+  margin-inline: calc(var(--thumb-size) / 2);
+}
+#scene .pass-stops button { min-width: 0; }
+#scene .pass-stops button:first-child { margin-left: calc(var(--thumb-size) / -2); }
+#scene .pass-stops button:last-child { margin-right: calc(var(--thumb-size) / -2); }
+
+@container (max-width: 820px) {
+  #scene .paige-section-heading h2 { font-size: clamp(30px, 5vw, 44px); }
+  #scene .paige-code article { grid-template-columns: minmax(0, 1fr); }
+  #scene .pass-stops button { font-size: 12px; }
+  #scene .pass-stops button span { display: block; margin-right: 0; font-size: 10px; }
+}
+
+@container (max-width: 580px) {
+  #scene .pass-footer { align-items: baseline; }
+  #scene .pass-caption { min-height: 5.1em; }
+  #scene .pass-stops button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  #scene .pass-stops button:first-child { align-items: flex-start; }
+  #scene .pass-stops button:last-child { align-items: flex-end; }
+}
+
+@media (max-width: 360px) {
+  #scene.pass-comparison { width: calc(100% - 32px); }
+}
+
+.paige-code {
+  margin-top: 22px;
+  border-block: 1px solid #2b3941;
+  color: #bbc5cb;
+  font-size: 14px;
+}
+
+.paige-code summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.paige-code summary::-webkit-details-marker { display: none; }
+.paige-code summary:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 4px;
+}
+
+.paige-code summary span {
+  color: var(--highlight);
+  font-weight: 600;
+}
+
+.paige-code summary strong {
+  color: #dbe4e9;
+  font-weight: 500;
+}
+
+.paige-code summary:hover strong { color: white; }
+.paige-code summary small {
+  font: 12px/1.5 ui-monospace, monospace;
+  color: #a2b6bf;
+}
+
+.paige-code summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 4px;
+  border: solid var(--highlight);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.paige-code[open] summary::after {
+  margin-block: 4px 0;
+  transform: rotate(225deg);
+}
+
+.paige-code article {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2.25fr);
+  gap: 16px clamp(24px, 4vw, 64px);
+  padding: 20px 0 28px;
+}
+
+.paige-code article + article { border-top: 1px solid #202a30; }
+.paige-code h3 {
+  margin-bottom: 10px;
+  color: #edf5f4;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.paige-code code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+
+.paige-listing {
+  align-self: start;
+  border: 1px solid #27343b;
+  background: #0e151b;
+}
+
+.paige-file {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 18px;
+  background: #152028;
+  color: #a5b9c5;
+  font: 12px/1.5 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.paige-file code { color: #87ddd4; }
+.paige-file span { flex: none; }
+.paige-listing pre {
+  padding: 16px 18px;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d7e1e8;
+}
+
+.paige-listing .keyword { color: #c6afff; }
+.paige-listing .number { color: #ffc28e; }
+.paige-listing .function { color: #79dfd3; }
+.paige-listing .comment { color: #90a5ae; }
 
 .paige-compare {
   display: grid;
@@ -362,6 +501,11 @@ html {
   .paige-header nav a { font-size: 11px; }
   .paige-section-heading { grid-template-columns: 1fr; gap: 14px; }
   .paige-compare { grid-template-columns: 1fr; }
+  .paige-code article { grid-template-columns: minmax(0, 1fr); }
+  .paige-code summary { grid-template-columns: 1fr auto auto; gap: 4px 12px; }
+  .paige-code summary strong { grid-area: 2 / 1 / 3 / -1; font-size: 13px; }
+  .paige-listing pre { padding: 12px; font-size: 12px; }
+  .paige-file { padding-inline: 12px; }
   .paige-outro { align-items: start; flex-direction: column; }
 }
 

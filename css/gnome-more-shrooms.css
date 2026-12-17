@@ -1,90 +1,233 @@
-body.gnome-page { background: #0a0b11; color: #f4f5f6; }
-html { scroll-behavior: smooth; }
-.gnome-page a:focus-visible { outline: 2px solid var(--highlight); outline-offset: 4px; }
-.gnome-skip { position: fixed; top: -80px; left: 16px; z-index: 1100; padding: 10px 14px; background: #fff; color: #0a0b11; }
-.gnome-skip:focus { top: 12px; }
-.gnome-header { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #252b30; background: rgba(10, 11, 17, 0.96); backdrop-filter: blur(16px); }
-.gnome-header-inner { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.gnome-brand { display: inline-flex; align-items: center; flex: none; }
-.gnome-brand img { display: block; width: auto; height: 48px; }
-.gnome-header nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); }
-.gnome-header nav a { color: #c8d0d7; font: 600 13px/1.4 "Raleway", sans-serif; }
-.gnome-header nav a:hover, .gnome-breadcrumb a:hover, .gnome-footer a:hover { color: #fff; }
-.gnome-breadcrumb { padding-top: 26px; display: flex; gap: 12px; color: #7f909a; font-size: 13px; }
-.gnome-breadcrumb a { color: #c9d5db; }
-.gnome-hero { padding-top: clamp(46px, 7vw, 90px); }
-.gnome-kicker, .gnome-section-heading > span, .gnome-jump > span { color: var(--highlight); font: 700 11px/1.4 "Raleway", sans-serif; letter-spacing: 0.18em; }
-.gnome-hero h1 { max-width: 1000px; margin: 18px 0 16px; color: #fff; font: 800 clamp(3.2rem, 8vw, 7.6rem)/0.94 "Raleway", sans-serif; letter-spacing: -0.06em; }
-.gnome-hero h1 span { color: var(--highlight); }
-.gnome-lead { color: #e6eded; font: 700 clamp(1.25rem, 2.8vw, 2rem)/1.35 "Raleway", sans-serif; }
-.gnome-summary { max-width: 790px; margin-top: 14px; color: #bdc8cf; font-size: 16px; line-height: 1.8; }
-.gnome-byline { margin-top: 18px; color: #889aa3; font-size: 12px; }
-.gnome-awards { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0; }
-.gnome-awards > div { display: flex; align-items: center; gap: 10px; min-width: 215px; padding: 8px 13px 8px 8px; border: 1px solid #28353d; background: #10151b; color: #b9c7ce; font-size: 11px; line-height: 1.45; }
-.gnome-awards img { width: 54px; height: 54px; object-fit: contain; }
-.gnome-awards strong { color: #fff; font: 700 13px/1.45 "Raleway", sans-serif; }
-.gnome-cover { margin: 0; border: 1px solid #26343a; background: #10151b; }
-.gnome-cover img { display: block; width: 100%; height: auto; }
-.gnome-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 38px; padding-top: 20px; padding-bottom: 20px; border-top: 1px solid #283038; border-bottom: 1px solid #283038; }
-.gnome-jump a { color: #b7c4ca; font-size: 12px; }
-.gnome-jump a:hover { color: var(--highlight); }
-.gnome-section { padding-top: clamp(72px, 9vw, 120px); scroll-margin-top: 90px; }
-.gnome-section-heading { margin-bottom: 30px; }
-.gnome-section-heading h2 { margin: 15px 0 0; color: #fff; font: 700 clamp(2rem, 4vw, 3.6rem)/1.08 "Raleway", sans-serif; letter-spacing: -0.04em; }
-.gnome-section-heading p { max-width: 690px; margin-top: 16px; color: #b8c4ca; font-size: 14px; line-height: 1.8; }
-.gnome-overview-grid, .gnome-credit-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.75fr); gap: clamp(30px, 6vw, 90px); }
-.gnome-story p { max-width: 780px; margin-bottom: 17px; color: #c6d0d5; font-size: 15px; line-height: 1.9; }
-.gnome-facts { margin: 0; padding: 0; border-top: 1px solid #2b373f; }
-.gnome-facts div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 15px 0; border-bottom: 1px solid #2b373f; }
-.gnome-facts dt { color: #7894a0; font: 700 11px/1.5 "Raleway", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; }
-.gnome-facts dd { margin: 0; color: #edf1f2; font-size: 13px; }
-.gnome-video { aspect-ratio: 16 / 9; max-width: 1000px; border: 1px solid #2b3a43; background: #090c10; }
-.gnome-video iframe { display: block; width: 100%; height: 100%; border: 0; }
-.gnome-loop { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 30px; }
-.gnome-loop span { padding: 9px 13px; border: 1px solid #35616a; color: #d4eeee; background: #102028; font: 600 12px/1.3 "Raleway", sans-serif; }
-.gnome-loop span:not(:last-child)::after { content: "→"; margin-left: 13px; color: var(--highlight); }
-.gnome-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.gnome-rules article { padding: 22px; border: 1px solid #29353d; background: #10151b; }
-.gnome-rules article > span { color: var(--highlight); font: 700 10px/1.4 "Raleway", sans-serif; letter-spacing: 0.15em; }
-.gnome-rules h3, .gnome-gameplay-details h3, .gnome-credit-layout h3 { margin: 11px 0 8px; color: #fff; font: 700 18px/1.35 "Raleway", sans-serif; }
-.gnome-rules p, .gnome-gameplay-details li, .gnome-credit-layout p { color: #b9c7cc; font-size: 13px; line-height: 1.7; }
-.gnome-gameplay-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 6vw, 90px); margin-top: 45px; }
-.gnome-gameplay-details ul { margin: 0; padding-left: 18px; }
-.gnome-gameplay-details li { margin-bottom: 8px; }
-.gnome-gameplay-details strong { color: #fff; }
-.gnome-gallery { display: grid; gap: 24px; }
-.gnome-gallery figure { width: min(100%, 1000px); margin: 0 auto; border: 1px solid #26333b; background: #10151b; }
-.gnome-gallery img { display: block; width: 100%; height: auto; }
-.gnome-gallery figcaption { padding: 10px 14px; color: #8499a3; font: 600 11px/1.5 "Raleway", sans-serif; letter-spacing: 0.08em; }
-.gnome-credit-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.gnome-credit-layout h3:first-child { margin-top: 0; }
-.gnome-credit-layout strong { color: #fff; }
-.gnome-credit-layout p { margin-bottom: 20px; }
-.gnome-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.gnome-tags span { padding: 6px 10px; border: 1px solid #31424a; border-radius: 99px; color: #c4d1d5; font-size: 11px; }
-.gnome-team { margin: 0; padding: 0; list-style: none; }
-.gnome-team li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #263139; color: #aebec5; font-size: 12px; }
-.gnome-team li strong { white-space: nowrap; }
-.gnome-team li span { text-align: right; }
-.gnome-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 55px; }
-.gnome-links a { padding: 12px 17px; border: 1px solid var(--highlight); color: var(--highlight); font: 700 12px/1.4 "Raleway", sans-serif; }
-.gnome-links a:hover { background: var(--highlight); color: #0a0b11; }
-.gnome-link-note { max-width: 680px; margin-top: 12px; padding-bottom: 100px; color: #8598a1; font-size: 12px; }
-.gnome-footer { border-top: 1px solid #202a30; background: #080a0e; }
-.gnome-footer .container { display: flex; justify-content: space-between; gap: 20px; padding-top: 22px; padding-bottom: 22px; color: #87979f; font-size: 12px; }
-.gnome-footer a { color: #bfcbd0; }
-@media (max-width: 800px) {
-  .gnome-overview-grid, .gnome-credit-layout, .gnome-gameplay-details { grid-template-columns: 1fr; }
-  .gnome-rules { grid-template-columns: 1fr; }
-  .gnome-header-inner { min-height: 66px; }
-  .gnome-brand img { height: 42px; }
-  .gnome-header nav { gap: 12px; }
-  .gnome-header nav a { font-size: 11px; }
+.gnome-page {
+  --accent: #ffb53e;
+  --highlight: var(--accent);
+  --link: var(--accent);
+  --ink: #101316;
+  --line: #30373b;
+  --muted: #b9c2c7;
+  background: var(--ink);
+  color: #faf7ee;
+}
+.gnome-page .container { width: min(1100px, 88%); }
+.gnome-page a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.gnome-skip { position: fixed; top: -80px; left: 16px; z-index: 1100; padding: 10px 14px; background: #fff; color: var(--ink); }
+.gnome-skip:focus { top: 12px; color: var(--ink); }
+.gnome-header::before {
+  inset-block-end: -22px;
+  background: linear-gradient(#0a0e12fa, #0a0e12eb 64%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.gnome-header.media-topbar:not(#header) nav > a { color: #e8eaed; }
+.gnome-header.media-topbar:not(#header) nav > a:hover { color: var(--accent); }
+
+/* The victory scene and title mark are separate game textures. */
+.gnome-page .project-cover { min-height: clamp(540px, 48vw, 820px); }
+.gnome-page .project-cover__media {
+  overflow: hidden;
+  mask-image: linear-gradient(#000 68%, transparent 100%);
+}
+.gnome-page .project-cover__media img { position: absolute; left: 12%; top: -6%; height: 114%; object-position: 39% center; background-color: #f9e9d3; }
+.gnome-page .project-cover__media::before { display: none; }
+.gnome-page .project-cover__media::after {
+  background: linear-gradient(90deg, var(--ink) 15%, transparent 43%),
+    linear-gradient(180deg, #090f17ed, #090f1770 16%, transparent 35%),
+    linear-gradient(90deg, #101316f7, #101316de 30%, #1013161c 70%, transparent);
+}
+.gnome-page .project-cover__content { width: min(1340px, 91%); padding: 120px 0 50px; }
+.gnome-intro { width: 48%; text-align: center; }
+.gnome-intro h1 { max-width: 88%; margin: auto; }
+.gnome-intro h1 img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 18px #09070470); }
+.gnome-intro p { margin: 24px 0; font: 800 clamp(19px, 2vw, 31px)/1.25 "Raleway", sans-serif; letter-spacing: -.03em; text-wrap: balance; }
+.gnome-links { display: grid; justify-content: center; gap: 8px; }
+.gnome-links a, .gnome-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  color: #fff1d7;
+  font: 800 17px/1.4 "Raleway", sans-serif;
+}
+.gnome-links a {
+  gap: 14px;
+  min-height: 2.5em;
+  font-size: clamp(21px, 1.8vw, 26px);
+}
+.gnome-links img { width: 2.7em; height: 2em; object-fit: contain; }
+.gnome-links a:is(:hover,:focus-visible), .gnome-button:is(:hover,:focus-visible) { color: var(--accent); }
+
+.gnome-awards { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 22px; border-block: 1px solid var(--line); }
+.gnome-awards a { font: 800 18px/1.3 "Raleway", sans-serif; }
+.gnome-awards div { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.gnome-awards img { width: 64px; height: auto; }
+.gnome-awards strong { display: block; font-size: 16px; color: #fff; }
+
+#main .gnome-section { margin-block: clamp(64px, 8vw, 110px); padding: 0; }
+.gnome-section h2 {
+  display: grid;
+  place-items: center;
+  width: min(100%, 415px);
+  aspect-ratio: 685 / 144;
+  margin: 0 auto clamp(26px, 4vw, 44px);
+  padding: 0 20px;
+  background: url("../assets/gnome-more-shrooms/game/textures/UI/tutorial-bg.png") center / 100% 100% no-repeat;
+  color: #312113;
+  font: 900 clamp(24px, 6.4vw, 36px)/1.08 "Raleway", sans-serif;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+.gnome-section h3 { text-wrap: balance; font: 800 clamp(23px, 2.5vw, 32px)/1.25 "Raleway", sans-serif; letter-spacing: -.02em; }
+.gnome-section h4, .gnome-crops dt { font: 800 19px/1.35 "Raleway", sans-serif; }
+.gnome-section p, .gnome-crops dd { color: var(--muted); font-size: 16px; line-height: 1.8; }
+.gnome-columns { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 86px); }
+.gnome-story p + p { margin-top: 16px; }
+.gnome-facts div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding-block: 16px; border-top: 1px solid var(--line); }
+.gnome-facts div:last-child { border-bottom: 1px solid var(--line); }
+.gnome-facts dt, .gnome-crops .gnome-traits { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.gnome-facts dd { font-size: 14px; }
+.gnome-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #060709; }
+.gnome-watch { display: block; width: fit-content; margin: 14px 0 0 auto; font-size: 14px; }
+
+.gnome-mechanics > p, .gnome-goal p, .gnome-handbook > p { max-width: 78ch; margin-top: 10px; }
+.gnome-mechanics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 26px 0 clamp(48px, 6vw, 80px);
+}
+.gnome-mechanics-grid article {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #191e22;
+}
+.gnome-mechanics-grid img { display: block; width: 100%; height: auto; }
+.gnome-mechanics-grid article > div { padding: 20px; }
+.gnome-mechanics-grid h4 { font-size: clamp(20px, 1.7vw, 24px); }
+.gnome-mechanics-grid a { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: inherit; }
+.gnome-mechanics-grid a::before { content: ""; position: absolute; inset: 0; }
+.gnome-mechanics-grid a::after { content: "↓"; color: var(--accent); font: 20px/1 sans-serif; }
+.gnome-mechanics-grid article:is(:hover, :focus-within) { border-color: var(--accent); }
+.gnome-mechanics-grid p { margin-top: 10px; font-size: 15px; line-height: 1.7; }
+.gnome-steps {
+  margin-top: 42px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.gnome-steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 16px clamp(32px, 5vw, 72px);
+  counter-increment: step;
+}
+.gnome-steps li + li { margin-top: 36px; }
+.gnome-step-copy {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px 16px;
+}
+.gnome-step-copy img { object-fit: contain; }
+.gnome-step-copy h4::before {
+  display: block;
+  content: counter(step, decimal-leading-zero);
+  font: 800 14px/1.35 "Raleway", sans-serif;
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.gnome-step-copy h4 { font-size: clamp(20px, 2vw, 26px); text-wrap: balance; }
+.gnome-step-copy p { grid-column: 1 / -1; }
+.gnome-steps a { display: block; position: relative; cursor: zoom-in; }
+.gnome-steps a::after {
+  content: "⤢";
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: #101316da;
+  font: 22px/1 sans-serif;
+  color: white;
+}
+.gnome-steps a:is(:hover,:focus-visible)::after { background: var(--accent); color: var(--ink); }
+.gnome-steps figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.gnome-steps figcaption { margin-top: 10px; padding-right: 42px; color: var(--muted); font-size: 14px; font-weight: 600; }
+
+.gnome-handbook { margin-top: clamp(64px, 8vw, 110px); }
+.gnome-handbook h3 { display: flex; align-items: center; gap: 14px; }
+.gnome-crops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 74px);
+  margin-top: 34px;
+}
+.gnome-crops dd { margin-top: 6px; font-size: 15px; line-height: 1.7; }
+.gnome-crops > div { position: relative; padding: 24px 0 24px 90px; border-top: 1px solid var(--line); }
+.gnome-crops img { position: absolute; left: -18px; top: 4px; width: 104px; height: 104px; }
+.gnome-crops .gnome-traits { color: #f4bf6c; margin-top: 3px; }
+.gnome-play, .gnome-entry, .gnome-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.gnome-play { justify-content: center; flex-wrap: wrap; gap: 20px 48px; }
+.gnome-play p { max-width: 50ch; }
+.gnome-contribution h4 { margin: 24px 0 4px; }
+.gnome-contribution h3, .gnome-team { margin-bottom: 12px; }
+.gnome-team { margin-top: 14px; padding: 0; list-style: none; }
+.gnome-team li { display: flex; justify-content: space-between; gap: 12px; padding-block: 9px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.gnome-team span { color: var(--muted); text-align: right; }
+.gnome-entry { margin-top: 34px; }
+.gnome-entry p, .gnome-entry a, .gnome-footer { font-size: 14px; }
+.gnome-entry a { flex-shrink: 0; }
+.gnome-footer { border-top: 1px solid var(--line); padding-block: 26px; color: var(--muted); }
+
+@media (min-width: 992px) and (max-width: 1120px) {
+  .gnome-header.media-topbar:not(#header) nav > a { font-size: 16px; }
+}
+@media (min-width: 700px) and (max-width: 960px) {
+  .gnome-mechanics-grid article { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .gnome-mechanics-grid img { height: 100%; object-fit: cover; }
+}
+@media (max-width: 960px) {
+  .gnome-button { font-size: 15px; }
+  .gnome-awards { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .gnome-awards a { grid-column: 1 / -1; }
+  .gnome-awards div { flex-direction: column; gap: 6px; }
+  .gnome-awards strong { font-size: 14px; }
+  .gnome-crops > div { padding-left: 0; }
+  .gnome-crops dt { display: flex; align-items: center; gap: 14px; }
+  .gnome-crops img { position: static; width: 80px; height: 80px; margin: -12px -10px -12px -15px; }
+  .gnome-mechanics-grid { grid-template-columns: 1fr; }
+  .gnome-steps li { grid-template-columns: minmax(0, 1fr); }
+  .gnome-step-copy { gap: 10px 14px; }
+  .gnome-steps figcaption { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .gnome-page .project-cover { min-height: 0; }
+  .gnome-page .project-cover__media { height: min(85vw, 420px); }
+  .gnome-page .project-cover__media img { left: 0; top: 0; object-position: 58% center; }
+  .gnome-page .project-cover__media::after { background: linear-gradient(#090f17ec, transparent 46%); }
+  .gnome-page .project-cover__content { padding: min(66vw, 322px) 0 40px; }
+  .gnome-intro { width: 100%; }
+  .gnome-intro h1 { max-width: min(78vw, 360px); }
+  .gnome-columns, .gnome-crops { grid-template-columns: 1fr; }
+  .gnome-crops > div { padding-block: 18px; }
+  .gnome-play { text-align: center; }
+  .gnome-entry { flex-direction: column; align-items: start; }
+  .gnome-team li { font-size: 13px; }
 }
 @media (max-width: 480px) {
-  .gnome-header nav a:nth-child(2) { display: none; }
-  .gnome-awards > div { min-width: 100%; }
-  .gnome-team li { flex-direction: column; gap: 2px; }
-  .gnome-team li span { text-align: left; }
+  .gnome-awards { gap: 12px 6px; }
+  .gnome-awards img { width: 52px; }
+  .gnome-awards div { font-size: 11px; line-height: 1.5; text-wrap: balance; }
+  .gnome-awards strong { font-size: 12px; margin-top: 3px; }
+  .gnome-section p { font-size: 15px; }
+  .gnome-section h4 { font-size: 18px; }
+  .gnome-facts div { grid-template-columns: 76px 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gnome-page *, .gnome-page *::before, .gnome-page *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+@media (prefers-reduced-motion: reduce) { .gnome-page a { transition: none; } }

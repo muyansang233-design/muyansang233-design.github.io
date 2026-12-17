@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A real-time WebGL fireball by Jacky Pan. Orbit the effect and explore the GLSL shaders behind its shape, flames and ripples.">
+  <title>Fireball | Jacky Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/paige.css">
+  <link rel="stylesheet" href="./css/i18n.css">
+  <link rel="stylesheet" href="./css/project-cover.css?v=6">
+  <link rel="stylesheet" href="./css/topbar.css?v=9">
+  <link rel="stylesheet" href="./css/millenium.css?v=2">
+  <link rel="stylesheet" href="./css/fireball.css?v=2">
+  <script src="./js/i18n.js"></script>
+  <script src="./js/project-cover.js?v=6" defer></script>
+  <script src="./js/project-showcase.js?v=3" defer></script>
+  <script type="module" src="./js/fireball.js?v=2"></script>
+</head>
+<body class="paige-page millenium-page fireball-page">
+  <a class="paige-skip" href="#main">Skip to content</a>
+  <header class="paige-header media-topbar">
+    <div class="container paige-header-inner">
+      <a class="paige-brand" href="./index.html"><img src="./assets/muyan-studio-logo-white.png" alt="Muyan Studio" width="534" height="267"></a>
+      <nav aria-label="On this page">
+        <a href="#preview"><span class="project-nav-number">01</span> Interactive</a>
+        <a href="#geometry"><span class="project-nav-number">02</span> Geometry</a>
+        <a href="#layers"><span class="project-nav-number">03</span> Layers</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="project-cover" aria-labelledby="fire-title">
+      <div class="project-cover__media" aria-hidden="true">
+        <video muted loop playsinline preload="none" poster="./assets/fireball/hero.webp">
+          <source src="./assets/fireball/hero.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="project-cover__content">
+        <h1 id="fire-title">Fireball<span aria-hidden="true">.</span></h1>
+      </div>
+    </section>
+
+    <div class="container paige-breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html#portfolio">← Back to Portfolio</a><span aria-hidden="true">/</span><span>Fireball</span>
+    </div>
+    <section class="container" id="preview" aria-labelledby="preview-title">
+      <div class="fire-intro">
+        <span class="fire-kicker">01 / REAL-TIME VFX</span>
+        <h2 id="preview-title">Live preview.</h2>
+        <p>I built a stylized fireball in WebGL 2. Three concentric shells share one moving silhouette, each with its own GLSL fragment shader.</p>
+      </div>
+      <div class="fire-stage">
+        <div class="fire-screen">
+          <video id="fire-video" src="./assets/fireball/preview.mp4" poster="./assets/fireball/cover.webp" muted loop playsinline controls preload="none" aria-label="Recorded preview of the fireball"></video>
+          <canvas id="fire-canvas" tabindex="0" hidden aria-label="Interactive fireball. Drag or use the arrow keys to orbit. Press Space to pause or play."></canvas>
+          <span class="fire-hint" hidden>Drag to orbit</span>
+          <span class="fire-gain" hidden>Isolated ripples · 8× opacity</span>
+        </div>
+        <div class="fire-transport" hidden>
+          <div class="fire-switch" role="group" aria-label="Live shader view">
+            <button type="button" data-view="final" aria-pressed="true">Full effect</button>
+            <button type="button" data-view="core" aria-pressed="false">Core</button>
+            <button type="button" data-view="flame" aria-pressed="false">Flames</button>
+            <button type="button" data-view="waves" aria-pressed="false">Ripples</button>
+          </div>
+          <button type="button" id="fire-play" aria-label="Pause animation">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+              <path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+              <path class="play-icon" d="M6 3v18l15-9z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="fire-settings" hidden>
+        <div>
+          <label for="tail">Tail length</label><output for="tail">0.70</output>
+          <input id="tail" type="range" min="0" max="2.5" step="0.01" value="0.70">
+        </div>
+        <div>
+          <label for="ripple">Surface ripples</label><output for="ripple">0.07</output>
+          <input id="ripple" type="range" min="0" max="0.22" step="0.01" value="0.07">
+        </div>
+        <div>
+          <label for="coverage">Flame coverage</label><output for="coverage">0.48</output>
+          <input id="coverage" type="range" min="0.32" max="0.65" step="0.01" value="0.48">
+        </div>
+        <button id="fire-reset" type="button"><span aria-hidden="true">↺</span> Reset controls and view</button>
+      </div>
+      <p id="fire-notice" role="status" hidden>Showing a recording. The interactive preview needs WebGL 2.</p>
+    </section>
+
+    <section class="container paige-section" id="geometry" aria-labelledby="geometry-title">
+      <div class="paige-section-heading">
+        <span>02 / VERTEX SHADER</span>
+        <h2 id="geometry-title">Shape the silhouette.</h2>
+        <p>One angular mask controls both the length of the tail and the strength of the surface motion. This keeps the head round while the tail churns.</p>
+      </div>
+      <div class="building-views-grid fire-studies">
+        <figure class="building-figure">
+          <a href="./assets/fireball/sphere.webp" data-lightbox>
+            <img src="./assets/fireball/sphere.webp" alt="Coarse icosphere showing its triangular faces" width="1200" height="800" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><h3>01 · Icosphere</h3><p>I subdivide an icosahedron and project each new vertex onto the sphere. This coarse preview shows the triangles before further subdivision.</p></figcaption>
+        </figure>
+        <figure class="building-figure">
+          <a href="./assets/fireball/falloff.webp" data-lightbox>
+            <img src="./assets/fireball/falloff.webp" alt="Gaussian mask on the stretched mesh, with the highest weights in yellow at the tip" width="1200" height="800" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><h3>02 · Gaussian tail</h3><p>I measure each vertex’s angle from the tail axis. A Gaussian falloff pushes vertices along their normals, with the largest offset at the yellow tip.</p></figcaption>
+        </figure>
+        <figure class="building-figure">
+          <a href="./assets/fireball/surface.webp" data-lightbox>
+            <img src="./assets/fireball/surface.webp" alt="Untextured deformed shell with small ridges across the head and tail" width="1200" height="800" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><h3>03 · Moving noise</h3><p>I multiply a traveling sine wave by Perlin noise sampled on the stretched mesh. The tail mask doubles the ripple amplitude at the tip.</p></figcaption>
+        </figure>
+      </div>
+      <details class="fire-code">
+        <summary>Vertex displacement · GLSL</summary>
+        <pre><code>float angle = acos(clamp(dot(normalize(p), backVector), -1.0, 1.0));
+float mask = exp(-0.5 * pow(angle / width, 2.0));
+p += normal * (mask * tailLength);
+vec3 samplePos = p + vec3(velocity * time, 0.0);
+float wave = sin(dot(samplePos.xy, normalize(velocity)) * frequency);
+p += normal * wave * amplitude * fbm(samplePos * scale) * mix(1.0, 2.0, mask);</code></pre>
+      </details>
+    </section>
+
+    <section class="container paige-section" id="layers" aria-labelledby="layers-title">
+      <div class="paige-section-heading">
+        <span>03 / FRAGMENT SHADERS</span>
+        <h2 id="layers-title">Build up the flame.</h2>
+        <p>The core writes depth. I keep depth testing on for the two outer shells, then blend their colors without writing to the depth buffer again.</p>
+      </div>
+      <div class="fire-switch" role="group" aria-label="Compare shader layers">
+        <button type="button" data-stack="solo" aria-pressed="true">Isolated layers</button>
+        <button type="button" data-stack="stack" aria-pressed="false">Cumulative</button>
+      </div>
+      <div class="building-views-grid fire-studies">
+        <figure class="building-figure">
+          <a href="./assets/fireball/inner.webp" data-lightbox>
+            <img src="./assets/fireball/inner.webp" alt="Orange core with a yellow center and dark red streaks" width="1200" height="800" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><h3>01 · Hot core</h3><p>Two Fresnel masks separate the bright center from the red rim. I scroll two Voronoi patterns at different speeds to break up the color with ash and long streaks.</p></figcaption>
+        </figure>
+        <figure class="building-figure">
+          <a href="./assets/fireball/flame-alone.webp" data-lightbox data-solo="flame-alone" data-stack-image="combined">
+            <img src="./assets/fireball/flame-alone.webp" alt="Yellow and white patches on the middle shell" width="1200" height="800" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><h3><span>02 · Flame patches</span><span hidden>02 · Core + flames</span></h3><p>Two thresholds cut a moving Perlin field into broad yellow flames and small white highlights. The tail mask fades this shell toward the tip.</p></figcaption>
+        </figure>
+        <figure class="building-figure">
+          <a href="./assets/fireball/waves-alone.webp" data-lightbox data-solo="waves-alone" data-stack-image="final">
+            <img src="./assets/fireball/waves-alone.webp" alt="Translucent sine bands on the outer shell, shown at eight times their normal opacity" width="1200" height="800" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><h3><span>03 · Ripples at 8× opacity</span><span hidden>03 · Full effect</span></h3><p>I project each fragment onto the tail axis and keep the positive half of a sine wave. These faint bands move across the surface at a different speed from the flames.</p></figcaption>
+        </figure>
+      </div>
+      <div class="building-source-note">
+        <p>Jacky Pan · CIS 5660 · TypeScript, WebGL 2 and GLSL</p>
+        <a class="building-text-link" href="https://github.com/jackypan-muyan/hw01-fireball" target="_blank" rel="noopener noreferrer">View project repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="paige-footer"><div class="container"><span>© <span id="current-year">2026</span> Jacky</span><a href="./index.html#portfolio">Back to Portfolio</a></div></footer>
+  <dialog class="showcase-lightbox" aria-labelledby="lightbox-title">
+    <div class="showcase-lightbox-header"><h2 id="lightbox-title"></h2><button type="button" class="showcase-lightbox-close" aria-label="Close image viewer" autofocus>×</button></div>
+    <div class="showcase-lightbox-stage" tabindex="0" role="region" aria-label="Image preview"><img alt=""></div>
+    <div class="showcase-lightbox-footer"><span>Scroll to inspect</span><button type="button" class="showcase-lightbox-size" aria-pressed="false">Actual size</button><a target="_blank" rel="noopener noreferrer">Open original image ↗</a></div>
+  </dialog>
+</body>
+</html>

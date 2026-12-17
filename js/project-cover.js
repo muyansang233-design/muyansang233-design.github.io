@@ -1,16 +1,12 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector('.media-topbar');
-  if (header) {
-    const syncHeader = () => header.classList.toggle('header-scrolled', window.scrollY > 100);
-    window.addEventListener('scroll', syncHeader, { passive: true });
-    syncHeader();
-  }
   const nav = header?.querySelector('nav');
   if (nav && header.id !== 'header') {
     const sections = [...nav.querySelectorAll('a[href^="#"]')]
       .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
       .filter(item => item.section);
+    let activeSection;
     const syncSection = () => {
       const boundary = header.getBoundingClientRect().height + 26;
       let current;
@@ -20,10 +16,10 @@
       if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
         current = sections.at(-1);
       }
-      for (const item of sections) {
-        if (item === current) item.link.setAttribute('aria-current', 'location');
-        else item.link.removeAttribute('aria-current');
-      }
+      if (current === activeSection) return;
+      activeSection?.link.removeAttribute('aria-current');
+      current?.link.setAttribute('aria-current', 'location');
+      activeSection = current;
     };
     window.addEventListener('scroll', syncSection, { passive: true });
     window.addEventListener('resize', syncSection);

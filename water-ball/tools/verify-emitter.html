@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Emitter camera verification</title>
+<style>
+body{margin:24px;background:#0b1418;color:#d8f0ec;font:13px monospace}
+#renders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+figure{margin:0}canvas{width:100%;aspect-ratio:3/2}figcaption{padding:8px 0}pre{white-space:pre-wrap}
+@media(max-width:800px){#renders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<pre id="result">Initializing emitter camera checks…</pre><div id="renders"></div>
+<script type="module">
+import { WaterRenderer } from '../renderer.js?v=21';
+const output=document.querySelector('#result'),grid=document.querySelector('#renders');
+const lines=[],report=text=>{lines.push(text);output.textContent=lines.join('\n');};
+try{
+  const renderer=await new WaterRenderer().init(),gl=renderer.gl,width=480,height=320;
+  const original={yaw:renderer.yaw,pitch:renderer.pitch};
+  const defaultView={...original,zoom:1};
+  const orbitView={yaw:original.yaw+.65,pitch:.31,zoom:1};
+  const zoomView={...original,zoom:.8};
+  const sample=(label,options={})=>{
+    const figure=document.createElement('figure'),canvas=document.createElement('canvas');
+    const caption=document.createElement('figcaption');caption.textContent=label;
+    figure.append(canvas,caption);grid.append(figure);
+    renderer.render(canvas,{time:3.2,progress:11,isolate:9,width,height,...options});
+    const error=gl.getError();if(error!==gl.NO_ERROR)throw Error(`${label}: GL error ${error}`);
+    if(renderer.yaw!==original.yaw||renderer.pitch!==original.pitch)throw Error('Preview camera mutated renderer yaw/pitch');
+    return canvas.getContext('2d').getImageData(0,0,width,height).data;
+  };
+  const difference=(a,b)=>{
+    let pixels=0,total=0;
+    for(let i=0;i<a.length;i+=4){
+      const d=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
+      if(d>8)pixels++;total+=d;
+    }
+    return{pixels,total,mean:total/(a.length/4*3)};
+  };
+  const identical=(a,b,message)=>{
+    const d=difference(a,b);if(d.total!==0)throw Error(`${message}: ${d.total} RGB units changed`);return d;
+  };
+  const stats={};
+  for(const [label,isolate] of [['WaterDrop',9],['Splash',11]]){
+    const baseline=sample(`${label} · original camera`,{isolate});
+    const explicitDefault=sample(`${label} · explicit default view`,{isolate,view:defaultView});
+    const orbit=sample(`${label} · independent orbit`,{isolate,view:orbitView});
+    const zoom=sample(`${label} · independent zoom`,{isolate,view:zoomView});
+    const restored=sample(`${label} · default after overrides`,{isolate});
+    stats[label]={
+      explicitDefault:identical(baseline,explicitDefault,'Explicit default view changed output'),
+      restoredCamera:identical(baseline,restored,'Camera override leaked into the default view'),
+      orbit:difference(baseline,orbit),zoom:difference(baseline,zoom)
+    };
+    if(stats[label].orbit.pixels<100)throw Error(`${label}: orbit did not change the view`);
+    if(stats[label].zoom.pixels<100)throw Error(`${label}: zoom did not change the view`);
+  }
+  const dropBefore=sample('WaterDrop · independent view before Splash',{isolate:9,view:orbitView});
+  sample('Splash · separate zoom',{isolate:11,view:zoomView});
+  const dropAfter=sample('WaterDrop · independent view after Splash',{isolate:9,view:orbitView});
+  stats.previewIsolation=identical(dropBefore,dropAfter,'Splash preview changed the WaterDrop view');
+  report(JSON.stringify(stats,null,2));
+  report('PASS: independent orbit and zoom work for both emitters; renderer yaw/pitch stay unchanged; restoring defaults matches original output; previews do not affect each other; no GL errors.');
+}catch(error){report(`FAIL: ${error.message}`);console.error(error);}
+</script>
+</html>

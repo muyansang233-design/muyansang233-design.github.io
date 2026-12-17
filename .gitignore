@@ -1,0 +1,3 @@
+# Local edit masters and review files. Web exports live under assets/.
+/DemoReel/
+.DS_Store

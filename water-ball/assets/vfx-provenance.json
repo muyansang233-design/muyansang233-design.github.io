@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "project": "WaterBall",
+  "method": "Read-only Oodle source decompression and reversible UEDELTA row reconstruction",
+  "assets": [
+    {
+      "source_buffer_offset": 15337,
+      "source_bytes": 1048576,
+      "compression_method": 3,
+      "compressor": 3,
+      "blocks": 4,
+      "source_sha256": "984e8d9de24cac85508f92d3ba1351a5778552d40a5fd341fa31ce13696b2b93",
+      "asset": "Content/Texture/T_Bubble.uasset",
+      "asset_sha256": "92fb80bd871d472d28c1b26eb15518a42b9585718f0f391e15d148c8db84c040",
+      "output": "vfx-bubble.png",
+      "output_sha256": "d241c2cd81c45dc713379878e86a8a7c4e8d3342bf9733aa477c7db5a11c85ee",
+      "decoded_pixel_sha256": "83ccdcad3721614820938a9db4d6a7a588fa7ced59ccad7b21e5437cfde2f6c2",
+      "width": 1024,
+      "height": 1024,
+      "mode": "L",
+      "source_format": "TSF_G8",
+      "source_compression": "TSCF_UEDELTA",
+      "delta_stripe_rows": 32,
+      "source_alpha_preserved": false,
+      "channel_extrema": [
+        [
+          0,
+          235
+        ]
+      ],
+      "sampling": {
+        "SRGB": true,
+        "address": "clamp",
+        "LODBias": 2
+      },
+      "usage": "WaterDrop opacity: RGB/R mask, not texture alpha",
+      "resize": "none",
+      "baked_texture_adjustments": "none",
+      "thumbnail_structure_correlation_rgb": [
+        0.9978136001821164,
+        0.9978136001821164,
+        0.9978136001821164
+      ],
+      "validation": "Source dimensions and ranges match; delta round-trip and PNG pixel round-trip pass; thumbnail structure correlation > 0.8 on each channel."
+    },
+    {
+      "source_buffer_offset": 21518,
+      "source_bytes": 4194304,
+      "compression_method": 3,
+      "compressor": 3,
+      "blocks": 16,
+      "source_sha256": "b62ad6f732988dfd96b81c97f8c7d7e3536bea9c619af18889a11982d60aacf5",
+      "asset": "Content/Texture/T_SplashAtlas.uasset",
+      "asset_sha256": "dc4d16bf537287b669dda7b29c4188483969bf5c24e3c24c78cb5b4dbfddb82c",
+      "output": "vfx-splash-atlas.png",
+      "output_sha256": "9043464a2fe24a97bd26228a41b4f75cdbc2017aeb4ee5e187829e9bff06007d",
+      "decoded_pixel_sha256": "76a08dbcc239a53fea5e1b7b1bbd3be1be8b17870f89ca83b2f25ef05410ff95",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_UEDELTA",
+      "delta_stripe_rows": 32,
+      "source_alpha_preserved": true,
+      "channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "sampling": {
+        "SRGB": true,
+        "address": "wrap",
+        "LODBias": 0
+      },
+      "usage": "Splash opacity: RGB/R mask; 2 by 2 atlas, 512 by 512 per cell",
+      "resize": "none",
+      "baked_texture_adjustments": "none",
+      "thumbnail_structure_correlation_rgb": [
+        0.9532139748006444,
+        0.9531297390065853,
+        0.9532108752640508
+      ],
+      "validation": "Source dimensions and ranges match; delta round-trip and PNG pixel round-trip pass; thumbnail structure correlation > 0.8 on each channel."
+    },
+    {
+      "source_buffer_offset": 7490,
+      "source_bytes": 4194304,
+      "compression_method": 3,
+      "compressor": 3,
+      "blocks": 16,
+      "source_sha256": "299b35b1aaaba6911aedb21ee93381ce5c0ff1067e3bb72dca098f5ca5dd69aa",
+      "asset": "Content/Texture/T_Sphere_EYE_NORMALS.uasset",
+      "asset_sha256": "0ff5173cd12362e58f685a0c1f4d49562de66fff68a88a5fba098a111eefb87e",
+      "output": "vfx-sphere-normal.png",
+      "output_sha256": "62dbda8a7a47589c487728b881188b46056d2e45204df71d42697936b53b8400",
+      "decoded_pixel_sha256": "6d16127e9983d6b3b504a6c6f52d386946fb1ff891697e7efce3ef4e435adcd0",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_UEDELTA",
+      "delta_stripe_rows": 32,
+      "source_alpha_preserved": true,
+      "channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          3,
+          253
+        ],
+        [
+          140,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "sampling": {
+        "SRGB": false,
+        "address": "wrap",
+        "LODBias": 0
+      },
+      "usage": "WaterDrop tangent-space normal; UV centered and divided by Scalar1=1.22",
+      "resize": "none",
+      "baked_texture_adjustments": "none",
+      "thumbnail_structure_correlation_rgb": [
+        0.9463337996821102,
+        0.9752898582113214,
+        0.9766972752080572
+      ],
+      "validation": "Source dimensions and ranges match; delta round-trip and PNG pixel round-trip pass; thumbnail structure correlation > 0.8 on each channel."
+    },
+    {
+      "source_buffer_offset": 9929,
+      "source_bytes": 1048576,
+      "compression_method": 3,
+      "compressor": 3,
+      "blocks": 4,
+      "source_sha256": "5f459c7f0f6df42a79a3fc2cb52880183b0f3c156a279aca0a0e27b208e9a383",
+      "asset": "Content/Texture/T_SmokeTile_N.uasset",
+      "asset_sha256": "53ea4e16584b0e005927f970db6960d15c7ec0b69fe2ca31ebd5a77babdd7861",
+      "output": "vfx-smoke-normal.png",
+      "output_sha256": "2a7fbe40f529ae0853fd25f6d98e3cf09063f26f4f108a31725b0004ddbd7bec",
+      "decoded_pixel_sha256": "02eceb3aaf46accdb32309a63887d64aee1dceb28241c202fa77778c708118cc",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_UEDELTA",
+      "delta_stripe_rows": 64,
+      "source_alpha_preserved": true,
+      "channel_extrema": [
+        [
+          32,
+          233
+        ],
+        [
+          22,
+          212
+        ],
+        [
+          194,
+          254
+        ],
+        [
+          0,
+          124
+        ]
+      ],
+      "sampling": {
+        "SRGB": false,
+        "address": "wrap",
+        "LODBias": 0
+      },
+      "usage": "Additional source normal texture; not referenced by the two VFX materials",
+      "resize": "none",
+      "baked_texture_adjustments": "none",
+      "thumbnail_structure_correlation_rgb": [
+        0.9755471627691262,
+        0.9883379598386854,
+        0.841068294362443
+      ],
+      "validation": "Source dimensions and ranges match; delta round-trip and PNG pixel round-trip pass; thumbnail structure correlation > 0.8 on each channel."
+    }
+  ],
+  "notes": [
+    "Original UAsset files and existing texture/provenance outputs are unchanged.",
+    "VFX masks use the R color channel. T_Bubble is G8; T_SplashAtlas source alpha is fully opaque.",
+    "Bubble and Splash use inherited SRGB=true. Decode their RGB from sRGB before the material Power operation.",
+    "Normal maps use SRGB=false. The supplied PNGs preserve source RGBA, including Smoke alpha 0..124.",
+    "T_SmokeTile_N is included for source inspection; it is not connected to M_VFX_WaterDrop or M_VFX_Splash.",
+    "Source art is full resolution. T_Bubble has native LODBias=2, which is recorded rather than destructively baked.",
+    "The local Unreal Oodle library is not distributed."
+  ]
+}

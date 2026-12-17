@@ -1,158 +1,30 @@
-/* The cover doubles as the four-pass viewer. */
-.pass-comparison {
-  --pass-accent: #a3e5d5;
-  --cover-position: 52% center;
+/* The cover follows the project's muted playback and reduced-motion settings. */
+.dreamcore-cover {
+  --cover-position: 50% 50%;
+  align-items: flex-end;
 }
-.pass-view {
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y pinch-zoom;
-  pointer-events: auto;
-  cursor: ew-resize;
-  overflow: hidden;
-}
-.pass-view img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.pass-divider {
-  display: none;
-  position: absolute;
-  z-index: 3;
-  inset: 0 auto 0 var(--wipe);
-  width: 2px;
-  transform: translateX(-50%);
-  color: white;
-  background: currentColor;
-  box-shadow: 0 0 8px #06091080;
-}
-.is-wiping .pass-divider { display: block; }
-.pass-divider::before, .pass-divider::after {
-  position: absolute;
-  top: 24%;
-  padding: 4px 10px;
-  color: white;
-  background: #080c16bd;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.pass-divider::before { content: attr(data-left); right: 10px; }
-.pass-divider::after { content: attr(data-right); left: 10px; }
-.pass-divider > span::before {
-  content: "‹  ›";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 2px solid;
-  border-radius: 50%;
-  background: #0a1019a8;
-  font: 24px/1 sans-serif;
-  white-space: pre;
-  transform: translate(-50%, -50%);
-}
-.pass-comparison .project-cover__content { pointer-events: none; }
-.pass-comparison:is(.is-wiping, :has(input:active)) .project-cover__content { opacity: 0; }
-.project-cover .pass-divider { bottom: 138px; top: 108px; }
-.pass-comparison .project-cover__media::before { top: 78%; }
-.pass-comparison .project-cover__media::after {
+.dreamcore-cover .project-cover__media::before { top: 82%; }
+.dreamcore-cover .project-cover__media::after {
   background:
-    linear-gradient(180deg, #080c16a6, transparent 23%, transparent 60%, #080c16f5),
-    linear-gradient(90deg, #090a1366, transparent 60%);
+    linear-gradient(180deg, #060a14a8, transparent 26%, transparent 65%, #0a0b11df),
+    linear-gradient(60deg, #080c17bd, transparent 59%);
 }
-.pass-comparison.is-wiping .project-cover__media::after {
-  background: linear-gradient(180deg, #080c16a6, transparent 20%, transparent 70%, #080c16f5);
-}
-.pass-controls {
-  --thumb-size: 20px;
-  position: relative;
-  isolation: isolate;
-}
-.project-cover .pass-controls {
-  position: absolute;
-  bottom: 20px;
-  left: max(48px, (100% - 1380px) / 2);
-  width: min(540px, calc(100% - 96px));
-}
-.pass-controls input {
-  display: block;
-  width: 100%;
-  height: 40px;
-  appearance: none;
-  -webkit-appearance: none;
-  background: linear-gradient(to right, var(--pass-accent) var(--progress), #b3bec88c var(--progress)) center / calc(100% - var(--thumb-size)) 2px no-repeat;
-  cursor: ew-resize;
-}
-.pass-controls input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  height: var(--thumb-size);
-  width: var(--thumb-size);
-  border-radius: 50%;
-  border: 3px solid var(--pass-accent);
-  background: #101619;
-  box-shadow: 0 0 0 5px #a3e5d524;
-}
-.pass-controls input::-moz-range-thumb {
-  box-sizing: border-box;
-  height: var(--thumb-size);
-  width: var(--thumb-size);
-  border-radius: 50%;
-  border: 3px solid var(--pass-accent);
-  background: #101619;
-  box-shadow: 0 0 0 5px #a3e5d524;
-}
-.pass-stops {
-  display: grid;
-  grid-template-columns: 1fr 2fr 2fr 1fr;
-}
-.pass-stops button {
-  position: relative;
-  padding: 0 0 10px;
-  border: none;
-  color: #d1d7e0;
-  background: transparent;
-  cursor: pointer;
-  font: 600 14px/1.65 "Open Sans", sans-serif;
-}
-.pass-stops button:first-child { text-align: left; }
-.pass-stops button:last-child { text-align: right; }
-.pass-stops button::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -20px;
-  width: 6px;
-  height: 6px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: #edf4f8;
-  pointer-events: none;
-  z-index: -1;
-}
-.pass-stops button:first-child::before { left: 10px; }
-.pass-stops button:last-child::before { left: calc(100% - 10px); }
-.pass-stops button span {
-  margin-right: 4px;
-  opacity: .72;
-  font: 600 11px/1.65 "Raleway", sans-serif;
-  letter-spacing: .08em;
-}
-.pass-stops button:is(:hover,[aria-pressed="true"]) { color: var(--pass-accent); }
-.pass-controls :focus-visible {
-  outline: 2px solid var(--pass-accent, var(--highlight));
-  outline-offset: 3px;
+.dreamcore-cover .project-cover__content { padding: 124px 0 clamp(38px, 6svh, 72px); }
+.dreamcore-cover h1 { font-size: clamp(62px, 7.4vw, 113px); }
+
+@media (max-width: 767px) {
+  .dreamcore-cover .project-cover__content { padding-bottom: 62px; }
+  .dreamcore-cover h1 { font-size: clamp(44px, 12vw, 72px); }
+  .dreamcore-cover .project-cover__media video {
+    position: static;
+    width: 100%;
+    transform: none;
+    object-fit: cover;
+    object-position: center;
+  }
 }
 
 .millenium-page [hidden] { display: none !important; }
-.pass-comparison .project-cover__content { padding-bottom: 104px; }
 .artist-credit {
   color: #fff;
   margin-bottom: 12px;
@@ -160,51 +32,6 @@
   font: 600 14px/1.5 "Open Sans", sans-serif;
   letter-spacing: .04em;
 }
-.pass-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.pass-heading h2 { font: 600 clamp(17px, 1.6vw, 24px)/1.25 "Raleway", sans-serif; }
-.frame-toggle {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 0;
-  color: #dee4ea;
-  background: none;
-  border: 0;
-  font: 600 13px/1.2 "Open Sans", sans-serif;
-  cursor: pointer;
-}
-.frame-toggle:hover, .frame-toggle[aria-pressed="true"] { color: var(--pass-accent); }
-.frame-toggle[aria-pressed="false"] span:last-child,
-.frame-toggle[aria-pressed="true"] span:first-of-type { display: none; }
-#main .is-framed {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  min-height: 0;
-  padding: 112px 0 12px;
-}
-.is-framed .pass-view {
-  position: relative;
-  z-index: auto;
-  width: min(100%, max(560px, calc((100svh - 270px) * 16 / 9)));
-  aspect-ratio: 16 / 9;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-.is-framed .pass-view::before, .is-framed .pass-view::after { display: none; }
-.is-framed .pass-divider { top: 0; bottom: 0; }
-.is-framed .project-cover__content { position: absolute; opacity: 0; }
-.project-cover.is-framed .pass-controls {
-  position: static;
-  width: min(680px, calc(100% - 48px));
-}
-
 /* Project overview and evidence of the procedural rules. */
 .project-scope {
   display: flex;
@@ -250,6 +77,7 @@
 #wfc .study-panel img { max-height: 480px; }
 #bridge { align-items: start; }
 #bridge img { height: auto; aspect-ratio: 3 / 2; }
+#bridge .cover-study img { aspect-ratio: 16 / 9; }
 .tower-study {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.58fr);
@@ -348,15 +176,10 @@
   .credits-strip > div:first-child { max-width: none; }
 }
 @media (max-width: 800px) {
-  .project-cover .pass-controls { left: 28px; width: min(500px, calc(100% - 56px)); }
-  .pass-comparison .project-cover__content { padding-bottom: 164px; }
-  .pass-comparison { --cover-position: 53% center; }
-  .pass-stops button { font-size: 13px; }
   .sign-art { grid-template-columns: 1fr; gap: 16px; }
   .sign-art > div:last-child { width: 60%; margin-inline: auto; }
 }
 @media (max-width: 767px) {
-  #main .is-framed { padding-top: 88px; }
   .tower-study { grid-template-columns: 1fr; }
   .tower-render { grid-column: auto; grid-row: auto; }
   .component-media { grid-template-columns: 1fr 1fr; }
@@ -382,13 +205,5 @@
   .sign-art > div:first-child figure:last-child { grid-column: 1 / -1; width: calc(50% - 4px); margin-inline: auto; }
 }
 @media (max-width: 520px) {
-  .pass-comparison { --cover-position: 41% center; }
-  .project-cover .pass-controls { left: 18px; width: calc(100% - 36px); bottom: 8px; }
-  .pass-stops button { min-height: 44px; font-size: 12px; }
-  .pass-stops button span { display: block; margin-right: 0; font-size: 10px; }
-  .pass-divider > span::before { width: 34px; height: 34px; font-size: 18px; }
-  .pass-divider::before, .pass-divider::after { font-size: 10px; padding: 3px 6px; top: 12%; }
-  .pass-heading h2 { font-size: 16px; }
-  .frame-toggle { font-size: 12px; }
   .paige-section-heading h2 { font-size: 29px; }
 }

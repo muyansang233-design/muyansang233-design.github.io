@@ -12,13 +12,13 @@
   <link rel="stylesheet" href="./css/paige.css">
   <link rel="stylesheet" href="./css/i18n.css">
   <link rel="stylesheet" href="./css/project-cover.css?v=6">
-  <link rel="stylesheet" href="./css/topbar.css?v=8">
+  <link rel="stylesheet" href="./css/topbar.css?v=9">
   <link rel="stylesheet" href="./css/millenium.css?v=2">
-  <link rel="stylesheet" href="./css/ruin-reclamation.css?v=5">
+  <link rel="stylesheet" href="./css/ruin-reclamation.css?v=7">
   <script src="./js/i18n.js"></script>
-  <script src="./js/project-cover.js?v=5" defer></script>
+  <script src="./js/project-cover.js?v=6" defer></script>
   <script src="./js/project-showcase.js?v=2" defer></script>
-  <script src="./js/ruin-reclamation.js?v=4" defer></script>
+  <script src="./js/ruin-reclamation.js?v=6" defer></script>
 </head>
 <body class="paige-page millenium-page ruin-page">
   <a class="paige-skip" href="#main">Skip to content</a>
@@ -37,9 +37,13 @@
   <main id="main">
     <section class="project-cover project-cover--houdini" aria-labelledby="project-title">
       <div class="project-cover__media" aria-hidden="true">
-        <img src="./assets/ruin-reclamation/hero.webp" alt="" width="2048" height="1152" fetchpriority="high">
+        <video muted loop playsinline preload="none" width="1440" height="810" poster="./assets/ruin-reclamation/reel/orbit.webp">
+          <source src="./assets/ruin-reclamation/reel/orbit.mp4" type="video/mp4">
+        </video>
       </div>
-      <div class="project-cover__content"><h1 id="project-title">Ruin <span>Reclamation</span></h1></div>
+      <div class="project-cover__content">
+        <h1 id="project-title">Ruin <span>Reclamation</span></h1>
+      </div>
     </section>
 
     <div class="container paige-breadcrumb" aria-label="Breadcrumb">
@@ -99,6 +103,21 @@
         <h2 id="pathfinding-title">Build the walk graph.</h2>
         <p>I turn walkable curves into a graph and sample the surface once per node. Every shoot reuses the stored Houdini attributes as it searches for a path.</p>
       </div>
+      <figure class="paige-wide-media building-video route-film">
+        <video controls muted loop playsinline preload="none" data-poster="./assets/ruin-reclamation/reel/walk.webp"
+               width="1600" height="900" aria-label="The wall’s walk graph appears in blue. Gold and green routes spread from the roots in growth order.">
+          <source src="./assets/ruin-reclamation/reel/walk.mp4" type="video/mp4">
+          <a href="./assets/ruin-reclamation/reel/walk.mp4">Open video</a>
+        </video>
+        <figcaption>
+          <span class="route-key">
+            <span class="key-network">Walk graph</span>
+            <span class="key-climb">Climbing routes</span>
+            <span class="key-ground">Ground routes</span>
+          </span>
+          <span>Selected paths appear in growth order.</span>
+        </figcaption>
+      </figure>
       <dl class="walk-graph-data">
         <div>
           <dt>Vertex → Node</dt>
@@ -235,27 +254,60 @@ plan = reverse(plan);</code></pre>
             </figcaption>
           </figure>
         </div>
-        <div class="building-variation-grid vine-stages vine-output">
-          <figure class="building-figure">
-            <a href="./assets/ruin-reclamation/paths.webp" data-lightbox>
-              <img src="./assets/ruin-reclamation/paths.webp" alt="Selected vine paths around the openings and across the ground" width="1322" height="915" loading="lazy" decoding="async">
-              <span class="building-zoom" aria-hidden="true">↗</span>
-            </a>
-            <figcaption>
-              <strong><span>04</span> Find routes through the rubble</strong>
-              <p>I assign 3 of the 11 roots to the ground. These shoots stay on the cloth, seek out brick seams and branch only along those seams.</p>
-            </figcaption>
-          </figure>
-          <figure class="building-figure">
-            <a href="./assets/ruin-reclamation/ivy.webp" data-lightbox>
-              <img src="./assets/ruin-reclamation/ivy.webp" alt="Ivy stems and leaves following the selected paths with the wall hidden" width="1305" height="915" loading="lazy" decoding="async">
-              <span class="building-zoom" aria-hidden="true">↗</span>
-            </a>
-            <figcaption>
-              <strong><span>05</span> Grow ivy along the curves</strong>
-              <p>With the bricks hidden, the low vines trace the shape of the pile while the climbing vines follow the wall.</p>
-            </figcaption>
-          </figure>
+      </article>
+      <article id="growth-controls" class="building-system" aria-labelledby="growth-title">
+        <div class="building-system-copy">
+          <h3 id="growth-title">Where should the ivy spread?</h3>
+          <div class="building-logic">
+            <p>With the same 11 roots, raising the chance of branching fills the gaps around the windows. A separate control assigns roots to the ground, where shoots follow the cloth and branch along brick seams.</p>
+            <p>Choose a value below to compare Houdini outputs from the same camera.</p>
+          </div>
+        </div>
+        <div class="building-variation-grid">
+          <div class="reel-study">
+            <figure class="building-figure">
+              <a href="./assets/ruin-reclamation/reel/branch-0.webp" data-lightbox hidden>
+                <img src="./assets/ruin-reclamation/reel/branch-0.webp" alt="Eleven unbranched paths cross the ruin" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <a href="./assets/ruin-reclamation/reel/branch-12.webp" data-lightbox>
+                <img src="./assets/ruin-reclamation/reel/branch-12.webp" alt="Side shoots split off around both openings" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <a href="./assets/ruin-reclamation/reel/branch-247.webp" data-lightbox hidden>
+                <img src="./assets/ruin-reclamation/reel/branch-247.webp" alt="Repeated branching fills the top and corner of the wall" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <figcaption><strong>Branch probability</strong></figcaption>
+            </figure>
+            <div class="study-choices" role="group" aria-label="Branch probability" hidden>
+              <button type="button" aria-pressed="false"><b>0%</b> 11 paths</button>
+              <button type="button" aria-pressed="true"><b>12%</b> 142 paths</button>
+              <button type="button" aria-pressed="false"><b>24.7%</b> 645 paths</button>
+            </div>
+          </div>
+          <div class="reel-study">
+            <figure class="building-figure">
+              <a href="./assets/ruin-reclamation/reel/ground-0.webp" data-lightbox hidden>
+                <img src="./assets/ruin-reclamation/reel/ground-0.webp" alt="All eleven roots send shoots up the stone" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <a href="./assets/ruin-reclamation/reel/ground-6.webp" data-lightbox>
+                <img src="./assets/ruin-reclamation/reel/ground-6.webp" alt="Six roots follow the rubble while five climb the wall" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <a href="./assets/ruin-reclamation/reel/ground-11.webp" data-lightbox hidden>
+                <img src="./assets/ruin-reclamation/reel/ground-11.webp" alt="All eleven roots follow seams at the base of the ruin" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <figcaption><strong>Share of roots on the ground</strong></figcaption>
+            </figure>
+            <div class="study-choices" role="group" aria-label="Share of roots on the ground" hidden>
+              <button type="button" aria-pressed="false"><b>0%</b> 0 of 11 roots</button>
+              <button type="button" aria-pressed="true"><b>50%</b> 6 of 11 roots</button>
+              <button type="button" aria-pressed="false"><b>100%</b> 11 of 11 roots</button>
+            </div>
+          </div>
         </div>
       </article>
     </section>
@@ -266,28 +318,84 @@ plan = reverse(plan);</code></pre>
         <h2 id="leaves-title">The veins shape the leaf.</h2>
         <p>I grew the veins with an L-system and joined their tips to draw the lobes of the leaf. The same noise bends the blade and its veins together, with a stronger ripple near the edge.</p>
       </div>
-      <div class="building-variation-grid leaf-study">
+      <div class="building-views-grid vine-stages leaf-study">
         <figure class="building-figure">
-          <a href="./assets/ruin-reclamation/leaf.webp" data-lightbox>
-            <img src="./assets/ruin-reclamation/leaf.webp" alt="Wireframe of a single lobed ivy leaf with branching veins" width="884" height="873" loading="lazy" decoding="async">
+          <a href="./assets/ruin-reclamation/reel/veins.webp" data-lightbox>
+            <img src="./assets/ruin-reclamation/reel/veins.webp" alt="Six generations of gold L-system veins radiate from a common base" width="1080" height="1080" loading="lazy" decoding="async">
             <span class="building-zoom" aria-hidden="true">↗</span>
           </a>
-          <figcaption>Leaf mesh · Six generations of veins</figcaption>
+          <figcaption>
+            <strong><span>01</span> Grow the veins</strong>
+            <p>Six generations of branching set the length and angle of each lobe.</p>
+          </figcaption>
+        </figure>
+        <figure class="building-figure">
+          <a href="./assets/ruin-reclamation/reel/triangles.webp" data-lightbox>
+            <img src="./assets/ruin-reclamation/reel/triangles.webp" alt="A cyan triangle mesh spans the branching veins and follows their tips" width="1080" height="1080" loading="lazy" decoding="async">
+            <span class="building-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption>
+            <strong><span>02</span> Fill the blade</strong>
+            <p>I triangulate the outline into 154 faces before subdividing and curling the edges.</p>
+          </figcaption>
         </figure>
         <figure class="building-figure building-video">
-          <video controls muted loop playsinline preload="none" data-poster="./assets/ruin-reclamation/video/vine.jpg"
-                 width="1000" height="1000" aria-label="A vine extends along a curve as leaves unfold from base to tip">
-            <source src="./assets/ruin-reclamation/video/vine.mp4" type="video/mp4">
-            <a href="./assets/ruin-reclamation/video/vine.mp4">Open video</a>
+          <video controls muted loop playsinline preload="none" data-poster="./assets/ruin-reclamation/reel/surface.webp"
+                 width="960" height="960" aria-label="A moving light reveals raised veins and small highlights on the leaf blade">
+            <source src="./assets/ruin-reclamation/reel/surface.mp4" type="video/mp4">
+            <a href="./assets/ruin-reclamation/reel/surface.mp4">Open video</a>
           </video>
-          <figcaption>Growth study · Houdini viewport</figcaption>
+          <figcaption>
+            <strong><span>03</span> Light the surface</strong>
+            <p>For this close-up, roughness and specular maps vary the highlights across the veins and blade.</p>
+          </figcaption>
         </figure>
       </div>
+      <article class="building-system" aria-labelledby="shoot-title">
+        <div class="building-system-copy">
+          <h3 id="shoot-title">From a single shoot to a canopy</h3>
+          <div class="building-logic">
+            <p>Each leaf starts unfolding when the vine reaches it. Once it reaches full size, I swap in a shared mesh. The leaf keeps its orientation and continues to darken as it ages.</p>
+            <p>The full wall uses 645 paths and 12,954 leaf instances. Switch between guides, stems and leaves to see how the same paths shape the canopy above one window.</p>
+          </div>
+        </div>
+        <div class="building-variation-grid">
+          <figure class="building-figure building-video shoot-study">
+            <video controls muted loop playsinline preload="none" data-poster="./assets/ruin-reclamation/reel/shoot.webp"
+                   width="1280" height="720" aria-label="A vine extends along a curve as leaves unfold from base to tip">
+              <source src="./assets/ruin-reclamation/reel/shoot.mp4" type="video/mp4">
+              <a href="./assets/ruin-reclamation/reel/shoot.mp4">Open video</a>
+            </video>
+            <figcaption><strong>Single shoot</strong><span>Leaves unfold in sequence as the tip advances.</span></figcaption>
+          </figure>
+          <div class="reel-study">
+            <figure class="building-figure">
+              <a href="./assets/ruin-reclamation/reel/guides.webp" data-lightbox hidden>
+                <img src="./assets/ruin-reclamation/reel/guides.webp" alt="Gold guide curves trace the opening and the broken lintel" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <a href="./assets/ruin-reclamation/reel/stems.webp" data-lightbox hidden>
+                <img src="./assets/ruin-reclamation/reel/stems.webp" alt="Swept stems follow the same curves around the lintel" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <a href="./assets/ruin-reclamation/reel/leaves.webp" data-lightbox>
+                <img src="./assets/ruin-reclamation/reel/leaves.webp" alt="Instanced ivy leaves cover the stems above the window" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="building-zoom" aria-hidden="true">↗</span>
+              </a>
+              <figcaption><strong>One window, three stages</strong></figcaption>
+            </figure>
+            <div class="study-choices" role="group" aria-label="One window, three stages" hidden>
+              <button type="button" aria-pressed="false"><b>Guides</b></button>
+              <button type="button" aria-pressed="false"><b>Stems</b></button>
+              <button type="button" aria-pressed="true"><b>Leaves</b></button>
+            </div>
+          </div>
+        </div>
+      </article>
       <article class="building-system" aria-labelledby="compare-title">
         <div class="building-system-copy">
           <h3 id="compare-title">Mesh leaves and sprites</h3>
           <div class="building-logic">
-            <p>Each leaf starts unfolding when the vine reaches it. Once it reaches full size, I swap in a shared mesh. The leaf keeps its orientation and continues to darken as it ages.</p>
             <p>I also tried flat sprites to cut the polygon count. In this shot the sprites took longer to render. I kept the mesh leaves for their sculpted edges and raised veins.</p>
           </div>
         </div>
@@ -323,30 +431,34 @@ plan = reverse(plan);</code></pre>
         <h2 id="dynamics-title">When the support gives way.</h2>
         <p>What happens if the ivy is already there when the wall falls? I turned each vine path into a Vellum hair guide. Each point remembers which bricks support it. Once the last support falls, that point comes free and the vine sags under its own weight.</p>
       </div>
-      <div class="building-variation-grid">
-        <figure class="building-figure">
-          <a href="./assets/ruin-reclamation/guides-001.webp" data-lightbox>
-            <img src="./assets/ruin-reclamation/guides-001.webp" alt="Green guide curves attached to the intact wall" width="1280" height="720" loading="lazy" decoding="async">
-            <span class="building-zoom" aria-hidden="true">↗</span>
-          </a>
-          <figcaption>Frame 1 · Attached guides</figcaption>
+      <div class="building-variation-grid support-study">
+        <figure class="building-figure building-video">
+          <video controls muted loop playsinline preload="none" data-poster="./assets/ruin-reclamation/reel/release.webp"
+                 width="1440" height="810" aria-label="Cyan guide points turn orange as their supporting bricks fall and the vines sag">
+            <source src="./assets/ruin-reclamation/reel/release.mp4" type="video/mp4">
+            <a href="./assets/ruin-reclamation/reel/release.mp4">Open video</a>
+          </video>
+          <figcaption>
+            <strong>Vellum guides · 585 curves</strong>
+            <span class="route-key">
+              <span class="key-network">Pinned</span>
+              <span class="key-release">Released</span>
+              <span class="key-free">Free</span>
+            </span>
+          </figcaption>
         </figure>
-        <figure class="building-figure">
-          <a href="./assets/ruin-reclamation/guides-120.webp" data-lightbox>
-            <img src="./assets/ruin-reclamation/guides-120.webp" alt="Released guide curves sagging between the remaining stones" width="1280" height="720" loading="lazy" decoding="async">
-            <span class="building-zoom" aria-hidden="true">↗</span>
-          </a>
-          <figcaption>Frame 120 · Released guides</figcaption>
+        <figure class="building-figure building-video">
+          <video controls muted loop playsinline preload="none" data-poster="./assets/ruin-reclamation/video/collapse.jpg"
+                 width="1024" height="576" aria-label="An ivy-covered wall crumbles and loose vines hang between the surviving blocks">
+            <source src="./assets/ruin-reclamation/video/collapse.mp4" type="video/mp4">
+            <a href="./assets/ruin-reclamation/video/collapse.mp4">Open video</a>
+          </video>
+          <figcaption>
+            <strong>Established ivy · Wall collapse</strong>
+            <span>Separate render · 10 seconds</span>
+          </figcaption>
         </figure>
       </div>
-      <figure class="paige-wide-media building-video">
-        <video controls muted loop playsinline preload="none" data-poster="./assets/ruin-reclamation/video/collapse.jpg"
-               width="1024" height="576" aria-label="An ivy-covered wall crumbles and loose vines hang between the surviving blocks">
-          <source src="./assets/ruin-reclamation/video/collapse.mp4" type="video/mp4">
-          <a href="./assets/ruin-reclamation/video/collapse.mp4">Open video</a>
-        </video>
-        <figcaption><span>Established ivy · Wall collapse</span><span>Vellum hair guides · 10 seconds</span></figcaption>
-      </figure>
       <div class="building-source-note">
         <p>Separating the path search from leaf generation let me change how a vine climbs without rebuilding the plant. The next step is to let the roots push stones apart as they grow.</p>
         <a class="building-text-link" href="https://github.com/5660-finalproj/ruin-reclamation" target="_blank" rel="noopener noreferrer">View project repository <span aria-hidden="true">↗</span></a>

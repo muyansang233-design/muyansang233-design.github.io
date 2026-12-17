@@ -1,0 +1,184 @@
+/* Keep the entire frame and the stops visible together. */
+#main .paige-section.pass-comparison {
+  --pass-accent: #a3e5d5;
+  --progress: 0%;
+  max-width: clamp(640px, calc((100svh - 388px) * 16 / 9), 1120px);
+  padding-block: 34px 0;
+}
+.pass-comparison .paige-section-heading {
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+.pass-comparison .paige-section-heading > span { margin-bottom: 8px; }
+.pass-sources, .pass-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pass-sources button {
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #bbc5cb;
+  font: 600 13px/1.4 "Open Sans", sans-serif;
+  cursor: pointer;
+}
+.pass-sources button:is(:hover, [aria-pressed="true"]) {
+  color: var(--pass-accent);
+  border-color: currentColor;
+}
+.pass-footer {
+  justify-content: space-between;
+  font-size: 13px;
+  color: #bbc5cb;
+}
+.pass-footer a { flex: none; color: var(--pass-accent); padding: 6px 0; }
+.pass-footer a:hover { color: #fff; }
+@media (max-width: 767px) {
+  .pass-comparison .paige-section-heading { grid-template-columns: 1fr; gap: 6px; margin-bottom: 12px; }
+  .pass-footer { font-size: 12px; gap: 10px; }
+}
+.pass-view {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+  pointer-events: auto;
+  cursor: ew-resize;
+  overflow: hidden;
+}
+.pass-view img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pass-stack img:not(:first-child) { clip-path: inset(0 100% 0 0); }
+.pass-divider {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto 0 var(--wipe);
+  width: 2px;
+  transform: translateX(-50%);
+  color: white;
+  background: currentColor;
+  box-shadow: 0 0 8px #06091080;
+}
+.is-wiping .pass-divider { display: block; }
+.pass-divider::before, .pass-divider::after {
+  position: absolute;
+  top: 24%;
+  padding: 4px 10px;
+  color: white;
+  background: #080c16bd;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pass-divider::before { content: attr(data-left); right: 10px; }
+.pass-divider::after { content: attr(data-right); left: 10px; }
+.pass-divider > span::before {
+  content: "‹  ›";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid;
+  border-radius: 50%;
+  background: #0a1019a8;
+  font: 24px/1 sans-serif;
+  white-space: pre;
+  transform: translate(-50%, -50%);
+}
+.pass-controls {
+  --thumb-size: 20px;
+  position: relative;
+  isolation: isolate;
+}
+.pass-controls input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(to right, var(--pass-accent) var(--progress), #b3bec88c var(--progress)) center / calc(100% - var(--thumb-size)) 2px no-repeat;
+  cursor: ew-resize;
+}
+.pass-controls input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: var(--thumb-size);
+  width: var(--thumb-size);
+  border-radius: 50%;
+  border: 3px solid var(--pass-accent);
+  background: #101619;
+  box-shadow: 0 0 0 5px #a3e5d524;
+}
+.pass-controls input::-moz-range-thumb {
+  box-sizing: border-box;
+  height: var(--thumb-size);
+  width: var(--thumb-size);
+  border-radius: 50%;
+  border: 3px solid var(--pass-accent);
+  background: #101619;
+  box-shadow: 0 0 0 5px #a3e5d524;
+}
+.pass-stops {
+  display: grid;
+  grid-template-columns: 1fr repeat(var(--inner-stops, 2), 2fr) 1fr;
+}
+.pass-stops button {
+  position: relative;
+  padding: 0 0 10px;
+  border: none;
+  color: #d1d7e0;
+  background: transparent;
+  cursor: pointer;
+  font: 600 14px/1.65 "Open Sans", sans-serif;
+}
+.pass-stops button:first-child { text-align: left; }
+.pass-stops button:last-child { text-align: right; }
+.pass-stops button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #edf4f8;
+  pointer-events: none;
+  z-index: -1;
+}
+.pass-stops button:first-child::before { left: 10px; }
+.pass-stops button:last-child::before { left: calc(100% - 10px); }
+.pass-stops button span {
+  margin-right: 4px;
+  opacity: .72;
+  font: 600 11px/1.65 "Raleway", sans-serif;
+  letter-spacing: .08em;
+}
+.pass-stops button:is(:hover,[aria-pressed="true"]) { color: var(--pass-accent); }
+.pass-controls :focus-visible {
+  outline: 2px solid var(--pass-accent, var(--highlight));
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .pass-stops button { font-size: 13px; }
+}
+@media (max-width: 520px) {
+  .pass-stops button { min-height: 44px; font-size: 12px; }
+  .pass-stops button span { display: block; margin-right: 0; font-size: 10px; }
+  .pass-divider > span::before { width: 34px; height: 34px; font-size: 18px; }
+  .pass-divider::before, .pass-divider::after { font-size: 10px; padding: 3px 6px; top: 12%; }
+}

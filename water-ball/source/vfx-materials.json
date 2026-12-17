@@ -1,0 +1,2288 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "project": "WaterBall.uproject",
+    "engine": "UE 5.8",
+    "method": "Read-only UAssetAPI export using the existing patched native material-input parser; full raw exports retained only in /tmp/waterball-vfx-raw",
+    "originalAssetsModified": false
+  },
+  "materials": [
+    {
+      "name": "M_VFX_WaterDrop",
+      "instance": "M_VFX_WaterDrop_Inst",
+      "materialAsset": "Content/M_VFX_WaterDrop.uasset",
+      "materialSHA256": "f4d71107bcc6b390df18a4744c9ea4b7a14f1de66f328ef803c2a3a20e18c4a9",
+      "instanceAsset": "Content/M_VFX_WaterDrop_Inst.uasset",
+      "instanceSHA256": "bab856acee39bcf4304a68f1877f4fdb37ba59dc72c7a09eba194d79fc3319f7",
+      "blendMode": "BLEND_Translucent",
+      "shadingModel": "MSM_Unlit",
+      "outputs": {
+        "Normal": {
+          "Expression": 17,
+          "OutputIndex": 0,
+          "InputName": "None",
+          "Mask": 1,
+          "MaskR": 1,
+          "MaskG": 1,
+          "MaskB": 1,
+          "MaskA": 0
+        },
+        "EmissiveColor": {
+          "Expression": 7,
+          "OutputIndex": 0,
+          "InputName": "None",
+          "Mask": 1,
+          "MaskR": 1,
+          "MaskG": 1,
+          "MaskB": 1,
+          "MaskA": 0
+        },
+        "Opacity": {
+          "Expression": 5,
+          "OutputIndex": 0,
+          "InputName": "None",
+          "Mask": 0,
+          "MaskR": 0,
+          "MaskG": 0,
+          "MaskB": 0,
+          "MaskA": 0
+        },
+        "Refraction": {
+          "Expression": 3,
+          "OutputIndex": 0,
+          "InputName": "None",
+          "Mask": 0,
+          "MaskR": 0,
+          "MaskG": 0,
+          "MaskB": 0,
+          "MaskA": 0
+        }
+      },
+      "parameters": [
+        {
+          "name": "WaterDropVFX_Alpha_Power",
+          "value": 1.0,
+          "overridden": false,
+          "nodeId": 9
+        },
+        {
+          "name": "Scalar1",
+          "value": 1.2200000286102295,
+          "overridden": false,
+          "nodeId": 10
+        },
+        {
+          "name": "Radius",
+          "value": 0.44999998807907104,
+          "overridden": false,
+          "nodeId": 11
+        },
+        {
+          "name": "Hardness",
+          "value": 100.0,
+          "overridden": false,
+          "nodeId": 12
+        },
+        {
+          "name": "0.5",
+          "value": 0.5,
+          "overridden": false,
+          "nodeId": 13
+        }
+      ],
+      "scalarOverrides": {},
+      "vectorOverrides": {},
+      "staticOverrides": {},
+      "textures": [
+        {
+          "nodeId": 16,
+          "asset": "/Game/Texture/T_Bubble.T_Bubble",
+          "sampler": "SAMPLERTYPE_Color",
+          "active": true,
+          "coordinates": {
+            "default": "TexCoord0 supplied by sprite vertex factory"
+          }
+        },
+        {
+          "nodeId": 17,
+          "asset": "/Game/Texture/T_Sphere_EYE_NORMALS.T_Sphere_EYE_NORMALS",
+          "sampler": "SAMPLERTYPE_Normal",
+          "active": true,
+          "coordinates": {
+            "Expression": 4,
+            "OutputIndex": 0,
+            "InputName": "None",
+            "Mask": 0,
+            "MaskR": 0,
+            "MaskG": 0,
+            "MaskB": 0,
+            "MaskA": 0
+          }
+        }
+      ],
+      "activeNodeIds": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "graph": {
+        "exports": [
+          {
+            "id": 1,
+            "name": "M_VFX_WaterDrop",
+            "type": "/Script/Engine.Material",
+            "properties": {
+              "BlendMode": "BLEND_Translucent",
+              "ShadingModel": "MSM_Unlit",
+              "ShadingModels": {
+                "ShadingModelField": 1
+              },
+              "bUsesDistortion": true,
+              "EditorX": 128,
+              "EditorY": 16,
+              "RefractionMethod": "RM_IndexOfRefraction",
+              "StateId": "{16985A21-4523-A40E-40FC-9089F7FCE591}",
+              "ReferencedTextureGuids": [
+                "{9DC317C4-49CE-CF29-44F7-10A6F555EFCD}",
+                "{5D143368-4126-70D2-1844-4890792E6BF4}"
+              ],
+              "EditorOnlyData": 2,
+              "TextureStreamingDataVersion": 1,
+              "TextureStreamingData": [
+                {
+                  "SamplingScale": 1.0,
+                  "UVChannelIndex": 0,
+                  "TextureName": "T_Bubble",
+                  "TextureReference": {
+                    "AssetPath": {
+                      "PackageName": "/Game/Texture/T_Bubble",
+                      "AssetName": "T_Bubble"
+                    },
+                    "SubPathString": null
+                  }
+                },
+                {
+                  "SamplingScale": 0.8125,
+                  "UVChannelIndex": 0,
+                  "TextureName": "T_Sphere_EYE_NORMALS",
+                  "TextureReference": {
+                    "AssetPath": {
+                      "PackageName": "/Game/Texture/T_Sphere_EYE_NORMALS",
+                      "AssetName": "T_Sphere_EYE_NORMALS"
+                    },
+                    "SubPathString": null
+                  }
+                }
+              ],
+              "ReferencedDefaultTextures": [
+                -20,
+                -19
+              ],
+              "LightingGuid": "{43001E27-42BC-74B4-9517-97B4D8120D25}"
+            }
+          },
+          {
+            "id": 2,
+            "name": "M_VFX_WaterDropEditorOnlyData",
+            "type": "/Script/Engine.MaterialEditorOnlyData",
+            "properties": {
+              "BaseColor": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Metallic": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Specular": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Roughness": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Normal": {
+                "Expression": 17,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 1,
+                "MaskG": 1,
+                "MaskB": 1,
+                "MaskA": 0
+              },
+              "Tangent": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "EmissiveColor": {
+                "Expression": 7,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 1,
+                "MaskG": 1,
+                "MaskB": 1,
+                "MaskA": 0
+              },
+              "Opacity": {
+                "Expression": 5,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "OpacityMask": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "SubsurfaceColor": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "ClearCoat": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "ClearCoatRoughness": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "AmbientOcclusion": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Refraction": {
+                "Expression": 3,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[1]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[2]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[3]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[4]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[5]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[6]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[7]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "SurfaceThickness": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "ExpressionCollection": {
+                "Expressions": [
+                  17,
+                  7,
+                  5,
+                  3,
+                  16,
+                  8,
+                  9,
+                  4,
+                  10,
+                  14,
+                  11,
+                  12,
+                  15,
+                  13,
+                  6
+                ]
+              }
+            }
+          },
+          {
+            "id": 3,
+            "name": "MaterialExpressionLinearInterpolate_0",
+            "type": "/Script/Engine.MaterialExpressionLinearInterpolate",
+            "properties": {
+              "Alpha": {
+                "Expression": 6,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "ConstA": 1.0,
+              "ConstB": 1.3300000429153442,
+              "MaterialExpressionEditorX": -48,
+              "MaterialExpressionEditorY": 640,
+              "MaterialExpressionGuid": "{A5B14C76-4917-2AF1-F176-79A1FE932141}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 4,
+            "name": "MaterialExpressionMaterialFunctionCall_1",
+            "type": "/Script/Engine.MaterialExpressionMaterialFunctionCall",
+            "properties": {
+              "MaterialFunction": -12,
+              "FunctionInputs": [
+                {
+                  "ExpressionInputId": "{395E1DA5-4D97-91A8-DB70-94B52B0509C3}",
+                  "Input": {
+                    "Expression": 0,
+                    "OutputIndex": -1,
+                    "InputName": "UVs",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionInputId": "{9E726E4E-4FF0-FCD6-5D60-6FB9CE123842}",
+                  "Input": {
+                    "Expression": 10,
+                    "OutputIndex": 0,
+                    "InputName": "Texture Scale",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                }
+              ],
+              "FunctionOutputs": [
+                {
+                  "ExpressionOutputId": "{94A339B2-48B8-0583-9CF8-F28B335D4E1D}",
+                  "Output": {
+                    "OutputName": "UVs",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionOutputId": "{2DFD3EF3-4055-2A23-494E-8D987C76BC0D}",
+                  "Output": {
+                    "OutputName": "0-1 mask",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                }
+              ],
+              "MaterialExpressionEditorX": -912,
+              "MaterialExpressionEditorY": 528,
+              "MaterialExpressionGuid": "{AD54B8AE-4089-ABDF-2839-849EADE54BC4}",
+              "Material": 1,
+              "Outputs": [
+                {
+                  "OutputName": "UVs",
+                  "Mask": 0,
+                  "MaskR": 0,
+                  "MaskG": 0,
+                  "MaskB": 0,
+                  "MaskA": 0
+                },
+                {
+                  "OutputName": "0-1 mask",
+                  "Mask": 0,
+                  "MaskR": 0,
+                  "MaskG": 0,
+                  "MaskB": 0,
+                  "MaskA": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 5,
+            "name": "MaterialExpressionMultiply_0",
+            "type": "/Script/Engine.MaterialExpressionMultiply",
+            "properties": {
+              "A": {
+                "Expression": 7,
+                "OutputIndex": 4,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 1
+              },
+              "B": {
+                "Expression": 8,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "MaterialExpressionEditorX": -160,
+              "MaterialExpressionEditorY": 192,
+              "MaterialExpressionGuid": "{F899E035-46B4-3482-6137-2A87AC9C75DD}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 6,
+            "name": "MaterialExpressionMultiply_2",
+            "type": "/Script/Engine.MaterialExpressionMultiply",
+            "properties": {
+              "A": {
+                "Expression": 7,
+                "OutputIndex": 4,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 1
+              },
+              "B": {
+                "Expression": 14,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "MaterialExpressionEditorX": -192,
+              "MaterialExpressionEditorY": 848,
+              "MaterialExpressionGuid": "{827F5C9B-4577-D544-9E41-F0A6B326B799}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 7,
+            "name": "MaterialExpressionParticleColor_0",
+            "type": "/Script/Engine.MaterialExpressionParticleColor",
+            "properties": {
+              "MaterialExpressionEditorX": -560,
+              "MaterialExpressionEditorY": -240,
+              "MaterialExpressionGuid": "{113C5392-4465-C0F6-B889-9EB59A133189}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 8,
+            "name": "MaterialExpressionPower_0",
+            "type": "/Script/Engine.MaterialExpressionPower",
+            "properties": {
+              "Base": {
+                "Expression": 16,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 1,
+                "MaskG": 1,
+                "MaskB": 1,
+                "MaskA": 0
+              },
+              "Exponent": {
+                "Expression": 9,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "MaterialExpressionEditorX": -336,
+              "MaterialExpressionEditorY": 224,
+              "MaterialExpressionGuid": "{AE67D79B-4307-A8FC-9F50-2C90BF0E20F8}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 9,
+            "name": "MaterialExpressionScalarParameter_0",
+            "type": "/Script/Engine.MaterialExpressionScalarParameter",
+            "properties": {
+              "DefaultValue": 1.0,
+              "ParameterName": "WaterDropVFX_Alpha_Power",
+              "ExpressionGUID": "{75A6D8F5-4AE1-6EBD-C0CF-2EB7ABFB5C4F}",
+              "MaterialExpressionEditorX": -640,
+              "MaterialExpressionEditorY": 336,
+              "MaterialExpressionGuid": "{52572E87-4C58-D6CA-F280-B4ACD9F7F8ED}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 10,
+            "name": "MaterialExpressionScalarParameter_2",
+            "type": "/Script/Engine.MaterialExpressionScalarParameter",
+            "properties": {
+              "DefaultValue": 1.2200000286102295,
+              "ParameterName": "Scalar1",
+              "ExpressionGUID": "{8DFEC0A5-4AAD-63EF-CDA5-459365C10AE2}",
+              "MaterialExpressionEditorX": -1120,
+              "MaterialExpressionEditorY": 608,
+              "MaterialExpressionGuid": "{F17E73EA-4785-BE5E-F8E7-10BCAD9B14ED}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 11,
+            "name": "MaterialExpressionScalarParameter_3",
+            "type": "/Script/Engine.MaterialExpressionScalarParameter",
+            "properties": {
+              "DefaultValue": 0.44999998807907104,
+              "ParameterName": "Radius",
+              "ExpressionGUID": "{7026F096-449B-74B1-F860-BB9C7436D6D7}",
+              "MaterialExpressionEditorX": -848,
+              "MaterialExpressionEditorY": 976,
+              "MaterialExpressionGuid": "{B045AC7D-4C16-3B8E-D33C-5F9AB53D7F93}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 12,
+            "name": "MaterialExpressionScalarParameter_4",
+            "type": "/Script/Engine.MaterialExpressionScalarParameter",
+            "properties": {
+              "DefaultValue": 100.0,
+              "ParameterName": "Hardness",
+              "ExpressionGUID": "{1D6C159B-47C0-9F3A-3710-808EC6DFB143}",
+              "MaterialExpressionEditorX": -848,
+              "MaterialExpressionEditorY": 1072,
+              "MaterialExpressionGuid": "{6D78B70D-4ABD-ADCD-B23E-74AF4A967289}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 13,
+            "name": "MaterialExpressionScalarParameter_5",
+            "type": "/Script/Engine.MaterialExpressionScalarParameter",
+            "properties": {
+              "DefaultValue": 0.5,
+              "ParameterName": "0.5",
+              "ExpressionGUID": "{4F628F11-4AF0-5C72-9DA1-1DA0552D5156}",
+              "MaterialExpressionEditorX": -848,
+              "MaterialExpressionEditorY": 864,
+              "MaterialExpressionGuid": "{718AB51D-4508-B22F-3549-25A6B785F041}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 14,
+            "name": "MaterialExpressionSphereMask_0",
+            "type": "/Script/Engine.MaterialExpressionSphereMask",
+            "properties": {
+              "A": {
+                "Expression": 15,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "B": {
+                "Expression": 13,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Radius": {
+                "Expression": 11,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Hardness": {
+                "Expression": 12,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "MaterialExpressionEditorX": -576,
+              "MaterialExpressionEditorY": 816,
+              "MaterialExpressionGuid": "{34CE20BA-4A61-889D-825D-5D96067F2980}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 15,
+            "name": "MaterialExpressionTextureCoordinate_1",
+            "type": "/Script/Engine.MaterialExpressionTextureCoordinate",
+            "properties": {
+              "MaterialExpressionEditorX": -832,
+              "MaterialExpressionEditorY": 768,
+              "MaterialExpressionGuid": "{E149E2AD-4AF4-06EC-DAFF-CCB2B54FB26B}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 16,
+            "name": "MaterialExpressionTextureSample_0",
+            "type": "/Script/Engine.MaterialExpressionTextureSample",
+            "properties": {
+              "Texture": -19,
+              "MaterialExpressionEditorX": -688,
+              "MaterialExpressionEditorY": 48,
+              "MaterialExpressionGuid": "{B8A51068-4E31-3196-6BB5-19A175070EA8}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 17,
+            "name": "MaterialExpressionTextureSample_2",
+            "type": "/Script/Engine.MaterialExpressionTextureSample",
+            "properties": {
+              "Coordinates": {
+                "Expression": 4,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Texture": -20,
+              "SamplerType": "SAMPLERTYPE_Normal",
+              "MaterialExpressionEditorX": -608,
+              "MaterialExpressionEditorY": 480,
+              "MaterialExpressionGuid": "{35BF8EF3-4C72-772C-1910-6D95CFF5A18F}",
+              "Material": 1
+            }
+          }
+        ],
+        "imports": [
+          {
+            "id": -1,
+            "path": "/Script/Engine.Material"
+          },
+          {
+            "id": -2,
+            "path": "/Script/Engine.MaterialEditorOnlyData"
+          },
+          {
+            "id": -3,
+            "path": "/Script/Engine.MaterialExpressionLinearInterpolate"
+          },
+          {
+            "id": -4,
+            "path": "/Script/Engine.MaterialExpressionMaterialFunctionCall"
+          },
+          {
+            "id": -5,
+            "path": "/Script/Engine.MaterialExpressionMultiply"
+          },
+          {
+            "id": -6,
+            "path": "/Script/Engine.MaterialExpressionParticleColor"
+          },
+          {
+            "id": -7,
+            "path": "/Script/Engine.MaterialExpressionPower"
+          },
+          {
+            "id": -8,
+            "path": "/Script/Engine.MaterialExpressionScalarParameter"
+          },
+          {
+            "id": -9,
+            "path": "/Script/Engine.MaterialExpressionSphereMask"
+          },
+          {
+            "id": -10,
+            "path": "/Script/Engine.MaterialExpressionTextureCoordinate"
+          },
+          {
+            "id": -11,
+            "path": "/Script/Engine.MaterialExpressionTextureSample"
+          },
+          {
+            "id": -12,
+            "path": "/Engine/Functions/Engine_MaterialFunctions01/Texturing/ScaleUVsByCenter.ScaleUVsByCenter"
+          },
+          {
+            "id": -13,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components.BreakOutFloat2Components"
+          },
+          {
+            "id": -14,
+            "path": "/Engine/Functions/Engine_MaterialFunctions01/Texturing/ScaleUVsByCenter"
+          },
+          {
+            "id": -15,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components"
+          },
+          {
+            "id": -16,
+            "path": "/Game/Texture/T_Bubble"
+          },
+          {
+            "id": -17,
+            "path": "/Game/Texture/T_Sphere_EYE_NORMALS"
+          },
+          {
+            "id": -18,
+            "path": "/Script/Engine"
+          },
+          {
+            "id": -19,
+            "path": "/Game/Texture/T_Bubble.T_Bubble"
+          },
+          {
+            "id": -20,
+            "path": "/Game/Texture/T_Sphere_EYE_NORMALS.T_Sphere_EYE_NORMALS"
+          }
+        ]
+      },
+      "instanceGraph": {
+        "exports": [
+          {
+            "id": 1,
+            "name": "M_VFX_WaterDrop_Inst",
+            "type": "/Script/Engine.MaterialInstanceConstant",
+            "properties": {
+              "Parent": -3,
+              "bHasStaticPermutationResource": true,
+              "BasePropertyOverrides": {
+                "bOverride_UsageFlags": 1024,
+                "BlendMode": "BLEND_Translucent",
+                "ShadingModel": "MSM_Unlit",
+                "OpacityMaskClipValue": 0.33329999446868896,
+                "UsageFlags": 4195328
+              },
+              "EditorOnlyData": 2,
+              "LightingGuid": "{E6825053-4EC6-8439-E6CE-D892B97EAB6A}"
+            }
+          },
+          {
+            "id": 2,
+            "name": "M_VFX_WaterDrop_InstEditorOnlyData",
+            "type": "/Script/Engine.MaterialInstanceEditorOnlyData",
+            "properties": {}
+          }
+        ],
+        "imports": [
+          {
+            "id": -1,
+            "path": "/Script/Engine.MaterialInstanceConstant"
+          },
+          {
+            "id": -2,
+            "path": "/Script/Engine.MaterialInstanceEditorOnlyData"
+          },
+          {
+            "id": -3,
+            "path": "/Game/M_VFX_WaterDrop.M_VFX_WaterDrop"
+          },
+          {
+            "id": -4,
+            "path": "/Game/M_VFX_WaterDrop"
+          },
+          {
+            "id": -5,
+            "path": "/Script/Engine"
+          }
+        ]
+      },
+      "formulas": {
+        "emissive": "particleColor.rgb",
+        "opacity": "particleColor.a * pow(sampleColor(T_Bubble, uv).r, WaterDropVFX_Alpha_Power)",
+        "normalUV": "(uv - vec2(0.5)) / Scalar1 + vec2(0.5)",
+        "normal": "decodeNormal(sampleLinear(T_Sphere_EYE_NORMALS, normalUV))",
+        "sphereMask": "saturate((1 - length(uv - vec2(center)) / max(Radius, 0.00001)) / max(1 - Hardness, 0.00001))",
+        "refraction": "mix(1, 1.3300000429153442, particleColor.a * sphereMask)"
+      },
+      "refractionMethod": "RM_IndexOfRefraction",
+      "notes": [
+        "The center parameter is literally named 0.5 and defaults to 0.5.",
+        "Connected Hardness is interpreted directly, not percent divided by 100. Its authored value 100 yields an almost hard radius cutoff.",
+        "T_Bubble RGB is connected to Power; the scalar Opacity output takes the red component. Texture alpha is not used.",
+        "ParticleColor alpha independently attenuates opacity and IOR.",
+        "ScaleUVsByCenter 0-1 mask output is not connected.",
+        "The material has no DynamicParameter node; Niagara dynamic Power data does not change this material scalar parameter."
+      ]
+    },
+    {
+      "name": "M_VFX_Splash",
+      "instance": "M_VFX_Splash_Inst",
+      "materialAsset": "Content/M_VFX_Splash.uasset",
+      "materialSHA256": "a3124391878c36edba69c380f8dd06ca523734b6b267bdec5ba266429bc326e8",
+      "instanceAsset": "Content/M_VFX_Splash_Inst.uasset",
+      "instanceSHA256": "afab901025c8c5cb80ed54fe9edf43620ca00710b717782d25e55500ef0fc07e",
+      "blendMode": "BLEND_Translucent",
+      "shadingModel": "MSM_Unlit",
+      "outputs": {
+        "EmissiveColor": {
+          "Expression": 7,
+          "OutputIndex": 0,
+          "InputName": "None",
+          "Mask": 1,
+          "MaskR": 1,
+          "MaskG": 1,
+          "MaskB": 1,
+          "MaskA": 0
+        },
+        "Opacity": {
+          "Expression": 6,
+          "OutputIndex": 0,
+          "InputName": "None",
+          "Mask": 0,
+          "MaskR": 0,
+          "MaskG": 0,
+          "MaskB": 0,
+          "MaskA": 0
+        }
+      },
+      "parameters": [],
+      "scalarOverrides": {},
+      "vectorOverrides": {},
+      "staticOverrides": {},
+      "textures": [
+        {
+          "nodeId": 9,
+          "asset": "/Game/Texture/T_SplashAtlas.T_SplashAtlas",
+          "sampler": "SAMPLERTYPE_Color",
+          "active": false,
+          "coordinates": {
+            "default": "TexCoord0 supplied by sprite vertex factory"
+          }
+        },
+        {
+          "nodeId": 10,
+          "asset": "/Game/Texture/T_SplashAtlas.T_SplashAtlas",
+          "sampler": "SAMPLERTYPE_Color",
+          "active": true,
+          "coordinates": {
+            "default": "TexCoord0 supplied by sprite vertex factory"
+          }
+        }
+      ],
+      "activeNodeIds": [
+        4,
+        6,
+        7,
+        8,
+        10
+      ],
+      "graph": {
+        "exports": [
+          {
+            "id": 1,
+            "name": "M_VFX_Splash",
+            "type": "/Script/Engine.Material",
+            "properties": {
+              "BlendMode": "BLEND_Translucent",
+              "ShadingModel": "MSM_Unlit",
+              "ShadingModels": {
+                "ShadingModelField": 1
+              },
+              "StateId": "{2C650D01-4B86-1F6B-8E58-C09CCBB56A51}",
+              "ReferencedTextureGuids": [
+                "{94390B32-4BB9-AC05-1E9D-41BA5F8C9286}"
+              ],
+              "EditorOnlyData": 2,
+              "TextureStreamingDataVersion": 1,
+              "TextureStreamingData": [
+                {
+                  "SamplingScale": 1.0,
+                  "UVChannelIndex": 0,
+                  "TextureName": "T_SplashAtlas",
+                  "TextureReference": {
+                    "AssetPath": {
+                      "PackageName": "/Game/Texture/T_SplashAtlas",
+                      "AssetName": "T_SplashAtlas"
+                    },
+                    "SubPathString": null
+                  }
+                }
+              ],
+              "ReferencedDefaultTextures": [
+                0,
+                -29,
+                -30,
+                -31,
+                -32,
+                -33
+              ],
+              "PreviewMesh": {
+                "AssetPath": {
+                  "PackageName": "/Game/SM_Sphere",
+                  "AssetName": "SM_Sphere"
+                },
+                "SubPathString": null
+              },
+              "LightingGuid": "{FB16BEAE-49FF-BCBE-806F-968E6556BFDB}"
+            }
+          },
+          {
+            "id": 2,
+            "name": "M_VFX_SplashEditorOnlyData",
+            "type": "/Script/Engine.MaterialEditorOnlyData",
+            "properties": {
+              "BaseColor": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 1,
+                "MaskG": 1,
+                "MaskB": 1,
+                "MaskA": 0
+              },
+              "Metallic": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Specular": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Roughness": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Normal": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Tangent": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "EmissiveColor": {
+                "Expression": 7,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 1,
+                "MaskG": 1,
+                "MaskB": 1,
+                "MaskA": 0
+              },
+              "Opacity": {
+                "Expression": 6,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "OpacityMask": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "SubsurfaceColor": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "ClearCoat": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "ClearCoatRoughness": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "AmbientOcclusion": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "Refraction": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[1]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[2]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[3]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[4]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[5]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[6]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "CustomizedUVs[7]": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "SurfaceThickness": {
+                "Expression": 0,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "ExpressionCollection": {
+                "Expressions": [
+                  7,
+                  6,
+                  5,
+                  10,
+                  8,
+                  4,
+                  9,
+                  3
+                ]
+              }
+            }
+          },
+          {
+            "id": 3,
+            "name": "MaterialExpressionConstant2Vector_0",
+            "type": "/Script/Engine.MaterialExpressionConstant2Vector",
+            "properties": {
+              "R": 2.0,
+              "G": 2.0,
+              "MaterialExpressionEditorX": -880,
+              "MaterialExpressionEditorY": 560,
+              "MaterialExpressionGuid": "{B8BAFF40-4212-3360-7F9B-1F845EB87D78}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 4,
+            "name": "MaterialExpressionDynamicParameter_0",
+            "type": "/Script/Engine.MaterialExpressionDynamicParameter",
+            "properties": {
+              "ParamNames": [
+                "Power",
+                "Param2",
+                "Param3",
+                "Param4"
+              ],
+              "MaterialExpressionEditorX": -768,
+              "MaterialExpressionEditorY": 336,
+              "MaterialExpressionGuid": "{94948A27-4955-905E-2581-04BC58A8AAA5}",
+              "Material": 1,
+              "Outputs": [
+                {
+                  "OutputName": "Power",
+                  "Mask": 1,
+                  "MaskR": 1,
+                  "MaskG": 0,
+                  "MaskB": 0,
+                  "MaskA": 0
+                },
+                {
+                  "OutputName": "Param2",
+                  "Mask": 1,
+                  "MaskR": 0,
+                  "MaskG": 1,
+                  "MaskB": 0,
+                  "MaskA": 0
+                },
+                {
+                  "OutputName": "Param3",
+                  "Mask": 1,
+                  "MaskR": 0,
+                  "MaskG": 0,
+                  "MaskB": 1,
+                  "MaskA": 0
+                },
+                {
+                  "OutputName": "Param4",
+                  "Mask": 1,
+                  "MaskR": 0,
+                  "MaskG": 0,
+                  "MaskB": 0,
+                  "MaskA": 1
+                },
+                {
+                  "OutputName": "RGB",
+                  "Mask": 1,
+                  "MaskR": 1,
+                  "MaskG": 1,
+                  "MaskB": 1,
+                  "MaskA": 0
+                },
+                {
+                  "OutputName": "RGBA",
+                  "Mask": 1,
+                  "MaskR": 1,
+                  "MaskG": 1,
+                  "MaskB": 1,
+                  "MaskA": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": 5,
+            "name": "MaterialExpressionMaterialFunctionCall_0",
+            "type": "/Script/Engine.MaterialExpressionMaterialFunctionCall",
+            "properties": {
+              "MaterialFunction": -13,
+              "FunctionInputs": [
+                {
+                  "ExpressionInputId": "{A7D39B3E-4D63-3B1F-A2F9-EC9612ADC264}",
+                  "Input": {
+                    "Expression": 0,
+                    "OutputIndex": -1,
+                    "InputName": "Animation  Phase (0-1)",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionInputId": "{476DDE7A-4A1B-1ECA-DC65-0688AF5DBCC5}",
+                  "Input": {
+                    "Expression": 3,
+                    "OutputIndex": 0,
+                    "InputName": "Number of Rows",
+                    "Mask": 1,
+                    "MaskR": 1,
+                    "MaskG": 1,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionInputId": "{EBC42E16-4A51-DD12-8637-75B2880EC381}",
+                  "Input": {
+                    "Expression": 3,
+                    "OutputIndex": 1,
+                    "InputName": "Number of Columns",
+                    "Mask": 1,
+                    "MaskR": 1,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionInputId": "{3AA93742-4CB2-FF50-C0BA-D2B228A55D4D}",
+                  "Input": {
+                    "Expression": 9,
+                    "OutputIndex": 0,
+                    "InputName": "Texture",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionInputId": "{7307A00A-4E10-B8B7-A09C-89887C409DB4}",
+                  "Input": {
+                    "Expression": 0,
+                    "OutputIndex": -1,
+                    "InputName": "UVs",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionInputId": "{D227538A-416E-71A0-23B7-C59EEC8D6201}",
+                  "Input": {
+                    "Expression": 0,
+                    "OutputIndex": -1,
+                    "InputName": "MipBias/Level",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionInputId": "{177575FA-45AA-B688-F519-408D4A97BE3B}",
+                  "Input": {
+                    "Expression": 0,
+                    "OutputIndex": -1,
+                    "InputName": "Use Mip Bias (T) Level (F)",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionInputId": "{6B0F0699-47BF-FDEE-7344-848501D4D731}",
+                  "Input": {
+                    "Expression": 0,
+                    "OutputIndex": -1,
+                    "InputName": "Clamp Anim (see tooltip)",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                }
+              ],
+              "FunctionOutputs": [
+                {
+                  "ExpressionOutputId": "{7DA22501-4C52-36DF-3280-9184AD8413C2}",
+                  "Output": {
+                    "OutputName": "Result",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionOutputId": "{4EF438FB-4905-D4F4-6855-61BDA0FC8170}",
+                  "Output": {
+                    "OutputName": "Alpha",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionOutputId": "{9651A5A7-48BD-B7DE-0500-77BCE7A3E74C}",
+                  "Output": {
+                    "OutputName": "UVs",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                },
+                {
+                  "ExpressionOutputId": "{2774CA73-42E0-F0F2-5226-A7BB419903F5}",
+                  "Output": {
+                    "OutputName": "UV Center",
+                    "Mask": 0,
+                    "MaskR": 0,
+                    "MaskG": 0,
+                    "MaskB": 0,
+                    "MaskA": 0
+                  }
+                }
+              ],
+              "MaterialExpressionEditorX": -624,
+              "MaterialExpressionEditorY": 576,
+              "MaterialExpressionGuid": "{2A59CA82-475F-9F37-5FA1-F6A1C6484EE0}",
+              "Material": 1,
+              "Outputs": [
+                {
+                  "OutputName": "Result",
+                  "Mask": 0,
+                  "MaskR": 0,
+                  "MaskG": 0,
+                  "MaskB": 0,
+                  "MaskA": 0
+                },
+                {
+                  "OutputName": "Alpha",
+                  "Mask": 0,
+                  "MaskR": 0,
+                  "MaskG": 0,
+                  "MaskB": 0,
+                  "MaskA": 0
+                },
+                {
+                  "OutputName": "UVs",
+                  "Mask": 0,
+                  "MaskR": 0,
+                  "MaskG": 0,
+                  "MaskB": 0,
+                  "MaskA": 0
+                },
+                {
+                  "OutputName": "UV Center",
+                  "Mask": 0,
+                  "MaskR": 0,
+                  "MaskG": 0,
+                  "MaskB": 0,
+                  "MaskA": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 6,
+            "name": "MaterialExpressionMultiply_0",
+            "type": "/Script/Engine.MaterialExpressionMultiply",
+            "properties": {
+              "A": {
+                "Expression": 7,
+                "OutputIndex": 4,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 1
+              },
+              "B": {
+                "Expression": 8,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 0,
+                "MaskR": 0,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "MaterialExpressionEditorX": -240,
+              "MaterialExpressionEditorY": 112,
+              "MaterialExpressionGuid": "{9A6AC599-4173-0617-17B2-E38D9CBF2CD1}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 7,
+            "name": "MaterialExpressionParticleColor_0",
+            "type": "/Script/Engine.MaterialExpressionParticleColor",
+            "properties": {
+              "MaterialExpressionEditorX": -608,
+              "MaterialExpressionEditorY": -320,
+              "MaterialExpressionGuid": "{647FA461-4C05-C407-1899-D299B16F931E}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 8,
+            "name": "MaterialExpressionPower_0",
+            "type": "/Script/Engine.MaterialExpressionPower",
+            "properties": {
+              "Base": {
+                "Expression": 10,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 1,
+                "MaskG": 1,
+                "MaskB": 1,
+                "MaskA": 0
+              },
+              "Exponent": {
+                "Expression": 4,
+                "OutputIndex": 0,
+                "InputName": "None",
+                "Mask": 1,
+                "MaskR": 1,
+                "MaskG": 0,
+                "MaskB": 0,
+                "MaskA": 0
+              },
+              "ConstExponent": 1.0,
+              "MaterialExpressionEditorX": -400,
+              "MaterialExpressionEditorY": 240,
+              "MaterialExpressionGuid": "{DF2EDF3B-44C5-3196-73CD-4DB1ED29F84A}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 9,
+            "name": "MaterialExpressionTextureObject_0",
+            "type": "/Script/Engine.MaterialExpressionTextureObject",
+            "properties": {
+              "Texture": -33,
+              "MaterialExpressionEditorX": -880,
+              "MaterialExpressionEditorY": 720,
+              "MaterialExpressionGuid": "{A9932894-437C-3CD7-F700-89896C707738}",
+              "Material": 1
+            }
+          },
+          {
+            "id": 10,
+            "name": "MaterialExpressionTextureSample_0",
+            "type": "/Script/Engine.MaterialExpressionTextureSample",
+            "properties": {
+              "Texture": -33,
+              "MaterialExpressionEditorX": -768,
+              "MaterialExpressionEditorY": 64,
+              "MaterialExpressionGuid": "{37DAA611-48C2-E87A-1929-08BD1F35E47C}",
+              "Material": 1
+            }
+          }
+        ],
+        "imports": [
+          {
+            "id": -1,
+            "path": "/Script/Engine.Material"
+          },
+          {
+            "id": -2,
+            "path": "/Script/Engine.MaterialEditorOnlyData"
+          },
+          {
+            "id": -3,
+            "path": "/Script/Engine.MaterialExpressionConstant2Vector"
+          },
+          {
+            "id": -4,
+            "path": "/Script/Engine.MaterialExpressionDynamicParameter"
+          },
+          {
+            "id": -5,
+            "path": "/Script/Engine.MaterialExpressionMaterialFunctionCall"
+          },
+          {
+            "id": -6,
+            "path": "/Script/Engine.MaterialExpressionMultiply"
+          },
+          {
+            "id": -7,
+            "path": "/Script/Engine.MaterialExpressionParticleColor"
+          },
+          {
+            "id": -8,
+            "path": "/Script/Engine.MaterialExpressionPower"
+          },
+          {
+            "id": -9,
+            "path": "/Script/Engine.MaterialExpressionTextureObject"
+          },
+          {
+            "id": -10,
+            "path": "/Script/Engine.MaterialExpressionTextureSample"
+          },
+          {
+            "id": -11,
+            "path": "/Engine/Functions/Engine_MaterialFunctions01/Texturing/ComputeMipLevel.ComputeMipLevel"
+          },
+          {
+            "id": -12,
+            "path": "/Engine/Functions/Engine_MaterialFunctions01/Texturing/TextureCropping.TextureCropping"
+          },
+          {
+            "id": -13,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Texturing/FlipBook.FlipBook"
+          },
+          {
+            "id": -14,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components.BreakOutFloat2Components"
+          },
+          {
+            "id": -15,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Utility/DebugFloat2Values.DebugFloat2Values"
+          },
+          {
+            "id": -16,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Utility/DebugScalarValues.DebugScalarValues"
+          },
+          {
+            "id": -17,
+            "path": "/Engine/EngineMaterials/DefaultDiffuse"
+          },
+          {
+            "id": -18,
+            "path": "/Engine/Functions/Engine_MaterialFunctions01/Texturing/ComputeMipLevel"
+          },
+          {
+            "id": -19,
+            "path": "/Engine/Functions/Engine_MaterialFunctions01/Texturing/TextureCropping"
+          },
+          {
+            "id": -20,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/ExampleContent/DebugNumberStrip"
+          },
+          {
+            "id": -21,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/ExampleContent/Textures/DebugNumberPeriod"
+          },
+          {
+            "id": -22,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/ExampleContent/Textures/flipbook"
+          },
+          {
+            "id": -23,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Texturing/FlipBook"
+          },
+          {
+            "id": -24,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components"
+          },
+          {
+            "id": -25,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Utility/DebugFloat2Values"
+          },
+          {
+            "id": -26,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/Utility/DebugScalarValues"
+          },
+          {
+            "id": -27,
+            "path": "/Game/Texture/T_SplashAtlas"
+          },
+          {
+            "id": -28,
+            "path": "/Script/Engine"
+          },
+          {
+            "id": -29,
+            "path": "/Engine/EngineMaterials/DefaultDiffuse.DefaultDiffuse"
+          },
+          {
+            "id": -30,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/ExampleContent/DebugNumberStrip.DebugNumberStrip"
+          },
+          {
+            "id": -31,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/ExampleContent/Textures/DebugNumberPeriod.DebugNumberPeriod"
+          },
+          {
+            "id": -32,
+            "path": "/Engine/Functions/Engine_MaterialFunctions02/ExampleContent/Textures/flipbook.flipbook"
+          },
+          {
+            "id": -33,
+            "path": "/Game/Texture/T_SplashAtlas.T_SplashAtlas"
+          }
+        ]
+      },
+      "instanceGraph": {
+        "exports": [
+          {
+            "id": 1,
+            "name": "M_VFX_Splash_Inst",
+            "type": "/Script/Engine.MaterialInstanceConstant",
+            "properties": {
+              "Parent": -3,
+              "bHasStaticPermutationResource": true,
+              "BasePropertyOverrides": {
+                "bOverride_UsageFlags": 1024,
+                "BlendMode": "BLEND_Translucent",
+                "ShadingModel": "MSM_Unlit",
+                "OpacityMaskClipValue": 0.33329999446868896,
+                "UsageFlags": 4195328
+              },
+              "EditorOnlyData": 2,
+              "LightingGuid": "{1AF11ABF-4829-97C4-38E1-80999813EB59}"
+            }
+          },
+          {
+            "id": 2,
+            "name": "M_VFX_Splash_InstEditorOnlyData",
+            "type": "/Script/Engine.MaterialInstanceEditorOnlyData",
+            "properties": {}
+          }
+        ],
+        "imports": [
+          {
+            "id": -1,
+            "path": "/Script/Engine.MaterialInstanceConstant"
+          },
+          {
+            "id": -2,
+            "path": "/Script/Engine.MaterialInstanceEditorOnlyData"
+          },
+          {
+            "id": -3,
+            "path": "/Game/M_VFX_Splash.M_VFX_Splash"
+          },
+          {
+            "id": -4,
+            "path": "/Game/M_VFX_Splash"
+          },
+          {
+            "id": -5,
+            "path": "/Script/Engine"
+          }
+        ]
+      },
+      "formulas": {
+        "emissive": "particleColor.rgb",
+        "opacity": "particleColor.a * pow(sampleColor(T_SplashAtlas, spriteAtlasUV).r, dynamicParameter0.x)",
+        "spriteAtlasUV": "(uv + vec2(frame % 2, floor(frame / 2))) / vec2(2)",
+        "normal": "unconnected: default sprite tangent normal",
+        "refraction": "unconnected: no material refraction branch"
+      },
+      "atlasLayout": {
+        "rows": 2,
+        "columns": 2,
+        "sourceSize": [
+          1024,
+          1024
+        ],
+        "cellSize": [
+          512,
+          512
+        ],
+        "order": "row-major in Unreal UV orientation, top-left/top-right/bottom-left/bottom-right in the source PNG",
+        "subImageBlend": false,
+        "frameSelection": "Niagara random, spawn-only; each particle retains its selected cell",
+        "source": "WaterBallParticle Slpash SpriteRenderer; recovered independently by the Niagara source analysis"
+      },
+      "dynamicParameters": {
+        "parameterIndex": 0,
+        "names": [
+          "Power",
+          "Param2",
+          "Param3",
+          "Param4"
+        ],
+        "usedComponent": "x",
+        "materialDefault": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "runtimeSource": "Niagara DynamicMaterialParameters.Index0Param1; see the separate Niagara source analysis"
+      },
+      "notes": [
+        "The material FlipBook function node id 5 and TextureObject id 9 are disconnected from all material outputs. Do not animate another flipbook in the fragment shader.",
+        "TextureSample id 10 uses the sprite vertex factory TexCoord0, already transformed into a 2x2 atlas cell by Niagara.",
+        "T_SplashAtlas RGB is passed through Power; scalar Opacity takes red. Its source alpha is uniformly 255.",
+        "Normal and Refraction material pins are unconnected; T_SmokeTile_N is not referenced."
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "T_Bubble",
+      "asset": "Content/Texture/T_Bubble.uasset",
+      "assetSHA256": "92fb80bd871d472d28c1b26eb15518a42b9585718f0f391e15d148c8db84c040",
+      "output": "../assets/vfx-bubble.png",
+      "properties": {
+        "AddressX": "TA_Clamp",
+        "AddressY": "TA_Clamp",
+        "ImportedSize": [
+          1024,
+          1024
+        ],
+        "Source": {
+          "Id": "{4648C3E6-5AEE-3056-BB2F-5AFC5B897099}",
+          "SizeX": 1024,
+          "SizeY": 1024,
+          "NumSlices": 1,
+          "NumMips": 1,
+          "CompressionFormat": "TSCF_UEDELTA",
+          "bGuidIsHash": true,
+          "LayerColorInfo_LockProtected": [
+            {
+              "ColorMin": {
+                "R": 0.0,
+                "G": 0.0,
+                "B": 0.0,
+                "A": 1.0
+              },
+              "ColorMax": {
+                "R": 0.8307698965072632,
+                "G": 0.8307698965072632,
+                "B": 0.8307698965072632,
+                "A": 1.0
+              }
+            }
+          ],
+          "Format": "TSF_G8",
+          "LayerFormat": [
+            "TSF_G8"
+          ],
+          "BlockDataOffsets": [
+            0
+          ]
+        },
+        "LightingGuid": "{5D143368-4126-70D2-1844-4890792E6BF4}",
+        "AssetImportData": 1,
+        "OodleTextureSdkVersion": "2.9.12",
+        "AlphaCoverageThresholds": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0,
+          "W": 0.75
+        },
+        "bUseNewMipFilter": true,
+        "CompositeTextureMode": "CTM_Disabled",
+        "LODBias": 2,
+        "bNormalizeNormals": true
+      },
+      "effectiveSettings": {
+        "SRGB": true,
+        "AddressX": "TA_Clamp",
+        "AddressY": "TA_Clamp",
+        "CompressionSettings": "TC_Default",
+        "LODBias": 2,
+        "bFlipGreenChannel": false
+      },
+      "format": "TSF_G8",
+      "alphaPreserved": false,
+      "channelExtrema": [
+        [
+          0,
+          235
+        ]
+      ]
+    },
+    {
+      "name": "T_SplashAtlas",
+      "asset": "Content/Texture/T_SplashAtlas.uasset",
+      "assetSHA256": "dc4d16bf537287b669dda7b29c4188483969bf5c24e3c24c78cb5b4dbfddb82c",
+      "output": "../assets/vfx-splash-atlas.png",
+      "properties": {
+        "ImportedSize": [
+          1024,
+          1024
+        ],
+        "Source": {
+          "Id": "{8EB53691-1369-919B-48D6-E4CCF71C894D}",
+          "SizeX": 1024,
+          "SizeY": 1024,
+          "NumSlices": 1,
+          "NumMips": 1,
+          "CompressionFormat": "TSCF_UEDELTA",
+          "bGuidIsHash": true,
+          "LayerColorInfo_LockProtected": [
+            {
+              "ColorMin": {
+                "R": 0.0,
+                "G": 0.0,
+                "B": 0.0,
+                "A": 1.0
+              },
+              "ColorMax": {
+                "R": 1.0,
+                "G": 1.0,
+                "B": 1.0,
+                "A": 1.0
+              }
+            }
+          ],
+          "Format": "TSF_BGRA8",
+          "LayerFormat": [
+            "TSF_BGRA8"
+          ],
+          "BlockDataOffsets": [
+            0
+          ]
+        },
+        "LightingGuid": "{94390B32-4BB9-AC05-1E9D-41BA5F8C9286}",
+        "AssetImportData": 1,
+        "OodleTextureSdkVersion": "2.9.12",
+        "AlphaCoverageThresholds": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0,
+          "W": 0.75
+        },
+        "bUseNewMipFilter": true,
+        "CompositeTextureMode": "CTM_Disabled",
+        "bNormalizeNormals": true
+      },
+      "effectiveSettings": {
+        "SRGB": true,
+        "AddressX": "TA_Wrap",
+        "AddressY": "TA_Wrap",
+        "CompressionSettings": "TC_Default",
+        "LODBias": 0,
+        "bFlipGreenChannel": false
+      },
+      "format": "TSF_BGRA8",
+      "alphaPreserved": true,
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "T_Sphere_EYE_NORMALS",
+      "asset": "Content/Texture/T_Sphere_EYE_NORMALS.uasset",
+      "assetSHA256": "0ff5173cd12362e58f685a0c1f4d49562de66fff68a88a5fba098a111eefb87e",
+      "output": "../assets/vfx-sphere-normal.png",
+      "properties": {
+        "ImportedSize": [
+          1024,
+          1024
+        ],
+        "Source": {
+          "Id": "{1BB3AAE3-9362-2B08-4B29-45887EAD9F3B}",
+          "SizeX": 1024,
+          "SizeY": 1024,
+          "NumSlices": 1,
+          "NumMips": 1,
+          "CompressionFormat": "TSCF_UEDELTA",
+          "bGuidIsHash": true,
+          "LayerColorInfo_LockProtected": [
+            {
+              "ColorMin": {
+                "R": 0.0,
+                "G": 0.011764707043766975,
+                "B": 0.5490196347236633,
+                "A": 1.0
+              },
+              "ColorMax": {
+                "R": 1.0,
+                "G": 0.9921569228172302,
+                "B": 1.0,
+                "A": 1.0
+              }
+            }
+          ],
+          "Format": "TSF_BGRA8",
+          "BlockDataOffsets": [
+            0
+          ]
+        },
+        "LightingGuid": "{9DC317C4-49CE-CF29-44F7-10A6F555EFCD}",
+        "AssetImportData": 1,
+        "OodleTextureSdkVersion": "2.9.12",
+        "CompressionSettings": "TC_Normalmap",
+        "LODGroup": "TEXTUREGROUP_CharacterNormalMap",
+        "SRGB": false
+      },
+      "effectiveSettings": {
+        "SRGB": false,
+        "AddressX": "TA_Wrap",
+        "AddressY": "TA_Wrap",
+        "CompressionSettings": "TC_Normalmap",
+        "LODBias": 0,
+        "bFlipGreenChannel": false
+      },
+      "format": "TSF_BGRA8",
+      "alphaPreserved": true,
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          3,
+          253
+        ],
+        [
+          140,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "T_SmokeTile_N",
+      "asset": "Content/Texture/T_SmokeTile_N.uasset",
+      "assetSHA256": "53ea4e16584b0e005927f970db6960d15c7ec0b69fe2ca31ebd5a77babdd7861",
+      "output": "../assets/vfx-smoke-normal.png",
+      "properties": {
+        "ImportedSize": [
+          512,
+          512
+        ],
+        "Source": {
+          "Id": "{73372CB7-8824-CB52-1AEB-27D88B61D89A}",
+          "SizeX": 512,
+          "SizeY": 512,
+          "NumSlices": 1,
+          "NumMips": 1,
+          "CompressionFormat": "TSCF_UEDELTA",
+          "bGuidIsHash": true,
+          "LayerColorInfo_LockProtected": [
+            {
+              "ColorMin": {
+                "R": 0.125490203499794,
+                "G": 0.08627451211214066,
+                "B": 0.760784387588501,
+                "A": 0.0
+              },
+              "ColorMax": {
+                "R": 0.9137255549430847,
+                "G": 0.8313726186752319,
+                "B": 0.9960784912109375,
+                "A": 0.4862745404243469
+              }
+            }
+          ],
+          "Format": "TSF_BGRA8",
+          "BlockDataOffsets": [
+            0
+          ]
+        },
+        "LightingGuid": "{8D7AC415-4A73-E4D7-6F19-B294547A991A}",
+        "AssetImportData": 1,
+        "OodleTextureSdkVersion": "2.9.12",
+        "CompressionSettings": "TC_Normalmap",
+        "LODGroup": "TEXTUREGROUP_Effects",
+        "SRGB": false
+      },
+      "effectiveSettings": {
+        "SRGB": false,
+        "AddressX": "TA_Wrap",
+        "AddressY": "TA_Wrap",
+        "CompressionSettings": "TC_Normalmap",
+        "LODBias": 0,
+        "bFlipGreenChannel": false
+      },
+      "format": "TSF_BGRA8",
+      "alphaPreserved": true,
+      "channelExtrema": [
+        [
+          32,
+          233
+        ],
+        [
+          22,
+          212
+        ],
+        [
+          194,
+          254
+        ],
+        [
+          0,
+          124
+        ]
+      ]
+    }
+  ],
+  "helperEvidence": {
+    "ScaleUVsByCenter": {
+      "asset": "/Engine/Functions/Engine_MaterialFunctions01/Texturing/ScaleUVsByCenter",
+      "localEngineVersion": "5.3",
+      "formula": "UV / scale + 0.5 - 0.5 / scale",
+      "engineAssetSHA256": "2d46dc69061ab484745b5340ce2280056950fb7c2a00b947c9452eb363f12dcd",
+      "evidence": "FunctionInput UVs id7 divided by Texture Scale id8 -> Add(.5) -> Subtract(.5/scale) -> output id9"
+    },
+    "SphereMask": {
+      "source": "Local UE 5.3 Engine/Source/Runtime/Engine/Private/Materials/MaterialExpressions.cpp:19080",
+      "formula": "saturate((1-length(A-B)/max(Radius,1e-5))/max(1-Hardness,1e-5))",
+      "note": "This project connects Hardness explicitly; the unconnected HardnessPercent * 0.01 path does not apply."
+    },
+    "SpriteAtlasUV": {
+      "source": "Local UE 5.3 Engine/Plugins/FX/Niagara/Shaders/Private/NiagaraSpriteVertexFactory.ush:952",
+      "formula": "(vec2(floor(fmod(floor(SubImageIndex)+.5,columns)), floor((floor(SubImageIndex)+.5)/columns)) + UV) / vec2(columns,rows)"
+    }
+  },
+  "notes": [
+    "The two MaterialInstanceConstant assets contain usage overrides but no scalar, vector, texture or static material parameter overrides.",
+    "Only actual connected material branches are represented as active. Referenced-but-disconnected FlipBook nodes are retained in the source graph for audit.",
+    "SRGB is absent from Bubble/Splash stored properties and inherits UTexture default true; the two normal maps explicitly store SRGB=false.",
+    "The local Engine 5.3 helper definitions corroborate named function semantics but are not claimed to be a complete UE 5.8 engine dump.",
+    "Texture source export fields were parsed successfully; two InterchangeAssetImportData exports remain raw and are not needed for material or pixel extraction.",
+    "RGBA normal source alpha is preserved even when native normal compression may ignore it."
+  ]
+}

@@ -1,6 +1,5 @@
 .media-topbar,
-#header.media-topbar,
-#header.media-topbar.header-scrolled {
+#header.media-topbar {
   isolation: isolate;
   border-bottom: 0;
   background: transparent;
@@ -104,10 +103,19 @@
   backdrop-filter: blur(20px);
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
-  opacity: 0;
-  transition: opacity .3s ease;
 }
-.media-topbar.header-scrolled::before { opacity: 1; }
+/* Tie the fade to scroll distance so reversing direction never restarts a transition. */
+@keyframes topbar-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@supports (animation-timeline: scroll(root block)) and (animation-range: 0px 72px) {
+  .media-topbar::before {
+    animation: topbar-fade linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 72px;
+  }
+}
 @media (min-width: 1280px) {
   .media-topbar:not(#header) nav { right: calc(clamp(64px, 9vw, 192px) / 2); }
 }

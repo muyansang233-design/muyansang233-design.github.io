@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Water Drop material diagnostics verification</title>
+<style>
+body{margin:24px;background:#0b1418;color:#d8f0ec;font:13px monospace}
+#renders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+figure{margin:0}canvas{width:100%;aspect-ratio:1}figcaption{padding:8px 0}pre{white-space:pre-wrap}
+@media(max-width:800px){#renders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<pre id="result">Initializing water-drop diagnostics…</pre>
+<div id="renders"></div>
+<script type="module">
+import { WaterRenderer } from '../renderer.js?v=21';
+const output=document.querySelector('#result'),grid=document.querySelector('#renders');
+const lines=[],report=text=>{lines.push(text);output.textContent=lines.join('\n');};
+try{
+  const renderer=await new WaterRenderer().init(),gl=renderer.gl;
+  const sample=(label,options={})=>{
+    const figure=document.createElement('figure'),canvas=document.createElement('canvas');
+    const caption=document.createElement('figcaption');caption.textContent=label;
+    figure.append(canvas,caption);grid.append(figure);
+    renderer.render(canvas,{time:.4,progress:9,isolate:9,dropAge:.35,width:320,height:320,...options});
+    const error=gl.getError();if(error!==gl.NO_ERROR)throw Error(`${label}: GL error ${error}`);
+    return canvas.getContext('2d').getImageData(0,0,320,320).data;
+  };
+  const difference=(a,b,region)=>{
+    let pixels=0,total=0,count=0;
+    for(let i=0;i<a.length;i+=4){
+      if(region&&!region.has(i))continue;
+      const d=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
+      if(d>8)pixels++;total+=d;count++;
+    }
+    return{pixels,mean:total/Math.max(count*3,1)};
+  };
+  const views={};
+  for(const [id,name] of [
+    [1,'Bubble R · linear source mask'],[2,'Decoded sphere normal'],
+    [3,'Opacity · source mask × particle alpha'],[4,'Refraction weight · IOR 1 to 1.33'],
+    [5,'Refracted background only'],[6,'Final source material'],[7,'Schlick angle reference only']
+  ])views[id]=sample(`${id} / ${name}`,{dropView:id});
+
+  // Use the actual renderer's same diagnostic camera/backdrop with the draw
+  // omitted, rather than treating the age-one result itself as proof of empty.
+  const drawEffects=renderer.effects.render;let background;
+  try{
+    renderer.effects.render=()=>{};
+    background=sample('Background only · final diagnostic camera',{dropView:6,dropAge:1});
+  }finally{renderer.effects.render=drawEffects;}
+  const ended=sample('Final material · age 1',{dropView:6,dropAge:1});
+  const young=sample('Opacity · age 0',{dropView:3,dropAge:0});
+  const faded=sample('Opacity · age 0.85',{dropView:3,dropAge:.85});
+  const zeroOpacity=sample('Opacity · age 1',{dropView:3,dropAge:1});
+  const sourceOlder=sample('Source mask · age 0.85 (must be unchanged)',{dropView:1,dropAge:.85});
+
+  // Find pixels where the actual source opacity changes. This excludes the
+  // different demonstration backgrounds from pairwise diagnostic comparisons.
+  const region=new Set();
+  for(let i=0;i<young.length;i+=4){
+    const d=Math.abs(young[i]-zeroOpacity[i])+Math.abs(young[i+1]-zeroOpacity[i+1])+Math.abs(young[i+2]-zeroOpacity[i+2]);
+    if(d>8)region.add(i);
+  }
+  if(region.size<100)throw Error('No useful source-opacity region was drawn');
+  const meanRed=pixels=>{
+    let total=0;for(const i of region)total+=pixels[i];return total/region.size;
+  };
+  const stats={regionPixels:region.size,views:{},pairwise:{}};
+  // The UV SphereMask is circular, so a square diagnostic quad must keep its
+  // rendered bounds square too. This catches accidental preview stretching.
+  let minX=320,minY=320,maxX=-1,maxY=-1;
+  for(let y=0;y<320;y++)for(let x=0;x<320;x++){
+    if(views[4][(y*320+x)*4]<=127)continue;
+    minX=Math.min(minX,x);maxX=Math.max(maxX,x);
+    minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+  }
+  stats.maskBounds={width:maxX-minX+1,height:maxY-minY+1};
+  if(stats.maskBounds.width<100||Math.abs(stats.maskBounds.width-stats.maskBounds.height)>2){
+    throw Error('The circular UV mask is stretched in the diagnostic preview');
+  }
+  for(let id=1;id<=7;id++){
+    const baseline=id<=4?zeroOpacity:background;
+    stats.views[id]=difference(views[id],baseline,region);
+    if(stats.views[id].pixels<10)throw Error(`Diagnostic ${id} is empty in the material region`);
+    for(let other=1;other<id;other++){
+      const d=difference(views[id],views[other],region);stats.pairwise[`${other}/${id}`]=d;
+      if(d.pixels<10)throw Error(`Diagnostics ${other} and ${id} have indistinguishable outputs`);
+    }
+  }
+  stats.opacityByAge={at0:meanRed(young),at035:meanRed(views[3]),at085:meanRed(faded),at1:meanRed(zeroOpacity)};
+  const opacity=stats.opacityByAge;
+  if(!(opacity.at0>opacity.at035+2&&opacity.at035>opacity.at085+2&&opacity.at085>opacity.at1+1)){
+    throw Error('Opacity does not decrease with the source age-alpha curve');
+  }
+  stats.sourceAgeIndependence=difference(views[1],sourceOlder);
+  if(stats.sourceAgeIndependence.pixels!==0)throw Error('Unmultiplied source mask changed with age');
+  stats.finalAtAge1=difference(ended,background);
+  if(stats.finalAtAge1.pixels!==0||stats.finalAtAge1.mean>.05)throw Error('Final material does not return to background at age 1');
+  if(gl.getError()!==gl.NO_ERROR)throw Error('Residual GL error');
+  report(JSON.stringify(stats,null,2));
+  report('PASS: circular mask preserves 1:1 aspect; seven distinct water-drop diagnostics; age alpha fades without geometry shrink; source mask stays fixed; age-one final equals the actual background; no GL errors.');
+}catch(error){report(`FAIL: ${error.message}`);console.error(error);}
+</script>
+</html>

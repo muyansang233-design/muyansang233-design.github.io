@@ -183,12 +183,12 @@
           <a class="standalone-games__button" href="gnome-more-shrooms.html">View Project</a>
         </div>
         <div class="standalone-games__award" aria-label="The Rookies Game of the Year Runner Up">
-          <img src="https://d3stdg5so273ei.cloudfront.net/andrew/2023-07-27/420090/150x150/rookie-awards-goty-runnerup.png" alt="" width="181" height="181">
+          <img src="assets/gnome-more-shrooms/runner-up.webp" alt="" width="143" height="150">
         </div>
       </article>
       <article class="standalone-games__card">
         <a class="standalone-games__image-link" href="toymare.html" aria-label="View Toymare">
-          <img class="standalone-games__image" src="media/toymare/toymare.png" alt="Toymare game artwork" loading="lazy">
+          <img class="standalone-games__image standalone-games__image--toymare" src="media/toymare/toymare.png" alt="Toymare game artwork" loading="lazy">
         </a>
         <div class="standalone-games__content">
           <span class="standalone-games__year">Year: 2025</span>

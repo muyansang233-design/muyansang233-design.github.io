@@ -22,7 +22,8 @@
       event.preventDefault();
       trigger = link;
       const thumbnail = link.querySelector('img');
-      title.textContent = link.closest('figure').querySelector('figcaption').textContent;
+      const caption = link.closest('figure').querySelector('figcaption');
+      title.textContent = caption.querySelector('h3')?.innerText || caption.textContent;
       image.src = link.href;
       image.alt = thumbnail.alt;
       original.href = link.href;

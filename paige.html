@@ -9,12 +9,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./css/styles.css" />
-    <link rel="stylesheet" href="./css/paige.css" />
-      <link rel="stylesheet" href="./css/i18n.css" />
+    <link rel="stylesheet" href="./css/paige.css?v=3" />
+    <link rel="stylesheet" href="./css/render-passes.css" />
+    <link rel="stylesheet" href="./css/i18n.css" />
+    <script src="./js/paige.js" defer></script>
     <script src="./js/i18n.js"></script>
+    <script src="./js/render-passes.js" defer></script>
     <link rel="stylesheet" href="./css/project-cover.css?v=5" />
-    <script src="./js/project-cover.js?v=4" defer></script>
-    <link rel="stylesheet" href="./css/topbar.css?v=8">
+    <script src="./js/project-cover.js?v=6" defer></script>
+    <link rel="stylesheet" href="./css/topbar.css?v=9">
 </head>
   <body class="paige-page">
     <a class="paige-skip" href="#main">Skip to project</a>
@@ -42,7 +45,7 @@
       <section class="container paige-intro" aria-labelledby="paige-title">
         <div class="paige-intro-copy">
           <p class="paige-eyebrow">TECH ART &amp; GRAPHICS / RENDERING STUDY</p>
-          <p class="paige-lead">A scene-led graphics study exploring how light, materials, depth, and denoising shape a final image.</p>
+          <p class="paige-lead">I built this scene in Nori, a C++ path tracer. Each comparison below includes code from my renderer or the Python filter I used on the final image.</p>
           <p class="paige-author">Final presentation by Jacky Pan · CS 5630</p>
           <div class="paige-tags" aria-label="Topics">
             <span>Volumetrics</span><span>Textured Light</span><span>Depth of Field</span><span>Metal BRDF</span><span>Denoising</span>
@@ -60,12 +63,71 @@
         <a href="#denoising">06 / Denoising</a>
       </div>
 
-      <section id="scene" class="container paige-section" aria-labelledby="scene-title">
-        <div class="paige-section-heading"><span>01 / SCENE</span><h2 id="scene-title">Final render</h2><p>A figure surrounded by floating, luminous pages beneath a bright window. This image anchors the rendering comparisons below.</p></div>
-        <figure class="paige-wide-media paige-final-render">
-          <img src="./assets/paige/final-render.png" width="1920" height="1080" alt="Final render of glowing pages floating around the character by a bright arched window" fetchpriority="high" />
-          <figcaption><span>Final rendered scene</span><span>1920 × 1080 · 4096 spp</span></figcaption>
-        </figure>
+      <section id="scene" class="container paige-section pass-comparison" aria-labelledby="scene-title">
+        <div class="paige-section-heading">
+          <span>01 / RENDER PASSES</span>
+          <h2 id="scene-title">Shot breakdown</h2>
+          <p>Drag across the image to compare.</p>
+        </div>
+        <div class="pass-view">
+          <div class="pass-stack" aria-hidden="true">
+            <img src="./assets/paige/passes/01-base.webp" width="1920" height="1080" alt="Window light falls on plain pages. Textures and the homogeneous medium are off.">
+            <img src="./assets/paige/passes/02-textures.webp" width="1920" height="1080" alt="Textures add ink to the pages and detail to the face. The air is still clear.">
+            <img src="./assets/paige/passes/03-emission.webp" width="1920" height="1080" alt="The glyphs now emit green light. The homogeneous medium is still off.">
+            <img src="./assets/paige/passes/04-medium.webp" width="1920" height="1080" alt="A homogeneous medium scatters light from the window and the glyphs.">
+            <img src="./assets/paige/denoise-wide-off.png" width="1920" height="1080" alt="Depth of field softens the foreground pages while the character stays in focus.">
+            <img src="./assets/paige/final-render.png" width="1920" height="1080" alt="An adaptive median filter reduces isolated bright pixels in the final render.">
+          </div>
+          <span class="pass-divider" aria-hidden="true"><span></span></span>
+        </div>
+        <div class="pass-controls">
+          <input type="range" min="0" max="500" value="0" aria-label="Compare render passes" aria-describedby="scene-caption">
+          <div class="pass-stops">
+            <button type="button"><span>01</span> Base</button>
+            <button type="button"><span>02</span> Textures</button>
+            <button type="button"><span>03</span> Textured light</button>
+            <button type="button"><span>04</span> Medium</button>
+            <button type="button"><span>05</span> DOF</button>
+            <button type="button"><span>06</span> Denoise</button>
+          </div>
+        </div>
+        <div class="pass-footer">
+          <p id="scene-caption" class="pass-caption">Window light falls on plain pages. Textures and the homogeneous medium are off.</p>
+          <a href="./assets/paige/final-render.png" target="_blank" rel="noopener">Final render <span aria-hidden="true">↗</span></a>
+        </div>
+        <details class="paige-code">
+          <summary><span>Code snippets</span><strong>Point light and multiple importance sampling</strong><small>C++</small></summary>
+          <article>
+            <div>
+              <h3><code>PointLight::eval()</code></h3>
+              <p>I placed a warm point light by the window. Dividing its RGB power by 4π gives the same intensity in every direction.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>src/pointlight.cpp</code><span>L22–24</span></div>
+              <pre><code>Color3f eval(const Point2f &amp; /*uv*/) const override {
+    return m_power * INV_FOURPI;
+}</code></pre>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h3><code>PathMISIntegrator::Li()</code></h3>
+              <p>For the glowing pages, I convert the light sampling density to solid angle so I can compare it with the BSDF density. The balance heuristic weights the two ways of finding the same light.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>src/path_mis.cpp</code><span>L280–288</span></div>
+              <pre><code>const float pBSDF = bsdf-&gt;pdf(bRecLight);
+const float pLight = pDiscrete * pdfArea * dist2 / cosY;
+
+if (!fr.isZero() &amp;&amp; pLight &gt; 0.0f) {
+    const float wLight = balanceHeuristic(pLight, pBSDF);
+    const Color3f Tr = transmittanceAlong(scene, shadowRay);
+    result += throughput * wLight * fr * cosX
+            * Tr * entry.emitter-&gt;eval(yUv) / pLight;
+}</code></pre>
+            </div>
+          </article>
+        </details>
       </section>
 
       <section id="volumetrics" class="container paige-section" aria-labelledby="volumetrics-title">
@@ -75,6 +137,38 @@
           <figure><img src="./assets/paige/volumetric-on.png" width="960" height="540" alt="Same scene with volumetric rendering, showing light and haze in the air" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Volumetric rendering</figcaption></figure>
         </div>
         <p class="paige-sample-note">Comparison renders: 2048 spp</p>
+        <details class="paige-code">
+          <summary><span>Code snippets</span><strong>Free flight and scattering</strong><small>C++</small></summary>
+          <article>
+            <div>
+              <h3><code>HomogeneousMedium::sample()</code></h3>
+              <p>I sample a free-flight distance in one RGB channel. If it exceeds the distance the ray travels inside the fog, the ray leaves the medium without scattering.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>src/medium.cpp</code><span>L142–150</span></div>
+              <pre><code>const float sampledDistance = sigmaTChannel &gt; 0.0f
+    ? -std::log(std::max(1e-6f, 1.0f - xi)) / sigmaTChannel
+    : std::numeric_limits&lt;float&gt;::infinity();
+
+// If the sampled distance stays inside the medium interval, the ray
+// hits a volumetric event before leaving the volume. Otherwise it
+// crosses the whole interval without scattering.
+const bool sampledMedium = sampledDistance &lt; maxDistance;
+const float distance = sampledMedium ? sampledDistance : maxDistance;</code></pre>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h3><code>phaseHG()</code></h3>
+              <p>I set g to 0.5 to favor forward scattering. The Henyey–Greenstein formula here uses a plus sign because the outgoing direction points back toward the previous path vertex.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>src/phase.cpp</code><span>L11–12</span></div>
+              <pre><code>const float denom = 1.0f + g * g + 2.0f * g * cosTheta;
+return INV_FOURPI * (1.0f - g * g) / (std::max(denom, Epsilon) * std::sqrt(std::max(denom, Epsilon)));</code></pre>
+            </div>
+          </article>
+        </details>
       </section>
 
       <section id="textured-light" class="container paige-section" aria-labelledby="texture-title">
@@ -88,42 +182,162 @@
           <figure><img src="./assets/paige/texture-on.png" width="960" height="540" alt="Floating pages after rune textures are applied" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Texture mapping</figcaption></figure>
         </div>
         <p class="paige-sample-note">The original presentation also isolates the textured-light result at 2048 spp.</p>
+        <details class="paige-code">
+          <summary><span>Code snippets</span><strong>Bilinear filtering and glyph emission</strong><small>C++</small></summary>
+          <article>
+            <div>
+              <h3><code>sampleTextureBilinear()</code></h3>
+              <p>I blend four neighboring texels, first across each row and then between rows. The face textures and the glyph masks share this lookup.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>include/nori/texture.h</code><span>L24–31</span></div>
+              <pre><code>const Color3f c00 = tex.coeff(y0, x0);
+const Color3f c10 = tex.coeff(y0, x1);
+const Color3f c01 = tex.coeff(y1, x0);
+const Color3f c11 = tex.coeff(y1, x1);
+
+const Color3f cx0 = c00 * (1.0f - tx) + c10 * tx;
+const Color3f cx1 = c01 * (1.0f - tx) + c11 * tx;
+return cx0 * (1.0f - ty) + cx1 * ty;</code></pre>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h3><code>AreaLight::eval()</code></h3>
+              <p>I invert the mask so the black strokes emit light. A gamma of 1.35 and a threshold of 0.35 keep the glow close to the lettering.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>src/area.cpp</code><span>L63–71</span></div>
+              <pre><code>const Color3f maskValue = sampleMask(remapUV(uv));
+float intensity = clamp(maskValue.getLuminance(), 0.0f, 1.0f);
+if (m_invertMask)
+    intensity = 1.0f - intensity;
+intensity = std::pow(intensity, resolveMaskGamma());
+
+const float threshold = resolveMaskThreshold();
+if (threshold &gt; 0.0f)
+    intensity = clamp((intensity - threshold) / (1.0f - threshold), 0.0f, 1.0f);</code></pre>
+            </div>
+          </article>
+        </details>
       </section>
 
       <section id="depth" class="container paige-section" aria-labelledby="depth-title">
         <div class="paige-section-heading"><span>04 / CAMERA</span><h2 id="depth-title">Depth of field</h2><p>Depth of field shifts attention toward the center of the scene. The nearby pages soften while the character and illuminated midground remain the visual focus.</p></div>
         <div class="paige-compare" aria-label="Depth of field comparison">
-          <figure><img src="./assets/paige/dof-off.png" width="960" height="540" alt="Rendered scene without depth of field; foreground pages appear sharper" loading="lazy" decoding="async" /><figcaption><span class="paige-state paige-state-off">WITHOUT</span> Depth of field</figcaption></figure>
-          <figure><img src="./assets/paige/dof-on.png" width="960" height="540" alt="Rendered scene with depth of field; foreground pages are softer" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Depth of field</figcaption></figure>
+          <figure><img src="./assets/paige/passes/04-medium.webp" width="1920" height="1080" alt="Rendered scene without depth of field; foreground pages appear sharper" loading="lazy" decoding="async" /><figcaption><span class="paige-state paige-state-off">WITHOUT</span> Depth of field</figcaption></figure>
+          <figure><img src="./assets/paige/denoise-wide-off.png" width="1920" height="1080" alt="Rendered scene with depth of field; foreground pages are softer" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Depth of field</figcaption></figure>
         </div>
-        <p class="paige-sample-note">Comparison renders: 2048 spp</p>
+        <p class="paige-sample-note">Pinhole and thin-lens renders at the same camera position.</p>
+        <details class="paige-code">
+          <summary><span>Code snippets</span><strong>Thin-lens camera</strong><small>C++</small></summary>
+          <article>
+            <div>
+              <h3><code>PerspectiveCamera::sampleRay()</code></h3>
+              <p>For each pixel sample, I pick a point on the lens and aim it at the same focus point as the pinhole ray. I used an aperture radius of 0.01 and a focus distance of 3.0.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>src/perspective.cpp</code><span>L108–116</span></div>
+              <pre><code>const float ft = m_focalDistance / d.z();
+const Point3f focalPoint = Point3f(0.f) + d * ft;
+
+/* Map apertureSample ∈ [0,1)² → uniform disk, then scale by radius */
+const Point2f diskSample = Warp::squareToUniformDisk(apertureSample) * m_apertureRadius;
+const Point3f lensOrigin(diskSample.x(), diskSample.y(), 0.f);
+
+/* New direction in camera space, then transform to world */
+const Vector3f dNew = (focalPoint - lensOrigin).normalized();</code></pre>
+            </div>
+          </article>
+        </details>
       </section>
 
       <section id="materials" class="container paige-section" aria-labelledby="materials-title">
-        <div class="paige-section-heading"><span>05 / MATERIAL RESPONSE</span><h2 id="materials-title">Metal BRDF</h2><p>The close-up comparison isolates the character and surrounding pages to show the material-response change. The source presentation directs attention to the small reflective area around the character's eyewear.</p></div>
+        <div class="paige-section-heading"><span>05 / MATERIAL RESPONSE</span><h2 id="materials-title">Metal BRDF</h2><p>Look at the red glasses frame and the gold pin beside the collar. I gave the pin a roughness of 0.08 and the frame 0.10. The lenses use a separate dielectric material.</p></div>
         <div class="paige-compare" aria-label="Metal BRDF comparison">
-          <figure><img src="./assets/paige/metal-off.png" width="960" height="540" alt="Close-up render of the character and glowing pages without the metal BRDF treatment" loading="lazy" decoding="async" /><figcaption><span class="paige-state paige-state-off">WITHOUT</span> Metal BRDF</figcaption></figure>
-          <figure><img src="./assets/paige/metal-on.png" width="960" height="540" alt="Matching close-up render with the metal BRDF treatment" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Metal BRDF</figcaption></figure>
+          <!-- The source images have their metal-on and metal-off filenames reversed. -->
+          <figure><img src="./assets/paige/metal-on.png" width="960" height="540" alt="Close-up render of the character and glowing pages without the metal BRDF treatment" loading="lazy" decoding="async" /><figcaption><span class="paige-state paige-state-off">WITHOUT</span> Metal BRDF</figcaption></figure>
+          <figure><img src="./assets/paige/metal-off.png" width="960" height="540" alt="Matching close-up render with the metal BRDF treatment" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Metal BRDF</figcaption></figure>
         </div>
         <p class="paige-sample-note">Comparison renders: 2048 spp</p>
+        <details class="paige-code">
+          <summary><span>Code snippets</span><strong>Rough metal reflections</strong><small>C++</small></summary>
+          <article>
+            <div>
+              <h3><code>Metal::eval()</code></h3>
+              <p>I use Schlick Fresnel to tint the reflections. The Beckmann distribution D controls the spread of the highlights, and the Smith term G accounts for microfacets blocking one another.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>src/metal.cpp</code><span>L51–58</span></div>
+              <pre><code>// Schlick Fresnel with colored F0 for metal tint.
+const Color3f fresnel = m_reflectance
+    + (Color3f(1.0f) - m_reflectance) * std::pow(1.0f - wiWh, 5.0f);
+
+const float d = D(wh);
+const float g = G(bRec.wi, bRec.wo, wh);
+
+return fresnel * (d * g / (4.0f * cosThetaI * cosThetaO));</code></pre>
+            </div>
+          </article>
+        </details>
       </section>
 
       <section id="denoising" class="container paige-section" aria-labelledby="denoising-title">
-        <div class="paige-section-heading"><span>06 / FINAL IMAGE</span><h2 id="denoising-title">Medium radiance denoiser</h2><p>The last two comparisons use both a close crop and the full frame. They make it easier to inspect the treatment of noise across the illuminated pages, character, and atmospheric background.</p></div>
+        <div class="paige-section-heading"><span>06 / FINAL IMAGE</span><h2 id="denoising-title">Adaptive median filter</h2><p>I used an adaptive median filter to reduce isolated bright pixels after rendering. Compare the dark gaps between the pages, then check how much detail remains in the glowing strokes.</p></div>
         <h3 class="paige-compare-title">Detail view</h3>
-        <div class="paige-compare" aria-label="Medium radiance denoiser detail comparison">
-          <figure><img src="./assets/paige/denoise-detail-off.png" width="1920" height="1080" alt="Close-up of the character and pages without medium radiance denoising" loading="lazy" decoding="async" /><figcaption><span class="paige-state paige-state-off">WITHOUT</span> Medium radiance denoiser</figcaption></figure>
-          <figure><img src="./assets/paige/denoise-detail-on.png" width="1920" height="1080" alt="Matching close-up with medium radiance denoising" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Medium radiance denoiser</figcaption></figure>
+        <div class="paige-compare" aria-label="Adaptive median filter detail comparison">
+          <figure><img src="./assets/paige/denoise-detail-off.png" width="1920" height="1080" alt="Character and pages before median filtering" loading="lazy" decoding="async" /><figcaption><span class="paige-state paige-state-off">WITHOUT</span> Adaptive median filter</figcaption></figure>
+          <figure><img src="./assets/paige/denoise-detail-on.png" width="1920" height="1080" alt="Character and pages after median filtering" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Adaptive median filter</figcaption></figure>
         </div>
         <h3 class="paige-compare-title">Full frame</h3>
-        <div class="paige-compare" aria-label="Medium radiance denoiser full-frame comparison">
-          <figure><img src="./assets/paige/denoise-wide-off.png" width="1920" height="1080" alt="Full rendered scene without medium radiance denoising" loading="lazy" decoding="async" /><figcaption><span class="paige-state paige-state-off">WITHOUT</span> Medium radiance denoiser</figcaption></figure>
-          <figure><img src="./assets/paige/denoise-wide-on.png" width="1920" height="1080" alt="Full rendered scene with medium radiance denoising" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Medium radiance denoiser</figcaption></figure>
+        <div class="paige-compare" aria-label="Adaptive median filter full-frame comparison">
+          <figure><img src="./assets/paige/denoise-wide-off.png" width="1920" height="1080" alt="Full scene before median filtering" loading="lazy" decoding="async" /><figcaption><span class="paige-state paige-state-off">WITHOUT</span> Adaptive median filter</figcaption></figure>
+          <figure><img src="./assets/paige/final-render.png" width="1920" height="1080" alt="Full scene after median filtering" loading="lazy" decoding="async" /><figcaption><span class="paige-state">WITH</span> Adaptive median filter</figcaption></figure>
         </div>
+        <details class="paige-code">
+          <summary><span>Code snippets</span><strong>Bloom and adaptive median filtering</strong><small>C++ / Python</small></summary>
+          <article>
+            <div>
+              <h3><code>applyBloom()</code></h3>
+              <p>I blur the brightest parts of the image horizontally and vertically with an 8-pixel radius. Adding the result back at 28% strength gives the window and glyphs a soft halo.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>src/main.cpp</code><span>L84–90</span></div>
+              <pre><code>gaussianBlur1D(bright, scratch, radius, true);
+gaussianBlur1D(scratch, bright, radius, false);
+
+for (int y = 0; y &lt; bitmap.rows(); ++y) {
+    for (int x = 0; x &lt; bitmap.cols(); ++x)
+        bitmap.coeffRef(y, x) += bright.coeff(y, x) * strength;
+}</code></pre>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h3><code>adaptive_median_filter()</code></h3>
+              <p>On the exported PNG, I measure luminance variance in a 3 × 3 window. Above a threshold of 80, I blend the center pixel toward the per-channel median, up to 80%.</p>
+            </div>
+            <div class="paige-listing">
+              <div class="paige-file"><code>scenes/final/median.py</code><span>L44–55</span></div>
+              <pre><code>local_var = np.var(luminance_window)
+
+if local_var &lt; variance_threshold:
+    alpha = 0.0
+else:
+    alpha = min(1.0, (local_var - variance_threshold) / variance_threshold)
+    alpha *= strength
+
+for c in range(3):
+    channel_window = window_rgb[:, :, c]
+    median_value = np.median(channel_window)
+    output[i, j, c] = (1 - alpha) * img[i, j, c] + alpha * median_value</code></pre>
+            </div>
+          </article>
+        </details>
       </section>
 
       <section class="container paige-outro" aria-label="Project source">
-        <p>The final render and comparison images are extracted from Jacky Pan's CS 5630 final presentation. This page reorganizes the material for web reading rather than reproducing slide layouts.</p>
+        <p>I rendered the first four stages in Nori using the final camera position. The last two frames come from my CS 5630 final presentation. The snippets show selected lines from my implementation.</p>
         <a href="https://docs.google.com/presentation/d/1ZhORQN8BSRTG6c9IkzeNZpxrGNumrVtzt-s6jLfEijw/edit" target="_blank" rel="noopener noreferrer">View original presentation ↗</a>
       </section>
     </main>

@@ -15,13 +15,14 @@
 }
 
 .standalone-games__card {
+  position: relative;
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem;
-  min-height: 430px;
-  padding: 1.5rem;
-  border-radius: 8px;
-  background: #1b202c;
+  align-items: end;
+  min-height: clamp(390px, 36vw, 520px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #101421;
 }
 
 .standalone-games__card + .standalone-games__card {
@@ -143,20 +144,26 @@
 }
 
 .standalone-games__image-link {
-  display: block;
-  min-height: 380px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #102b40;
+  position: absolute;
+  inset: 0;
+}
+
+.standalone-games__card:has(.standalone-games__image-link:focus-visible) {
+  outline: 3px solid var(--highlight);
+  outline-offset: 4px;
 }
 
 .standalone-games__image {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 380px;
   object-fit: cover;
+  object-position: 83% 10%;
   transition: transform 300ms ease;
+}
+
+.standalone-games__image--toymare {
+  object-position: right center;
 }
 
 .standalone-games__image-link:hover .standalone-games__image,
@@ -164,58 +171,77 @@
   transform: scale(1.025);
 }
 
+/* Keep the fade tied to the copy when a translation needs an extra line. */
 .standalone-games__content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #c6c8d2;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  padding: 130px clamp(20px, 5cqw, 42px) clamp(24px, 4.5cqw, 38px);
+  background: linear-gradient(transparent, rgba(5, 9, 18, .18) 52px,
+    rgba(5, 9, 18, .78) 130px, rgba(5, 9, 18, .96) 235px, #050912fa);
+  pointer-events: none;
+}
+
+.standalone-games__year,
+.standalone-games__name,
+.standalone-games__description {
+  grid-column: 1 / -1;
 }
 
 .standalone-games__year {
-  display: inline-block;
-  margin-bottom: 1.2rem;
-  padding: .65rem .8rem;
-  border-radius: 7px;
-  background: #0a0c15;
-  color: #39c8f3;
+  color: var(--highlight);
+  font-size: .8rem;
   font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
 
 .standalone-games__name {
-  margin: 0 0 1rem;
-  color: #f8f9fb;
-  font-size: clamp(1.55rem, 2.3vw, 2.3rem);
-  line-height: 1.2;
+  margin: 4px 0 8px;
+  color: #fff;
+  font: 800 clamp(1.65rem, 5cqw, 2.75rem)/1.1 "Raleway", sans-serif;
+  letter-spacing: -.03em;
+  text-wrap: balance;
 }
 
 .standalone-games__description {
-  max-width: 52ch;
-  margin: 0 0 1.3rem;
-  line-height: 1.65;
+  color: #edf1f5;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-.standalone-games__role {
-  max-width: 52ch;
-  margin: 0 0 1.5rem;
-  line-height: 1.6;
+.standalone-games__role { align-self: end; }
+
+.standalone-games__role-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
 }
 
-.standalone-games__role strong {
-  color: #f8f9fb;
+.standalone-games__role-chip {
+  padding: 4px 10px;
+  border: 1px solid rgba(198, 218, 229, .3);
+  border-radius: 5px;
+  color: #e7edf3;
+  font-size: .82rem;
+  line-height: 1.4;
 }
 
 .standalone-games__button {
-  display: inline-block;
-  margin-top: auto;
-  padding: .8rem 1rem;
-  border: 1px solid #39c8f3;
+  grid-column: 2;
+  align-self: end;
+  margin-top: 14px;
+  padding: 12px 20px;
+  border: 1px solid var(--highlight);
   border-radius: 5px;
-  color: #39c8f3;
+  color: var(--highlight);
+  font-size: .88rem;
   font-weight: 700;
-  text-decoration: none;
   text-transform: uppercase;
+  pointer-events: auto;
   transition: background-color 200ms ease, color 200ms ease;
 }
 
@@ -228,18 +254,6 @@
 @media (max-width: 800px) {
   .standalone-games {
     width: min(100% - 2rem, 720px);
-  }
-
-  .standalone-games__card {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    gap: 1.5rem;
-  }
-
-  .standalone-games__image-link,
-  .standalone-games__image {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
   }
 
   .games-slider__viewport {
@@ -281,45 +295,62 @@
   }
 }
 
-/* Real project cards trade places; the first and last cards do not wrap. */
-.standalone-games__content .standalone-games__role-list {
-  justify-content: center;
-}
-
-.standalone-games__content .standalone-games__button {
-  align-self: center;
-  margin-top: 24px;
-}
-
-.standalone-games__card {
-  position: relative;
-}
-
 .standalone-games__award {
   position: absolute;
-  right: 25px;
-  bottom: 30px;
-  transform: translate(50%, 50%);
-  z-index: 4;
+  top: 0;
+  right: 0;
+  padding: clamp(12px, 3cqw, 26px);
   pointer-events: none;
 }
 
-.standalone-games__award img {
-  display: block;
-  width: 181px;
-  height: 181px;
-  object-fit: contain;
+.standalone-games__award::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -50% -50%;
+  background: radial-gradient(farthest-side at right top, #060a14f0 18%, #060a14bd 50%, transparent);
 }
 
+.standalone-games__award img {
+  position: relative;
+  display: block;
+  width: clamp(72px, 15cqw, 138px);
+  height: auto;
+  filter: drop-shadow(0 3px 8px #05081380);
+}
+
+@container (max-width: 574px) {
+  .standalone-games__image--toymare { object-position: left center; }
+  .standalone-games__content {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 128px;
+  }
+
+  .standalone-games__description { font-size: .92rem; }
+  .standalone-games__role-list { gap: 6px; margin-top: 14px; }
+  .standalone-games__role-chip { padding: 4px 8px; font-size: .76rem; }
+  .standalone-games__button {
+    grid-column: 1;
+    justify-self: start;
+    margin-top: 20px;
+    padding: 10px 16px;
+  }
+}
+
+@container (max-width: 440px) {
+  .standalone-games__image--toymare { object-position: 25% center; }
+}
+
+/* Real project cards trade places; the first and last cards do not wrap. */
 .standalone-games .games-slider__deck { display: none; }
 .standalone-games .games-slider__stage {
   position: relative;
   container-type: inline-size;
   --side-gutter: clamp(24px, 3vw, 64px);
+  --slide-width: min(82vw, clamp(640px, 64vw, 920px));
+  --arrow-inset: max(0px, 50% - var(--slide-width) / 2 - 88px);
   width: 100%;
   overflow: hidden;
-  padding-top: clamp(76px, 7vw, 112px);
-  padding-bottom: clamp(136px, 9vw, 160px);
+  padding-block: clamp(42px, 4vw, 68px);
   outline-offset: 5px;
   touch-action: pan-y;
 }
@@ -334,8 +365,7 @@
 .standalone-games .games-slider__slide {
   grid-area: 1 / 1;
   justify-self: center;
-  align-self: start;
-  width: min(64vw, 920px);
+  width: var(--slide-width);
   min-width: 0;
   opacity: 0;
   pointer-events: none;
@@ -343,6 +373,7 @@
 }
 .standalone-games .games-slider__slide > .standalone-games__card {
   width: 100%;
+  height: 100%;
   min-width: 0;
   margin: 0;
 }
@@ -404,10 +435,10 @@
   pointer-events: auto;
 }
 .standalone-games .games-slider__stage > .games-slider__controls button:first-of-type {
-  left: calc(50% - min(32vw, 460px) - 88px);
+  left: var(--arrow-inset);
 }
 .standalone-games .games-slider__stage > .games-slider__controls button:last-of-type {
-  right: calc(50% - min(32vw, 460px) - 88px);
+  right: var(--arrow-inset);
 }
 .standalone-games .games-slider__stage > .games-slider__controls button:hover:not(:disabled) {
   color: #43d4f5;
@@ -425,43 +456,16 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@media (max-width: 700px) {
-  .standalone-games .games-slider__stage { padding-block: 44px; }
-  .standalone-games .games-slider__slide { width: 82vw; }
+@media (max-width: 800px) {
   .standalone-games .games-slider__stage > .games-slider__controls button { width: 28px; height: 48px; font-size: 38px; }
-  .standalone-games .games-slider__stage > .games-slider__controls button:first-of-type { left: 0; }
-  .standalone-games .games-slider__stage > .games-slider__controls button:last-of-type { right: 0; }
+}
+@media (max-width: 700px) {
+  .standalone-games { width: 100%; }
+  .standalone-games__card { min-height: 89vw; }
+  .standalone-games .games-slider__stage { padding-block: 44px; }
   .standalone-games .games-slider__slide[data-position="previous"],
   .standalone-games .games-slider__slide[data-position="next"] { opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .standalone-games .games-slider__slide { transition: none; }
-}
-
-/* Each role gets its own compact chip; the description stays unboxed. */
-.standalone-games__content > .standalone-games__role {
-  max-width: 100%;
-  margin: 0 0 1.5rem;
-  line-height: 1.5;
-}
-.standalone-games__role > strong {
-  display: block;
-  margin-bottom: .55rem;
-  font-size: .9rem;
-}
-.standalone-games__role-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
-.standalone-games__role-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: .45rem .7rem;
-  border: 1px solid rgba(198, 218, 229, .24);
-  border-radius: 5px;
-  background: rgba(8, 14, 25, .42);
-  color: #e7edf3;
-  font-size: .88rem;
-  line-height: 1.35;
 }

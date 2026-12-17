@@ -12,19 +12,21 @@
   <link rel="stylesheet" href="./css/paige.css">
   <link rel="stylesheet" href="./css/i18n.css">
   <link rel="stylesheet" href="./css/project-cover.css?v=6">
-  <link rel="stylesheet" href="./css/topbar.css?v=8">
+  <link rel="stylesheet" href="./css/topbar.css?v=9">
   <link rel="stylesheet" href="./css/millenium.css?v=2">
-  <link rel="stylesheet" href="./css/dreamcore.css?v=5">
+  <link rel="stylesheet" href="./css/render-passes.css">
+  <link rel="stylesheet" href="./css/dreamcore.css?v=10">
   <script src="./js/i18n.js"></script>
-  <script src="./js/project-cover.js?v=5" defer></script>
+  <script src="./js/project-cover.js?v=6" defer></script>
   <script src="./js/project-showcase.js?v=2" defer></script>
-  <script src="./js/millenium.js?v=5" defer></script>
+  <script src="./js/render-passes.js" defer></script>
+  <script src="./js/millenium.js?v=11" defer></script>
 </head>
 <body class="paige-page millenium-page">
   <a class="paige-skip" href="#main">Skip to content</a>
   <header class="paige-header media-topbar"><div class="container paige-header-inner"><a class="paige-brand" href="./index.html"><img src="./assets/muyan-studio-logo-white.png" alt="Muyan Studio" width="534" height="267"></a>
       <nav aria-label="On this page">
-        <a href="#final"><span class="project-nav-number">01</span> Render</a>
+        <a href="#final"><span class="project-nav-number">01</span> Reel</a>
         <a href="#wfc"><span class="project-nav-number">02</span> WFC</a>
         <a href="#building"><span class="project-nav-number">03</span> Building</a>
         <a href="#billboards"><span class="project-nav-number">04</span> Signs</a>
@@ -33,27 +35,48 @@
     </div>
   </header>
   <main id="main">
-    <section id="final" class="project-cover project-cover--houdini pass-comparison" aria-labelledby="project-title">
-      <div class="pass-view project-cover__media">
-        <img src="./assets/millenium/passes/01_clay.webp" width="1920" height="1080" alt="">
-        <img src="./assets/millenium/passes/02_materials.webp" width="1920" height="1080" alt="">
-        <img src="./assets/millenium/passes/03_lighting.webp" width="1920" height="1080" alt="">
-        <img src="./assets/millenium/passes/04_clouds.webp" width="1920" height="1080" alt="A cat crosses the roof of a skybridge above the clouds between tiled apartment buildings." fetchpriority="high">
-        <span class="pass-divider" aria-hidden="true"><span></span></span>
+    <section id="final" class="project-cover project-cover--houdini dreamcore-cover" aria-labelledby="project-title">
+      <div class="project-cover__media" aria-hidden="true">
+        <video muted loop playsinline preload="none" poster="./assets/millenium/video/reel/cover.jpg?v=sunset" width="1920" height="1080">
+          <source media="(max-width: 767px)" src="./assets/millenium/video/reel/reel-mobile.mp4?v=sunset" type="video/mp4">
+          <source src="./assets/millenium/video/reel/reel.mp4?v=sunset" type="video/mp4">
+        </video>
       </div>
       <div class="project-cover__content">
         <p class="artist-credit">Technical art by Jacky Pan</p>
         <h1 id="project-title">Chinese <span>Dreamcore</span></h1>
       </div>
-      <div class="pass-controls">
-        <div class="pass-heading">
-          <h2>One view, four passes.</h2>
-          <button class="frame-toggle" type="button" aria-pressed="false">
-            <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
-            <span>Full frame</span><span>Back to cover</span>
-          </button>
+    </section>
+    <div class="container project-scope">
+      <p>I built a Houdini generator for apartment blocks and a solver to connect them. The white tiles and faded signs come from Chinese neighborhoods of the 1980s through the early 2000s.</p>
+      <span>Houdini · VEX · Karma</span>
+    </div>
+    <section class="container paige-section pass-comparison" id="shots" aria-labelledby="shot-title">
+      <div class="paige-section-heading" id="passes">
+        <span>01 / RENDER PASSES</span>
+        <h2 id="shot-title">Shot breakdown</h2>
+        <div class="pass-sources" role="group" aria-label="Render set" hidden>
+          <button type="button" aria-controls="sunset-passes" aria-pressed="true">Sunset · Metal</button>
+          <button type="button" aria-controls="karma-passes" aria-pressed="false">Original · Karma</button>
         </div>
-        <input type="range" min="0" max="300" value="300" aria-label="Compare render passes">
+      </div>
+      <div class="pass-view">
+        <div id="sunset-passes" class="pass-stack" data-final="./assets/millenium/overview/sunset-final.png">
+          <img src="./assets/millenium/passes/sunset/01_clay.webp?v=locked67" loading="eager" decoding="async" width="1920" height="1080" alt="">
+          <img src="./assets/millenium/passes/sunset/02_materials.webp?v=locked67" loading="eager" decoding="async" width="1920" height="1080" alt="">
+          <img src="./assets/millenium/passes/sunset/03_lighting.webp" loading="eager" decoding="async" width="1920" height="1080" alt="">
+          <img src="./assets/millenium/passes/sunset/04_final.webp" loading="eager" decoding="async" width="1920" height="1080" alt="A cat crosses the roof of a skybridge above the clouds between tiled apartment buildings.">
+        </div>
+        <div id="karma-passes" class="pass-stack" data-final="./assets/millenium/passes/04_clouds.webp" hidden>
+          <img src="./assets/millenium/passes/01_clay.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="">
+          <img src="./assets/millenium/passes/02_materials.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="">
+          <img src="./assets/millenium/passes/03_lighting.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="">
+          <img src="./assets/millenium/passes/04_clouds.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="A cat crosses the roof of a skybridge above the clouds between tiled apartment buildings.">
+        </div>
+        <span class="pass-divider" aria-hidden="true"><span></span></span>
+      </div>
+      <div class="pass-controls">
+        <input type="range" min="0" max="300" value="0" aria-label="Compare render passes">
         <div class="pass-stops">
           <button type="button"><span>01</span> Clay</button>
           <button type="button"><span>02</span> Materials</button>
@@ -61,11 +84,11 @@
           <button type="button"><span>04</span> Clouds</button>
         </div>
       </div>
+      <div class="pass-footer">
+        <p>Drag across the image to compare.</p>
+        <a href="./assets/millenium/overview/sunset-final.png" target="_blank" rel="noopener">Final render <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
-    <div class="container project-scope">
-      <p>I built a Houdini generator for apartment blocks and a solver to connect them. The white tiles and faded signs come from Chinese neighborhoods of the 1980s through the early 2000s.</p>
-      <span>Houdini · VEX · Karma</span>
-    </div>
     <section class="container paige-section" id="wfc">
       <div class="paige-section-heading">
         <span>02 / 3D WAVE FUNCTION COLLAPSE</span>
@@ -119,11 +142,11 @@
             <figcaption>Enclosed bridge · A passage between towers</figcaption>
           </figure>
           <figure class="building-figure cover-study">
-            <a href="./assets/millenium/overview/millenium_hero.jpg" data-lightbox>
-              <img src="./assets/millenium/overview/dreamcore.webp" alt="A close view of the cat on the bridge between the apartment blocks." width="1200" height="782" loading="lazy" decoding="async">
+            <a href="./assets/millenium/overview/sunset-final.png" data-lightbox>
+              <img src="./assets/millenium/passes/sunset/04_final.webp" alt="A close view of the cat on the bridge between the apartment blocks." width="1920" height="1080" loading="lazy" decoding="async">
               <span class="building-zoom" aria-hidden="true">↗</span>
             </a>
-            <figcaption>Scene render · The bridge above the street</figcaption>
+            <figcaption>Final render · Skybridge at sunset</figcaption>
           </figure>
         </div>
       </div>

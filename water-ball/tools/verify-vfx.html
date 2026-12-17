@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Niagara GLSL verification</title>
+<style>body{margin:24px;background:#0b1418;color:#d8f0ec;font:13px monospace}#renders{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0}canvas{width:100%;aspect-ratio:1}figcaption{padding:8px 0}pre{white-space:pre-wrap}</style>
+<pre id="result">Initializing renderer…</pre><div id="renders"></div>
+<script type="module">
+import { WaterRenderer } from '../renderer.js?v=21';
+const output=document.querySelector('#result'),grid=document.querySelector('#renders');
+const lines=[];
+const report=s=>{lines.push(s);output.textContent=lines.join('\n');};
+try{
+ const r=await new WaterRenderer().init(),gl=r.gl;
+ const sample=(label,options)=>{
+  const figure=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
+  caption.textContent=label;figure.append(canvas,caption);grid.append(figure);
+  r.render(canvas,{time:3,width:320,height:320,...options});
+  const error=gl.getError();if(error!==gl.NO_ERROR)throw Error(`${label}: GL error ${error}`);
+  const pixels=canvas.getContext('2d').getImageData(0,0,320,320).data;
+  return pixels;
+ };
+ const delta=(a,b)=>{let count=0,total=0;for(let i=0;i<a.length;i+=4){const d=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);if(d>8)count++;total+=d;}return{pixels:count,mean:total/(a.length/4*3)};};
+ const empty=sample('Empty stage / same camera',{progress:9,isolate:12});
+ const stats={},renders={};
+ for(const [label,opts] of [
+  ['Water drop',{isolate:9}],['Curtain mask',{isolate:10,curtainView:1}],
+  ['Curtain signed distance',{isolate:10,curtainView:2}],
+  ['Curtain height · black 0 cm / white 10 cm',{isolate:10,curtainView:3}],['Curtain material',{isolate:10}],
+  ['Splash sprite',{isolate:11}],['Full composite',{progress:11}],['Composite t=3.5',{progress:11,time:3.5}]
+ ]){
+  const pixels=sample(label,opts),difference=delta(empty,pixels);stats[label]=difference;renders[label]=pixels;
+  if(difference.pixels<10)throw Error(`${label}: output is empty`);
+ }
+ const height=renders['Curtain height · black 0 cm / white 10 cm'];
+ const heightLater=sample('Curtain height t=3.5 · same fixed scale',{isolate:10,curtainView:3,time:3.5});
+ const grayLevels=new Set();let grayPixels=0;
+ for(let i=0;i<height.length;i+=4){
+  const changed=Math.abs(height[i]-empty[i])+Math.abs(height[i+1]-empty[i+1])+Math.abs(height[i+2]-empty[i+2])>8;
+  const gray=Math.abs(height[i]-height[i+1])<=1&&Math.abs(height[i]-height[i+2])<=1;
+  if(changed&&gray&&height[i]>4&&height[i]<250){grayPixels++;grayLevels.add(height[i]);}
+ }
+ stats.heightMap={
+  grayPixels,grayLevels:grayLevels.size,
+  versusMask:delta(height,renders['Curtain mask']),
+  versusField:delta(height,renders['Curtain signed distance']),
+  animation:delta(height,heightLater),
+  displayScale:'linear grayscale; black = 0 cm, white = 10 cm; no frame normalization'
+ };
+ if(grayPixels<100||grayLevels.size<8)throw Error('Height map has insufficient grayscale depth');
+ if(stats.heightMap.versusMask.pixels<100)throw Error('Height map duplicates the opacity mask');
+ if(stats.heightMap.versusField.pixels<100)throw Error('Height map duplicates the signed-distance view');
+ if(stats.heightMap.animation.pixels<100)throw Error('Height map did not animate');
+ // Inspection uses the closer material-preview camera. A newborn Drop has
+ // zero size, so this is its empty background with exactly the same camera.
+ const inspectEmpty=sample('Single sprite · empty at birth',{isolate:9,spriteInspect:true,time:0});
+ stats.singleSprites={};
+ for(const [label,isolate] of [['Water drop · single sprite',9],['Splash · single sprite',11]]){
+  const early=sample(`${label} t=0.2`,{isolate,spriteInspect:true,time:.2});
+  const later=sample(`${label} t=0.4`,{isolate,spriteInspect:true,time:.4});
+  const checks={at02:delta(inspectEmpty,early),at04:delta(inspectEmpty,later),animation:delta(early,later)};
+  stats.singleSprites[label]=checks;
+  if(checks.at02.pixels<10||checks.at04.pixels<10)throw Error(`${label}: inspection output is empty`);
+  if(checks.animation.pixels<10)throw Error(`${label}: age curves did not animate`);
+ }
+ const a=document.createElement('canvas'),b=document.createElement('canvas');
+ r.render(a,{time:3,progress:11,width:320,height:320});r.render(b,{time:3.5,progress:11,width:320,height:320});
+ stats.animation=delta(a.getContext('2d').getImageData(0,0,320,320).data,b.getContext('2d').getImageData(0,0,320,320).data);
+ if(stats.animation.pixels<100)throw Error('VFX did not animate');
+ report(JSON.stringify(stats,null,2));report('PASS: five linked programs; all VFX stages, both single-sprite inspections and SDF diagnostics render; height has grayscale depth and differs from mask/field; single sprites and height animate; no GL errors.');
+}catch(error){report(`FAIL: ${error.message}`);console.error(error);}
+</script></html>

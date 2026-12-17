@@ -1,6 +1,31 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const clips = document.querySelectorAll('video[loop]');
+  // The cover has its own pause button and visibility handling in project-cover.js.
+  const clips = document.querySelectorAll('.building-video video[loop]');
+
+  // Each choice points to a frame from the corresponding Houdini parameter run.
+  for (const study of document.querySelectorAll('.reel-study')) {
+    const choices = study.querySelector('.study-choices');
+    const buttons = [...choices.querySelectorAll('button')];
+    const frames = study.querySelectorAll('[data-lightbox]');
+    // Keep the first image lazy, then warm the two alternatives for instant switching.
+    const initial = study.querySelector('a:not([hidden]) img');
+    const loadAlternatives = () => {
+      study.querySelectorAll('a[hidden] img').forEach(image => { image.loading = 'eager'; });
+    };
+    if (initial.complete) loadAlternatives();
+    else initial.addEventListener('load', loadAlternatives, { once: true });
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((candidate, i) => {
+          candidate.setAttribute('aria-pressed', String(i === index));
+          frames[i].hidden = i !== index;
+        });
+      });
+    });
+    choices.hidden = false;
+  }
   if ('IntersectionObserver' in window) {
     const manuallyPaused = new Set();
     const observer = new IntersectionObserver(entries => {

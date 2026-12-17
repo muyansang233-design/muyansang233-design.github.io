@@ -1,8 +1,14 @@
 .project-card-morph {
+  --panel-height: clamp(98px, 7.4vw, 114px);
+  --panel-width: max(46%, 294px);
   position: relative;
   z-index: 2;
   isolation: isolate;
   overflow: hidden;
+}
+
+.project-card-morph:is(:hover, :focus-within) {
+  z-index: 3;
 }
 
 .project-card-morph::before {
@@ -34,7 +40,7 @@
   background: #000;
 }
 
-.portfolio-item--contain.project-card-morph::before {
+.portfolio-item--contain.project-card-morph:not(.project-card-morph--video)::before {
   background-size: contain;
   background-repeat: no-repeat;
   background-color: #000;
@@ -52,42 +58,24 @@
 .project-card-morph__panel {
   position: absolute;
   z-index: 11;
-  left: 0;
-  top: 76%;
+  right: 0;
+  bottom: 0;
   width: 100%;
-  height: 24%;
+  height: var(--panel-height);
+  display: flex;
+  flex-direction: column;
+  padding-inline: 14px;
   overflow: hidden;
   color: #f7f9fc;
   background: rgba(8, 13, 22, .98);
   transition:
-    left 560ms cubic-bezier(.22, 1, .36, 1),
-    top 560ms cubic-bezier(.22, 1, .36, 1),
     width 560ms cubic-bezier(.22, 1, .36, 1),
     height 560ms cubic-bezier(.22, 1, .36, 1);
 }
 
-.project-card-morph:hover .project-card-morph__panel,
-.project-card-morph:focus-within .project-card-morph__panel {
-  left: 67%;
-  top: 0;
-  width: 33%;
-  height: 100%;
-}
-
 .project-card-morph__header {
-  position: absolute;
-  top: 50%;
-  left: 18px;
-  right: 18px;
-  transform: translateY(-50%);
+  margin-block: auto;
   text-align: center;
-  transition: top 560ms cubic-bezier(.22, 1, .36, 1), transform 560ms cubic-bezier(.22, 1, .36, 1);
-}
-
-.project-card-morph:hover .project-card-morph__header,
-.project-card-morph:focus-within .project-card-morph__header {
-  top: 5%;
-  transform: translateY(0);
 }
 
 .project-card-morph__title {
@@ -111,8 +99,7 @@
 .project-card-morph__preview-features {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   max-height: 90px;
   margin-top: .4rem;
   opacity: 1;
@@ -124,12 +111,12 @@
   align-items: center;
   justify-content: center;
   width: max-content;
-  padding: 7px;
+  padding: 5px 7px;
   border: 1px solid rgba(255, 255, 255, .18);
   border-radius: 4px;
   background: rgba(255, 255, 255, .06);
   color: #edf3f8;
-  font-size: clamp(.58rem, .68vw, .72rem);
+  font-size: clamp(.64rem, .8vw, .75rem);
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
@@ -149,7 +136,7 @@
 }
 
 .project-card-morph__category {
-  margin: .65rem 0 0;
+  margin: .25rem 0 0;
   color: #47d2f4;
   font-size: .7rem;
   font-weight: 700;
@@ -158,14 +145,10 @@
 }
 
 .project-card-morph__expanded {
-  position: absolute;
-  top: 29%;
-  right: 18px;
-  bottom: 18px;
-  left: 18px;
+  height: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
@@ -174,6 +157,8 @@
 
 .project-card-morph:hover .project-card-morph__expanded,
 .project-card-morph:focus-within .project-card-morph__expanded {
+  flex-grow: 1;
+  margin-top: 12px;
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -188,20 +173,21 @@
 }
 
 .project-card-morph__features {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .project-card-morph__feature {
   display: grid;
   place-items: center;
-  min-height: 42px;
-  padding: 8px 10px;
+  padding: 5px 8px;
   border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 4px;
   background: #151d2b;
   color: #edf3f8;
-  font-size: .75rem;
+  font-size: .7rem;
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
@@ -210,7 +196,6 @@
 .project-card-morph__detail-slot {
   display: grid;
   place-items: center;
-  min-height: 54px;
   margin-top: auto;
 }
 
@@ -239,11 +224,34 @@
   background: #47d2f4;
 }
 
-@media (max-width: 1100px) and (min-width: 801px) {
+@media (min-width: 801px) and (hover: hover) {
+  .project-card-morph .portfolio-thumb,
+  .project-card-morph .portfolio-placeholder {
+    min-height: 340px;
+  }
+
+  /* Keep the full shot in the space left by the sliding detail panel. */
+  .portfolio-item--contain.project-card-morph--video {
+    --panel-width: clamp(46%, 294px, 57%);
+  }
+
+  .portfolio-item--contain .portfolio-cover-video {
+    padding-bottom: var(--panel-height);
+    transition: padding 560ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .portfolio-item--contain:is(:hover, :focus-within) .portfolio-cover-video {
+    padding-bottom: 0;
+    padding-right: var(--panel-width);
+    transform: none;
+  }
+
   .project-card-morph:hover .project-card-morph__panel,
   .project-card-morph:focus-within .project-card-morph__panel {
-    left: calc(100% - max(33%, 280px));
-    width: max(33%, 280px);
+    width: var(--panel-width);
+    height: 100%;
+    padding-block: 16px;
+    overflow-y: auto;
   }
 }
 
@@ -251,39 +259,23 @@
   .project-card-morph__preview-features { display: none; }
   .project-card-morph__subtitle { max-height: none; overflow: visible; opacity: 1; }
   .project-card-morph {
-    min-height: 740px;
+    display: flex;
+    flex-direction: column;
   }
 
-  .project-card-morph::before {
-    opacity: 1;
+  .project-card-morph::before { display: none; }
+
+  .project-card-morph__panel {
+    position: relative;
+    flex: 1 0 auto;
+    height: auto;
+    padding: 18px;
   }
 
-  .project-card-morph:is(.portfolio-item--contain, .portfolio-item--cover)::before,
-  .project-card-morph:is(.portfolio-item--contain, .portfolio-item--cover) .portfolio-element {
-    position: absolute;
-    inset: 0 0 60%;
-  }
-
-  .project-card-morph__panel,
-  .project-card-morph:hover .project-card-morph__panel,
-  .project-card-morph:focus-within .project-card-morph__panel {
-    left: 0;
-    top: 40%;
-    width: 100%;
-    height: 60%;
-  }
-
-  .project-card-morph__header,
-  .project-card-morph:hover .project-card-morph__header,
-  .project-card-morph:focus-within .project-card-morph__header {
-    top: 18px;
-    transform: none;
-  }
-
-  .project-card-morph__expanded,
-  .project-card-morph:hover .project-card-morph__expanded,
-  .project-card-morph:focus-within .project-card-morph__expanded {
-    top: 130px;
+  .project-card-morph__expanded {
+    flex: 1 0 auto;
+    height: auto;
+    margin-top: 12px;
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -292,9 +284,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .portfolio-item--contain .portfolio-cover-video,
   .project-card-morph::before,
   .project-card-morph__panel,
-  .project-card-morph__header,
   .project-card-morph__expanded {
     transition: none;
   }

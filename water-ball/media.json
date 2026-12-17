@@ -35,6 +35,27 @@
     "8": {
       "src": "",
       "alt": "Transparency 原始 Unreal 节点图"
+    },
+    "9": {
+      "src": "",
+      "alt": "WaterDrop 水滴 原始 Unreal 节点图"
+    },
+    "10": {
+      "src": "",
+      "alt": "WaterCurtain SDF 水帘 原始 Unreal 节点图"
+    },
+    "11": {
+      "src": "",
+      "alt": "Splash Sprite 水花 原始 Unreal 节点图"
     }
+  },
+  "waterDrop": {
+    "normal": { "src": "", "alt": "水滴材质 Normal 节点：中心缩放 UV 与球面法线" },
+    "opacity": { "src": "", "alt": "水滴材质 Opacity 节点：Bubble、Power 与 Particle Alpha" },
+    "refraction": { "src": "", "alt": "水滴材质 Refraction 节点：SphereMask 与 IOR 插值" }
+  },
+  "niagara": {
+    "src": "",
+    "alt": "WaterBallParticle Niagara 系统与四条发射器节点图"
   }
 }

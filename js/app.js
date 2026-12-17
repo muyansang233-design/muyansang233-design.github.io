@@ -59,12 +59,27 @@ const fallbackData = {
   ],
   tech: [
     {
+      name: "Fireball",
+      type: "Real-time VFX / WebGL",
+      summary: "Three animated shells give the fireball a glowing core, flickering flames and a rippling tail.",
+      role: "Vertex deformation, layered GLSL shaders and real-time controls.",
+      technicalFeatures: ["Gaussian Mask", "Perlin Flames", "Voronoi Ash"],
+      tools: ["WebGL 2", "GLSL", "TypeScript"],
+      coverVideo: "./assets/fireball/preview.mp4",
+      details: "./fireball.html",
+      modulePage: "./fireball.html",
+      modulePath: "./fireball.html",
+      isStandaloneModule: true,
+      media: { kind: "image", fit: "cover", src: "./assets/fireball/cover.webp", alt: "A glowing orange fireball with a trailing flame" },
+    },
+    {
       name: "Ruin Reclamation",
       type: "Procedural Vegetation / Houdini",
       summary: "English ivy follows cracks in a crumbling wall and spreads over fallen stone.",
       role: "Vegetation HDA, vine pathfinding, leaf geometry, and Vellum guides.",
       technicalFeatures: ["Vine Pathfinding", "L-System Leaves", "Vellum Guides"],
       tools: ["Houdini", "Vellum", "Karma"],
+      coverVideo: "./assets/ruin-reclamation/video/preview.mp4",
       details: "./ruin-reclamation.html",
       modulePage: "./ruin-reclamation.html",
       modulePath: "./ruin-reclamation.html",
@@ -93,11 +108,12 @@ const fallbackData = {
       role: "Procedural modeling, VEX deformation, and Vellum simulation.",
       technicalFeatures: ["Procedural Anatomy", "Surface Attachment", "Vellum Simulation"],
       tools: ["Houdini", "VEX", "Vellum"],
+      coverVideo: "./assets/jellyfish/video/preview.mp4",
       details: "./jellyfish.html",
       modulePage: "./jellyfish.html",
       modulePath: "./jellyfish.html",
       isStandaloneModule: true,
-      media: { kind: "image", src: "./assets/jellyfish/overview/poster.jpg", alt: "Procedural Jellyfish animated Houdini model" },
+      media: { kind: "image", fit: "contain", src: "./assets/jellyfish/video/preview.jpg", alt: "Procedural Jellyfish animated Houdini model" },
     },
     {
       name: "Chinese Dreamcore",
@@ -111,13 +127,14 @@ const fallbackData = {
       modulePage: "./millenium.html",
       modulePath: "./millenium.html",
       isStandaloneModule: true,
-      media: { kind: "image", fit: "cover", src: "./assets/millenium/overview/dreamcore.webp", alt: "Chinese Dreamcore skybridge above the clouds" },
+      coverVideo: "./assets/millenium/video/reel/sunset-preview.mp4",
+      media: { kind: "image", fit: "cover", src: "./assets/millenium/video/reel/sunset-preview.jpg", alt: "Chinese Dreamcore skybridge above the clouds" },
     },
     {
       name: "The PAIGE",
       type: "Rendering / Graphics Study",
       summary:
-        "A scene-led rendering study presented through original artwork and comparisons of volumetric light, texture mapping, depth of field, metal BRDF, and medium radiance denoising.",
+        "A study of light and materials in Nori. Compare the renders and explore the C++ and Python behind the glowing pages, metal reflections, depth of field, and denoising.",
       role: "Final presentation by Jacky Pan for CS 5630.",
       technicalFeatures: ["Physically Based Rendering", "Path Tracing", "Volumetric Rendering"],
       tools: ["Rendering", "Graphics", "BRDF", "Denoising"],
@@ -205,7 +222,6 @@ const fallbackData = {
 
 const dom = {
   preloader: document.getElementById("preloader"),
-  header: document.getElementById("header"),
   sliderItems: document.getElementById("text-slider-items"),
   sliderTyped: document.getElementById("text-slider"),
   heroName: document.getElementById("hero-name"),
@@ -470,6 +486,7 @@ function createPortfolioMedia(project, index) {
   if (project.coverVideo) {
     const video = document.createElement("video");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (project.media?.src) video.poster = project.media.src;
     video.src = project.coverVideo;
     video.className = "portfolio-thumb portfolio-cover-video";
     video.muted = true;
@@ -477,7 +494,7 @@ function createPortfolioMedia(project, index) {
     video.autoplay = !reducedMotion;
     video.loop = true;
     video.playsInline = true;
-    video.preload = "auto";
+    video.preload = reducedMotion && video.poster ? "none" : "auto";
     video.tabIndex = -1;
     video.setAttribute("aria-hidden", "true");
     return video;
@@ -803,7 +820,6 @@ function bindSmoothScroll() {
 function bindScroll() {
   const onScroll = () => {
     const top = window.scrollY || document.documentElement.scrollTop;
-    dom.header.classList.toggle("header-scrolled", top > 100);
     dom.backToTop.style.display = top > 100 ? "block" : "none";
   };
 
@@ -858,7 +874,7 @@ init();
       cards.forEach((card) => {
         const title = card.querySelector('.project-card__title, .project-title, h2, h3, h4')?.textContent || '';
         const links = [...card.querySelectorAll('a[href]')].map((link) => link.getAttribute('href')).join(' ');
-        if (!/\bpaige\b|\baquarium\b|\btree\b|\bwater[\s-]*ball\b|\bjellyfish\b|\bmillenium\b|\bruin-reclamation\b/i.test(`${title} ${links}`)) card.remove();
+        if (!/\bpaige\b|\baquarium\b|\btree\b|\bwater[\s-]*ball\b|\bjellyfish\b|\bmillenium\b|\bruin-reclamation\b|\bfireball\b/i.test(`${title} ${links}`)) card.remove();
       });
     };
 

@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Water Ball — 从 Unreal 材质节点到实时 GLSL：水球材质的逐层拆解与交互演示。">
+  <meta name="description" content="Water Ball — 水球材质与 Niagara 水滴、水帘 SDF、Sprite 水花的实时 GLSL 拆解演示。">
   <title>Water Ball · Material study | Jacky</title>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Raleway:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=11">
+  <link rel="stylesheet" href="./style.css?v=21">
   <link rel="stylesheet" href="../css/project-cover.css?v=5">
-  <script src="../js/project-cover.js?v=4" defer></script>
-  <link rel="stylesheet" href="../css/topbar.css?v=8">
+  <script src="../js/project-cover.js?v=6" defer></script>
+  <link rel="stylesheet" href="../css/topbar.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#lab">跳到交互演示</a>
   <header class="site-header wrap media-topbar">
     <a class="brand" href="../index.html" aria-label="Muyan Studio 首页"><img src="../assets/muyan-studio-logo-white.png" width="534" height="267" alt="Muyan Studio"></a>
-    <nav aria-label="当前页面章节"><a href="#lab"><span class="project-nav-number">01</span> Preview</a><a href="#passes"><span class="project-nav-number">02</span> Layers</a><a href="#breakdown"><span class="project-nav-number">03</span> Breakdown</a><a href="#overview"><span class="project-nav-number">04</span> Unreal</a><a href="#source"><span class="project-nav-number">05</span> Source</a></nav>
+    <nav aria-label="当前页面章节"><a href="#lab"><span class="project-nav-number">01</span> Preview</a><a href="#passes"><span class="project-nav-number">02</span> Layers</a><a href="#breakdown"><span class="project-nav-number">03</span> Breakdown</a><a href="#niagara"><span class="project-nav-number">04</span> Niagara</a><a href="#overview"><span class="project-nav-number">05</span> Unreal</a><a href="#source"><span class="project-nav-number">06</span> Source</a></nav>
   </header>
   <main>
     <section class="project-cover" aria-labelledby="water-title">
@@ -28,7 +28,7 @@
       <div class="lab-shell">
         <div class="viewport" id="viewport">
           <canvas id="water-canvas" aria-label="可拖动视角的实时水球材质演示" tabindex="0"></canvas>
-          <div class="viewport-bottom"><h3 id="active-name">完整水球</h3><span class="orbit-hint">拖动旋转视角</span></div>
+          <div class="viewport-bottom"><h3 id="active-name">完整水球与 Niagara</h3><span class="orbit-hint">拖动旋转视角</span></div>
           <p id="render-error" role="alert" hidden></p>
         </div>
         <aside class="layer-panel">
@@ -39,7 +39,7 @@
       </div>
       <div class="transport">
         <button id="play-toggle" class="play-button" aria-label="暂停逐层循环" aria-pressed="true">Ⅱ</button>
-        <div class="timeline"><div class="timeline-labels"><label for="layer-progress">叠加进度</label><output id="progress-output" for="layer-progress">8.00 / 8</output></div><input id="layer-progress" type="range" min="0" max="8" step="0.001" value="8" aria-label="材质层叠加进度"><div id="timeline-ticks" class="timeline-ticks" aria-hidden="true"></div></div>
+        <div class="timeline"><div class="timeline-labels"><label for="layer-progress">叠加进度</label><output id="progress-output" for="layer-progress">11.00 / 11</output></div><input id="layer-progress" type="range" min="0" max="11" step="0.001" value="11" aria-label="材质与 Niagara 叠加进度"><div id="timeline-ticks" class="timeline-ticks" aria-hidden="true"></div></div>
         <label class="speed-select"><span>LOOP</span><select id="loop-speed" aria-label="循环速度"><option value="1">1×</option><option value="0.5">0.5×</option><option value="2">2×</option></select></label>
         <button id="motion-toggle" class="text-button" aria-pressed="false">冻结水流</button>
       </div>
@@ -50,27 +50,111 @@
     <section class="section wrap" id="passes" aria-labelledby="passes-title">
       <div class="section-heading"><div><span class="eyebrow">02 / MATERIAL LAYERS</span><h2 id="passes-title">单层与叠加</h2></div></div>
       <div class="strip-label"><span>ISOLATED</span><p>独立分支 · 诊断视图</p></div><div id="isolated-strip" class="pass-strip"></div>
-      <div class="strip-label"><span>ACCUMULATED</span><p>累积合成 · 几何起伏 → 完整水球</p><span class="strip-arrow">01 ───────────────────→ 08</span></div><div id="composite-strip" class="pass-strip"></div>
-      <p class="fine-print">这里的「层 / pass」是为了讲解而拆出的材质分支；原始 Unreal 材质会将它们编译到材质着色器中，并非八次独立的渲染 pass。</p>
+      <div class="strip-label"><span>ACCUMULATED</span><p>累积合成 · 几何起伏 → 水球与 Niagara</p><span class="strip-arrow">01 ───────────────────→ 11</span></div><div id="composite-strip" class="pass-strip"></div>
+      <p class="fine-print">前八层拆解水球材质，后三层加入 Niagara 水滴、水帘与水花。「层 / pass」表示讲解顺序，不等同于实际 GPU 渲染次数。完整叠加循环为 37 秒。</p>
     </section>
 
     <section class="section wrap" id="breakdown" aria-labelledby="breakdown-title">
-      <div class="section-heading"><div><span class="eyebrow">03 / MATERIAL BREAKDOWN</span><h2 id="breakdown-title">材质节点拆解</h2></div></div>
+      <div class="section-heading"><div><span class="eyebrow">03 / MATERIAL &amp; EFFECT BREAKDOWN</span><h2 id="breakdown-title">材质与特效拆解</h2></div></div>
       <div id="stage-articles"></div>
     </section>
 
+    <section class="section wrap" id="niagara" aria-labelledby="niagara-title">
+      <div class="section-heading"><div><span class="eyebrow">04 / NIAGARA</span><h2 id="niagara-title">发射器与水帘距离场</h2></div></div>
+      <div class="niagara-intro">
+        <p>Niagara 将整个效果分成四条发射器：作为主体的水球网格，以及持续掉落的水滴、保持在球体下方的 SDF 水帘、快速展开后消散的水花。水滴与水花从球体下半部采样出生位置，再由初速度、重力、Curl Noise 和年龄曲线控制运动、大小与显隐。</p>
+        <p>三种附加效果都使用 Sprite Renderer，但材质负责不同的外观：水滴使用圆形遮罩与球面法线，水帘用双层 SDF 生成轮廓，水花使用出生时随机选定的 2 × 2 图集格。</p>
+      </div>
+      <div class="emitter-grid" aria-label="Niagara 四条发射器">
+        <article class="emitter-card"><span>01 / MESH</span><h3>WaterBall</h3><p>一次生成 1 个球体网格，加载 M_Water_Inst，持续显示主体水球。</p><a href="#stage-1">查看材质拆解 ↗</a></article>
+        <article class="emitter-card"><span>02 / SPRITE</span><h3>WaterDrop</h3><p>30 个 / 秒，存活约 1.169 秒。重力和年龄拉伸形成下落水滴。</p><a href="#stage-9">查看水滴 ↗</a></article>
+        <article class="emitter-card"><span>03 / SPRITE</span><h3>WaterCurtain</h3><p>一次生成 1 张水帘，关闭到期销毁。双层 SDF 在同一张平面内持续流动。</p><a href="#stage-10">查看水帘 ↗</a></article>
+        <article class="emitter-card"><span>04 / SPRITE</span><h3>Splash</h3><p>120 个 / 秒，存活 1 秒。随机图集形状随年龄展开并淡出。</p><a href="#stage-11">查看水花 ↗</a></article>
+      </div>
+      <div class="effect-heading" id="particle-emitters"><h3>Water Drop &amp; Splash</h3><span id="emitter-interaction-hint">拖动旋转 · 滚轮缩放 · 空格暂停</span></div>
+      <div class="particle-views">
+        <article class="particle-preview" data-emitter="9" aria-labelledby="drop-preview-title">
+          <h4 id="drop-preview-title">Water Drop · 水滴</h4>
+          <figure class="particle-emitter">
+            <canvas id="drop-emitter" width="600" height="360" data-particle-stage="9" tabindex="0" aria-label="Water Drop · 水滴发射器；拖动旋转，滚轮缩放，方向键调整视角，空格暂停" aria-describedby="emitter-interaction-hint"></canvas>
+            <figcaption><b>Emitter</b><span>球体下半部出生，受重力下落</span></figcaption>
+          </figure>
+          <div class="emitter-controls" aria-label="Water Drop · 水滴预览控制">
+            <button type="button" class="upload-button" data-emitter-action="play" aria-pressed="false">暂停</button>
+            <div class="emitter-view-controls"><button type="button" data-emitter-action="zoom-out" aria-label="拉远Water Drop · 水滴">−</button><output data-emitter-zoom aria-label="Water Drop · 水滴缩放倍率">1.00×</output><button type="button" data-emitter-action="zoom-in" aria-label="拉近Water Drop · 水滴">+</button><button type="button" data-emitter-action="reset">重置视角</button></div>
+          </div>
+          <p>保留原尺寸与年龄拉伸，球面法线控制水滴的弧面折射。<a class="drop-study-link" href="#waterdrop-material">查看贴图与材质计算 ↘</a></p>
+        </article>
+        <article class="particle-preview" data-emitter="11" aria-labelledby="splash-preview-title">
+          <h4 id="splash-preview-title">Splash · 水花</h4>
+          <figure class="particle-emitter">
+            <canvas id="splash-emitter" width="600" height="360" data-particle-stage="11" tabindex="0" aria-label="Splash · 水花发射器；拖动旋转，滚轮缩放，方向键调整视角，空格暂停" aria-describedby="emitter-interaction-hint"></canvas>
+            <figcaption><b>Emitter</b><span>随机形状与旋转，快速展开后消散</span></figcaption>
+          </figure>
+          <div class="emitter-controls" aria-label="Splash · 水花预览控制">
+            <button type="button" class="upload-button" data-emitter-action="play" aria-pressed="false">暂停</button>
+            <div class="emitter-view-controls"><button type="button" data-emitter-action="zoom-out" aria-label="拉远Splash · 水花">−</button><output data-emitter-zoom aria-label="Splash · 水花缩放倍率">1.00×</output><button type="button" data-emitter-action="zoom-in" aria-label="拉近Splash · 水花">+</button><button type="button" data-emitter-action="reset">重置视角</button></div>
+          </div>
+          <p>出生时从图集中随机选一格，随年龄缩放并淡出；Power 调整贴图透明度。</p>
+        </article>
+      </div>
+      <section class="drop-study" id="waterdrop-material" aria-labelledby="drop-material-title">
+        <div class="sdf-heading"><h3 id="drop-material-title">Water Drop · 材质细节</h3><p>从两张原始贴图开始，分别查看法线、透明度、折射率和背景偏移，再看它们如何合成水滴。点击缩略图查看对应的计算逻辑。</p></div>
+        <div class="drop-texture-inputs">
+          <div class="drop-texture-input"><div><span class="eyebrow">TEXTURE / OPACITY</span><h4>T_Bubble</h4><p>灰度气泡贴图提供透明度形状，读取 R 通道；先按 sRGB 解码，再经过 Power，最后乘粒子 Alpha。亮处更不透明，暗处更透明。</p></div><figure><a href="./assets/vfx-bubble.png?v=1" target="_blank" rel="noopener"><img src="./assets/vfx-bubble.png?v=1" width="144" height="144" loading="lazy" alt="水滴原始气泡透明度贴图 T_Bubble"></a><figcaption>原图 · 1024 × 1024</figcaption></figure></div>
+          <div class="drop-texture-input"><div><span class="eyebrow">TEXTURE / NORMAL</span><h4>T_Sphere_EYE_NORMALS</h4><p>线性采样球面法线。围绕 UV 中心缩放后读取纹理，把颜色解码成切线空间方向，让平面 Sprite 呈现弧面折射。</p></div><figure><a href="./assets/vfx-sphere-normal.png?v=1" target="_blank" rel="noopener"><img src="./assets/vfx-sphere-normal.png?v=1" width="144" height="144" loading="lazy" alt="水滴原始球面法线贴图 T_Sphere_EYE_NORMALS"></a><figcaption>原图 · 1024 × 1024</figcaption></figure></div>
+        </div>
+        <div class="pass-strip drop-material-views" aria-label="水滴材质分支，点击查看计算说明">
+          <button class="pass-card" type="button" data-drop-detail="1" aria-pressed="true" aria-controls="drop-detail-1"><canvas width="240" height="240" data-drop-view="1" aria-label="水滴气泡贴图经过 sRGB 解码和 Power 的结果"></canvas><span><b>01</b>Bubble</span></button>
+          <button class="pass-card" type="button" data-drop-detail="2" aria-pressed="false" aria-controls="drop-detail-2"><canvas width="240" height="240" data-drop-view="2" aria-label="水滴缩放 UV 后解码的切线空间法线"></canvas><span><b>02</b>Normal</span></button>
+          <button class="pass-card" type="button" data-drop-detail="3" aria-pressed="false" aria-controls="drop-detail-3"><canvas width="240" height="240" data-drop-view="3" aria-label="气泡纹理乘粒子 Alpha 后的水滴透明度"></canvas><span><b>03</b>Opacity</span></button>
+          <button class="pass-card" type="button" data-drop-detail="4" aria-pressed="false" aria-controls="drop-detail-4"><canvas width="240" height="240" data-drop-view="4" aria-label="水滴圆形遮罩乘粒子 Alpha 后的折射率权重"></canvas><span><b>04</b>IOR</span></button>
+          <button class="pass-card" type="button" data-drop-detail="5" aria-pressed="false" aria-controls="drop-detail-5"><canvas width="240" height="240" data-drop-view="5" aria-label="仅展示水滴法线与折射率引起的背景偏移"></canvas><span><b>05</b>Refraction</span></button>
+          <button class="pass-card" type="button" data-drop-detail="6" aria-pressed="false" aria-controls="drop-detail-6"><canvas width="240" height="240" data-drop-view="6" aria-label="水滴原材质的透明度、法线与折射最终合成"></canvas><span><b>06</b>Water Drop</span></button>
+          <button class="pass-card" type="button" data-drop-detail="7" aria-pressed="false" aria-controls="drop-detail-7"><canvas width="240" height="240" data-drop-view="7" aria-label="Fresnel 角度参考：未连接到原水滴材质"></canvas><span><b>07</b>Fresnel · 参考</span></button>
+        </div>
+        <div class="drop-material-copy" aria-live="polite">
+          <div id="drop-detail-1" class="drop-detail"><span class="eyebrow">01 / Bubble → Power</span><h4>透明度的纹理输入</h4><p>对气泡贴图的 R 通道做幂运算，控制亮暗分布。原参数为 1，因此这里保留解码后的纹理形状；此时尚未乘入粒子 Alpha。</p></div>
+          <div id="drop-detail-2" class="drop-detail" hidden><span class="eyebrow">02 / Normal</span><h4>从颜色到表面方向</h4><p>以 UV 中心为基准除以 1.22，再采样法线。解码后的 XY 给出侧向倾斜，Z 给出朝外方向；彩色视图显示这些方向，后续用它们偏移背景采样。</p></div>
+          <div id="drop-detail-3" class="drop-detail" hidden><span class="eyebrow">03 / Opacity</span><h4>纹理遮罩 × 粒子 Alpha</h4><p>粒子 Alpha 随年龄平滑降低，再乘前面的气泡遮罩。粒子淡出时整张遮罩逐渐变暗：白色表示不透明，黑色表示完全透明。</p></div>
+          <div id="drop-detail-4" class="drop-detail" hidden><span class="eyebrow">04 / SphereMask → IOR</span><h4>折射作用在哪里</h4><p>原 UV 与中心的距离生成半径 0.45 的圆形遮罩，再乘粒子 Alpha，控制折射率从 1 到 1.33。黑色对应 1，白色对应 1.33；这个遮罩控制折射，不额外裁切 Opacity。</p></div>
+          <div id="drop-detail-5" class="drop-detail" hidden><span class="eyebrow">05 / Refraction</span><h4>法线与 IOR 共同偏移背景</h4><p>法线的倾斜决定偏移方向，IOR 与粒子 Alpha 控制偏移强度。棋盘是观察折射的参考背景，便于看清线条如何弯折；这里暂不叠加白色粒子颜色。</p></div>
+          <div id="drop-detail-6" class="drop-detail" hidden><span class="eyebrow">06 / Water Drop</span><h4>完整水滴材质</h4><p>白色 Particle Color 通过 Opacity 与折射后的背景合成。边缘形状来自气泡贴图，弧面感来自球面法线；随年龄增加，颜色和折射一起退回背景。</p></div>
+          <div id="drop-detail-7" class="drop-detail" hidden><span class="eyebrow">ANGLE REFERENCE / 原材质未连接</span><h4>Fresnel · 为什么掠射角更亮</h4><p>比较表面法线与看向相机的方向：正对镜头时权重较低，接近掠射角时权重升高。这里使用同一张球面法线，并以水的折射率 1.33 构造 Schlick 近似。灰度越亮表示反射权重越高，显示时适当提亮，便于观察较低的权重。</p><p>原 WaterDrop 是 Unlit 材质，没有连接 Fresnel、环境反射或独立高光分支。这张图用于对照理解角度效应，不参与上方的完整水滴；水球主体的 Fresnel 计算见<a href="#stage-5">第 05 层反射与高光 ↗</a>。</p></div>
+        </div>
+        <div class="drop-node-slots">
+          <div class="media-slot" data-media="drop-normal"><h4>水滴节点图 · Normal</h4><label class="upload-button">本地预览节点图<input type="file" accept="image/*" data-upload="drop-normal"></label></div>
+          <div class="media-slot" data-media="drop-opacity"><h4>水滴节点图 · Opacity</h4><label class="upload-button">本地预览节点图<input type="file" accept="image/*" data-upload="drop-opacity"></label></div>
+          <div class="media-slot" data-media="drop-refraction"><h4>水滴节点图 · Refraction</h4><label class="upload-button">本地预览节点图<input type="file" accept="image/*" data-upload="drop-refraction"></label></div>
+        </div>
+      </section>
+      <div class="media-slot niagara-node-slot" data-media="niagara">
+        <span class="slot-icon" aria-hidden="true">⌘</span><h4>Niagara 系统与发射器节点图</h4>
+        <label class="upload-button">本地预览 Niagara 节点图<input type="file" accept="image/*" data-upload="niagara"></label>
+      </div>
+      <div class="sdf-heading"><h3>水帘：SDF、Height Map 与最终材质</h3><p>距离场一条支路生成遮罩并切出球体空间，另一条支路将内部负距离转成高度，再求出法线。Height Map 展示切口前的真实高度：黑色为 0 cm，白色为 10 cm，越亮表示越高；四个画面使用同一时间。</p></div>
+      <div class="sdf-views">
+        <figure><canvas width="320" height="320" data-curtain-view="2" aria-label="水帘原始带符号距离场"></canvas><figcaption><b>01 / Signed distance</b><span>查看内外距离与融合边界</span></figcaption></figure>
+        <figure><canvas width="320" height="320" data-curtain-view="1" aria-label="水帘透明度遮罩与球体让位区域"></canvas><figcaption><b>02 / Mask</b><span>反相距离遮罩，切出球体空间</span></figcaption></figure>
+        <figure><canvas width="320" height="320" data-curtain-view="3" aria-label="SDF 水帘高度图：黑色零厘米，白色十厘米"></canvas><figcaption><b>03 / Height Map · 0–10 cm</b><span>SDF 内部负距离 → 高度 → 法线</span></figcaption></figure>
+        <figure><canvas width="320" height="320" data-curtain-view="0" aria-label="水帘完整材质效果"></canvas><figcaption><b>04 / Water material</b><span>高度法线、反射与透明度合成</span></figcaption></figure>
+      </div>
+      <p class="niagara-note">网页依据原始 Niagara 参数实现粒子演示；运动噪声、随机流、表面采样与场景渲染采用浏览器适配。SDF 核心逻辑来自原 Custom 节点，并使用水帘实例参数。</p>
+      <p class="sdf-credit">SDF 基于 Jan Mroz (jaszunio15) 的代码，使用 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> 许可；原项目加入独立双层控制，本页改写为 GLSL。<a href="./source/curtain-analysis.md">实现与来源 ↗</a></p>
+    </section>
+
     <section class="section wrap" id="overview" aria-labelledby="overview-title">
-      <div class="section-heading"><div><span class="eyebrow">04 / UNREAL ENGINE</span><h2 id="overview-title">Unreal 效果</h2></div></div>
+      <div class="section-heading"><div><span class="eyebrow">05 / UNREAL ENGINE</span><h2 id="overview-title">Unreal 效果</h2></div></div>
       <div class="overview-grid"><div id="overall-media" class="media-slot overall-slot" data-media="overall"><span class="slot-icon">▷</span><h3>水球整体效果</h3><p>视频占位 · 16:9</p><label class="upload-button">本地预览视频<input type="file" accept="video/*" data-upload="overall"></label></div><figure class="reference"><img src="./assets/unreal-reference.png" alt="原始 Unreal 工程截图：庭院环境中具有反射、波纹与透明质感的水球" loading="lazy"><figcaption>Unreal 工程截图</figcaption></figure></div>
     </section>
 
     <section class="source-section wrap" id="source">
-      <div><span class="eyebrow">SOURCE</span><h2>材质来源</h2></div>
-      <div class="source-copy"><p><code>M_Water_Inst → M_Water</code>。实例参数与母材质节点从原始 <code>.uasset</code> 中解析，纹理从工程源数据提取。</p><p id="fidelity-note">GLSL 复现材质的计算逻辑。浏览器使用独立的展示场景，Unreal 场景反射、灯光、色调映射与屏幕空间折射存在平台差异；对比时请以原工程截图和录屏为准。</p><div class="source-links"><a href="./source/material-analysis.md">材质解析说明 ↗</a><a href="./source/material-graph.svg" target="_blank" rel="noopener">完整节点图 ↗</a><a href="./source/M_Water.normalized.json">节点数据 ↗</a><a href="./shaders/water.frag.glsl">GLSL source ↗</a></div></div>
+      <div><span class="eyebrow">06 / SOURCE</span><h2>材质与 Niagara 来源</h2></div>
+      <div class="source-copy"><p><code>M_Water_Inst → M_Water</code>。水帘使用 <code>M_WaterCurtain_Inst</code>，水滴与水花使用各自的 VFX 材质。实例参数、母材质节点与 Niagara 模块从原始 <code>.uasset</code> 中解析，纹理从工程源数据提取。</p><p id="fidelity-note">GLSL 复现材质的计算逻辑。浏览器使用独立的展示场景，Unreal 场景反射、灯光、色调映射与屏幕空间折射存在平台差异；对比时请以原工程截图和录屏为准。</p><div class="source-links"><a href="./source/material-analysis.md">材质解析说明 ↗</a><a href="./source/material-graph.svg" target="_blank" rel="noopener">完整节点图 ↗</a><a href="./source/M_Water.normalized.json">节点数据 ↗</a><a href="./shaders/water.frag.glsl">GLSL source ↗</a><a href="./source/niagara-analysis.md">Niagara 参数与逻辑 ↗</a><a href="./source/curtain-analysis.md">水帘 SDF 解析 ↗</a><a href="./source/vfx-materials.md">Sprite 材质与贴图 ↗</a></div></div>
     </section>
   </main>
   <footer class="wrap"><a href="../index.html#portfolio">← Back to portfolio</a><span>JACKY / TECHNICAL ART</span><a href="#">Back to top ↑</a></footer>
   <noscript><p class="noscript">启用 JavaScript 后可以运行 GLSL 交互演示；原始工程截图仍可直接查看。</p></noscript>
-  <script type="module" src="./app.js?v=16"></script>
+  <script type="module" src="./app.js?v=26"></script>
 </body>
 </html>
