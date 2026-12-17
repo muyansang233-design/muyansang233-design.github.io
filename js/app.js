@@ -13,7 +13,7 @@ const fallbackData = {
       "Procedural Artist",
       "Lead Senior Technical Artist",
     ],
-    demoReel: "https://www.w3schools.com/html/mov_bbb.mp4",
+    demoReel: "./assets/demo-reel/reel.mp4",
   },
   aboutMe: {
     summary:
@@ -302,14 +302,58 @@ async function loadData() {
 }
 
 function buildIntroMedia(videoUrl) {
-  if (videoUrl) {
-    dom.introVideo.src = videoUrl;
-    dom.introVideo.load();
-  } else {
-    dom.introVideo.removeAttribute("src");
-    dom.introVideo.style.display = "none";
-    dom.introVideo.parentElement.style.background = "#0d101f";
+  const hero = document.getElementById("intro");
+  const dialog = document.getElementById("reel-dialog");
+  const player = document.getElementById("reel-player");
+  const button = hero.querySelector(".hero-reel-toggle");
+  const background = dom.introVideo;
+  if (!videoUrl) {
+    button.remove();
+    return;
   }
+  player.src = videoUrl;
+
+  // Keep the original toggle inside the modal while the rest of the page is inert.
+  function moveToggle(open) {
+    const start = button.getBoundingClientRect();
+    const label = open ? ".hero-reel-toggle__back" : ".hero-reel-toggle__label";
+    button.setAttribute("aria-label", button.querySelector(label).textContent);
+    button.setAttribute("aria-pressed", String(open));
+    hero.classList.toggle("hero-reel-active", open);
+    (open ? dialog : hero).append(button);
+    if (open) dialog.showModal();
+    else button.focus({ preventScroll: true });
+
+    if (!start.width || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const end = button.getBoundingClientRect();
+    button.animate([
+      { transform: `translate(${start.left - end.left}px, ${start.top - end.top}px)` },
+      { transform: "translate(0, 0)" }
+    ], { duration: 760, easing: "cubic-bezier(.22, 1, .36, 1)" });
+  }
+
+  button.addEventListener("click", () => {
+    if (dialog.open) {
+      dialog.close();
+      return;
+    }
+    background.pause();
+    moveToggle(true);
+    // Start audible playback in the click handler, including on mobile Safari.
+    player.currentTime = 0;
+    player.muted = false;
+    if (player.volume === 0) player.volume = 1;
+    // Leave native controls available if the browser requires another tap.
+    player.play().catch(() => {});
+  });
+
+  player.addEventListener("ended", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    player.pause();
+    player.muted = true;
+    moveToggle(false);
+    background.play().catch(() => { /* Autoplay may be disabled by the browser. */ });
+  });
 }
 
 function setupPortfolio(data) {
@@ -795,98 +839,6 @@ document.querySelectorAll("#mobile-nav a").forEach((link) => {
 });
 
 init();
-
-// Let the hero video become an unobstructed, replayable Demo Reel.
-(() => {
-  const mountHeroReel = () => {
-    const intro = document.getElementById('intro');
-    const hero = intro?.matches('section, header') ? intro : intro?.closest('section, header') || intro;
-    const video = hero?.querySelector('video') || document.querySelector('video.hero-video, video.intro-video, video[data-hero]');
-    if (!hero || !video || hero.querySelector('.hero-reel-toggle')) return;
-
-    video.classList.add('hero-reel-video');
-    if (video.parentElement && video.parentElement !== hero) video.parentElement.classList.add('hero-reel-media');
-    hero.querySelectorAll('h1, h2, p, [class*="scroll-cue"], [class*="scroll-hint"], [class*="scroll-indicator"]').forEach((element) => {
-      if (!element.closest('nav')) element.classList.add('hero-reel-fadable');
-    });
-    hero.querySelectorAll('[class*="overlay"], [class*="scrim"], [class*="shade"]').forEach((element) => {
-      if (!element.contains(video)) element.classList.add('hero-reel-veil');
-    });
-
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'hero-reel-toggle';
-    button.setAttribute('aria-pressed', 'false');
-    const icon = document.createElement('span');
-    icon.className = 'hero-reel-toggle__icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="hero-reel-toggle__play" d="M8 5v14l11-7z"/><path class="hero-reel-toggle__close" d="M6 6l12 12M18 6 6 18"/></svg>';
-    const label = document.createElement('span');
-    label.className = 'hero-reel-toggle__label';
-    label.setAttribute('aria-hidden', 'true');
-    label.textContent = 'Demo Reel';
-    const backLabel = document.createElement('span');
-    backLabel.className = 'hero-reel-toggle__back';
-    backLabel.setAttribute('aria-hidden', 'true');
-    backLabel.textContent = 'Back to Intro';
-    button.append(icon, label, backLabel);
-    hero.append(button);
-
-    const primaryNav = [...document.querySelectorAll('nav')].find((nav) =>
-      nav.querySelector('a[href*="portfolio"]') && nav.querySelector('a[href*="contact"]'));
-    const navHeader = primaryNav?.closest('header');
-    const topBar = navHeader && !navHeader.contains(hero)
-      ? navHeader
-      : primaryNav?.parentElement && !primaryNav.parentElement.contains(hero)
-        ? primaryNav.parentElement
-        : primaryNav;
-    const topBarWasInert = topBar?.inert ?? false;
-    topBar?.classList.add('hero-reel-topbar');
-    const ambientLoop = video.loop;
-
-    let moveAnimation = null;
-    const setReelMode = (playing) => {
-      const start = button.getBoundingClientRect();
-      moveAnimation?.cancel();
-      hero.classList.toggle('hero-reel-active', playing);
-      topBar?.classList.toggle('hero-reel-topbar-hidden', playing);
-      if (topBar) topBar.inert = playing || topBarWasInert;
-      button.setAttribute('aria-pressed', String(playing));
-      button.setAttribute('aria-label', playing ? 'Back to introduction' : 'Play Demo Reel');
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const end = button.getBoundingClientRect();
-        moveAnimation = button.animate([
-          { transform: `translate(${start.left - end.left}px, ${start.top - end.top}px)` },
-          { transform: 'translate(0, 0)' }
-        ], { duration: 760, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-      }
-      if (playing) {
-        video.loop = false;
-        video.pause();
-        try { video.currentTime = 0; } catch (_) { /* Wait for video metadata if needed. */ }
-        const playback = video.play();
-        if (playback && typeof playback.catch === 'function') {
-          playback.catch(() => setReelMode(false));
-        }
-      } else {
-        video.loop = ambientLoop;
-      }
-    };
-    button.addEventListener('click', () => setReelMode(!hero.classList.contains('hero-reel-active')));
-    video.addEventListener('ended', () => {
-      if (!hero.classList.contains('hero-reel-active')) return;
-      setReelMode(false);
-      try { video.currentTime = 0; } catch (_) { /* Keep the final frame if seeking is unavailable. */ }
-      const ambientPlayback = video.play();
-      if (ambientPlayback && typeof ambientPlayback.catch === 'function') ambientPlayback.catch(() => {});
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && hero.classList.contains('hero-reel-active')) setReelMode(false);
-    });
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountHeroReel, { once: true });
-  else mountHeroReel();
-})();
 
 // Keep the homepage Portfolio showcase focused on the finished graphics projects.
 (() => {

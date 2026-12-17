@@ -257,13 +257,9 @@ main {
 
 #intro .video {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  min-width: 100%;
-  min-height: 100%;
-  width: auto;
-  height: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -830,7 +826,28 @@ main {
 }
 
 /* Hero Demo Reel viewing mode */
-#intro { position: relative; }
+html:has(#reel-dialog[open]) { overflow: hidden; }
+#reel-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #000;
+}
+#reel-dialog::backdrop { background: #000; }
+#reel-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 #intro .hero-reel-toggle {
   position: absolute;
   z-index: 40;
@@ -864,12 +881,6 @@ main {
   box-shadow: 0 0 22px rgba(84, 220, 249, .38), 0 0 58px rgba(67, 212, 245, .24), 0 0 100px rgba(67, 212, 245, .1);
 }
 #intro .hero-reel-toggle:focus-visible { outline: 2px solid #43d4f5; outline-offset: 4px; }
-.hero-reel-topbar { transition: opacity .65s ease, filter .65s ease; }
-.hero-reel-topbar.hero-reel-topbar-hidden {
-  opacity: 0 !important;
-  filter: blur(10px) !important;
-  pointer-events: none;
-}
 #intro.hero-reel-active .hero-reel-toggle {
   position: fixed;
   top: clamp(20px, 3vw, 42px);
@@ -881,7 +892,6 @@ main {
 }
 #intro.hero-reel-active .hero-reel-toggle:hover,
 #intro.hero-reel-active .hero-reel-toggle:focus-visible { transform: scale(1.065); }
-#intro .hero-reel-toggle { z-index: 20; }
 #intro .hero-reel-toggle__icon {
   display: grid;
   place-items: center;
@@ -920,45 +930,13 @@ main {
 #intro .hero-reel-toggle__back { left: 22px; opacity: 0; transform: translateY(6px); }
 #intro.hero-reel-active .hero-reel-toggle__label { opacity: 0; transform: translateY(-6px); transition-delay: 0s; }
 #intro.hero-reel-active .hero-reel-toggle__back { opacity: 1; transform: translateY(0); transition-delay: .18s; }
-#intro .hero-reel-fadable,
-#intro .hero-reel-veil,
-#intro::before,
-#intro::after,
-#intro .hero-reel-media::before,
-#intro .hero-reel-media::after,
-#intro .hero-reel-video {
-  transition: opacity .65s ease, filter .65s ease, transform .65s ease;
-}
-#intro.hero-reel-active .hero-reel-fadable {
-  opacity: 0 !important;
-  filter: blur(10px) !important;
-  pointer-events: none;
-}
-#intro.hero-reel-active .hero-reel-veil,
-#intro.hero-reel-active::before,
-#intro.hero-reel-active::after,
-#intro.hero-reel-active .hero-reel-media::before,
-#intro.hero-reel-active .hero-reel-media::after { opacity: 0 !important; pointer-events: none; }
-#intro.hero-reel-active .hero-reel-video { opacity: 1 !important; filter: none !important; }
 @media (max-width: 700px) {
   #intro .hero-reel-toggle { top: auto; right: 24px; bottom: 60px; translate: 0 0; }
   #intro .hero-reel-toggle:hover { transform: scale(1.065); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-reel-topbar,
   #intro .hero-reel-toggle,
-  #intro .hero-reel-toggle__icon,
-  #intro .hero-reel-toggle__play,
-  #intro .hero-reel-toggle__close,
-  #intro .hero-reel-toggle__label,
-  #intro .hero-reel-toggle__back,
-  #intro .hero-reel-fadable,
-  #intro .hero-reel-veil,
-  #intro::before,
-  #intro::after,
-  #intro .hero-reel-media::before,
-  #intro .hero-reel-media::after,
-  #intro .hero-reel-video { transition: none; }
+  #intro .hero-reel-toggle * { transition: none; }
 }
 
 /* Keep the home hero and navigation aligned to the viewport on wide screens. */

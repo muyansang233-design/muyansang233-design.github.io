@@ -2,10 +2,8 @@
 
 这是一个基于纯前端的个人技术美术作品集原型：
 
-- 首屏：交互式 WebGL 水面 shader，支持鼠标/触控涟漪反馈
-- 漂浮物：标题、Demo Reel 木板、荷叶和莲花的柔和物理漂浮
-- 交互：拖拽、惯性、边界约束、对象间碰撞和反馈
-- Overlay：Demo Reel 全屏视频弹窗，支持遮罩关闭与 Esc 关闭
+- 首页自动静音循环播放 60 秒技术美术作品集，标题支持指针互动。
+- 点击 Demo Reel 从头有声播放正片。点击返回、按 Esc 或播放结束后，背景从暂停处继续静音循环。
 - 项目区：Games / Tech Art & Graphics / Digital Art 三个区块，组件化渲染
 
 ## 快速启动
@@ -29,7 +27,9 @@ python3 -m http.server 8080
 ## 文案来源
 
 页面文案读取自：`data/site-content.json`。
-请在该文件中替换你自己的项目内容、媒体链接和 Demo Reel 地址。
+中英文的 `content.identity.demoReel` 和 `js/app.js` 中的备用地址都指向 `assets/demo-reel/reel.mp4`。这份 1080p 正片保留字幕、章节和原配乐，点击后才开始加载。
+
+`index.html` 使用同一剪辑的 720p 无声背景版 `assets/demo-reel/background.mp4` 和首帧 `poster.jpg`。背景版省去了剪辑时添加的标题和说明，避免与首页文字重叠。部署时只需带上 `assets/demo-reel/` 中的三个文件，无需上传 `DemoReel/` 工作目录。
 
 ## 可扩展项
 

@@ -15,7 +15,7 @@
             "Graphics Engineer",
             "Game Developer"
           ],
-          "demoReel": "https://www.w3schools.com/html/mov_bbb.mp4"
+          "demoReel": "./assets/demo-reel/reel.mp4"
         },
         "featuredGames": {
           "title": "Games",
@@ -1519,7 +1519,7 @@
             "图形工程师",
             "游戏开发者"
           ],
-          "demoReel": "https://www.w3schools.com/html/mov_bbb.mp4"
+          "demoReel": "./assets/demo-reel/reel.mp4"
         },
         "featuredGames": {
           "title": "游戏",

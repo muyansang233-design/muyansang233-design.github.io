@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/styles.css?v=2" />
+    <link rel="stylesheet" href="./css/styles.css?v=3" />
     <link rel="stylesheet" href="./css/about-layout.css" />
     <link rel="stylesheet" href="./css/portfolio-layout.css" />
   <link rel="stylesheet" href="css/games-section.css">
@@ -63,6 +63,9 @@
       <video
         class="video"
         id="intro-video"
+        src="./assets/demo-reel/background.mp4"
+        poster="./assets/demo-reel/poster.jpg"
+        aria-hidden="true"
         autoplay
         muted
         loop
@@ -79,6 +82,19 @@
           <a class="hero-scroll scrollto" href="#portfolio">SCROLL</a>
         </div>
       </div>
+      <dialog id="reel-dialog" aria-label="Demo Reel">
+        <video id="reel-player" controls playsinline preload="none" poster="./assets/demo-reel/poster.jpg" aria-label="Demo Reel"></video>
+      </dialog>
+      <button type="button" class="hero-reel-toggle" aria-pressed="false" aria-controls="reel-dialog" aria-label="Demo Reel">
+        <span class="hero-reel-toggle__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path class="hero-reel-toggle__play" d="M8 5v14l11-7z" />
+            <path class="hero-reel-toggle__close" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </span>
+        <span class="hero-reel-toggle__label" aria-hidden="true">Demo Reel</span>
+        <span class="hero-reel-toggle__back" aria-hidden="true">Back to Intro</span>
+      </button>
     </section>
 
     <main id="main">
@@ -218,7 +234,7 @@
       </article>
     </section>
 
-    <script src="./js/app.js?v=4"></script>
+    <script src="./js/app.js?v=8"></script>
   <script src="js/games-section.js" defer></script>
   <script src="js/project-card-tilt.js" defer></script>
   <script src="js/project-card-panel.js?v=2" defer></script>
